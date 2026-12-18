@@ -138,3 +138,17 @@ Bu yüzden üç düzey aynı oyunu oynar. Fark yalnız varsayımsal "görev atla
 **Sonuç:** Görevler çok kısa. Bilerek oynayan oyuncu 1,5 dakikada bitiriyor, yani uzun vadeli hedef zayıf (bölüm 8'deki eksik doğrulandı). Satış düşünülseydi bile oyunun sorunu kıtlık değil, hedef azlığı.
 
 Gerçek insanın gerçek parayla nasıl davranacağı test edilemedi.
+
+## Rekabet incelemesi eki (18 Ara 2026, akşam)
+
+Ayrıntı `REKABET.md`. Bu değerlendirmedeki türsel referanslar ("... tarzı") bu turda gerçek rakip sayfalarıyla değiştirildi.
+Okunan kaynaklar: 11 rakip, ~73 yorum. Town Devastator ve SimNado tarayıcıda denendi, ikisinin de oyun içine girilemedi. Kendi oyunun yayındaki
+sürümü gerçek fare olaylarıyla 5 dk oynatıldı.
+
+Değişen yerler:
+- **Uzun süreli oyun (5 → 6):** 8 usta görevi eklendi. Görev kovalayan model ilk 10'u 82 sn'de, usta görevlerini 140 sn'de
+  daha bitiriyor [ölçüm]. Puan yalnız bir artıyor [yargı]: hedefli süre hâlâ kısa.
+- **Etkiler arası etkileşim (6 → 7) [yargı]:** ateş hortumu eklendi. Belirlenimci; tekrar oynatma testi geçti.
+- **Bölüm 8:** "Görevler tamamlandıktan sonra yeni hedef yok" yerine artık "usta görevlerinden sonra yeni hedef yok".
+- Genel puan 6,6 → 6,8 [yargı].
+

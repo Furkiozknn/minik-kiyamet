@@ -1,0 +1,1 @@
+{"hepsiSn":140,"usta":"8/8","sn":{"u-gok200":1,"u-hor60":11,"u-yan100":30,"u-atesh":37,"u-dep60":54,"u-hepsi":69,"u-buyuk":102,"u-dirilis":140},"deneme":{"u-gok200":1,"u-hor60":1,"u-yan100":1,"u-atesh":1,"u-dep60":1,"u-hepsi":1,"u-buyuk":9,"u-dirilis":19}}

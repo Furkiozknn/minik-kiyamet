@@ -122,5 +122,43 @@ console.log('tek uygulama (orta güç, varsayılan yarıçap): ' + Object.entrie
   ok(a.destroyed === b.destroyed && a.dmg.every((v, k) => v === b.dmg[k]), 'tsunamili tekrar oynatma farklı');
   console.log('tsunami ve görevler: ' + [...tr.done].join(' '));
 }
+// usta görevleri (10 görevden sonra) ve ateş hortumu
+{
+  const steps = (s, tr, n) => { for (let g = 0; g < n; g++) { s.step(); tr.consume(s.events); s.events.length = 0; } };
+  const dense = (c, s, seed) => { const r = C.mulberry32(seed); let best = 0, bn = -1; for (let k = 0; k < 40; k++) { const i = Math.floor(r() * c.n); const L = s.near(c.x[i], c.z[i], 90); if (L.length > bn) { bn = L.length; best = i; } } return [c.x[best], c.z[best]]; };
+  const t0 = new C.Tracker([]), c0 = C.makeCity(21, 'kucuk'), s0 = new C.Sim(c0, 1); t0.attach(s0);
+  for (const t of ['meteor', 'bomb', 'quake', 'flood', 'tornado', 'fire', 'lightning']) t0.onApply(s0.apply(t, c0.x[0], c0.z[0], 1, 20));
+  ok(!t0.done.has('u-hepsi'), 'usta görevi 10 görev bitmeden verildi');
+  const base = C.CHALLENGES.map(g => g.id), got = {};
+  for (const size of ['kucuk', 'orta']) for (const seed of [101, 102, 103]) {
+    const c = C.makeCity(seed, size);
+    for (const [tool, r, n] of [['meteor', 160, 60 * 8], ['quake', 420, 60 * 30], ['tornado', 40, 60 * 25], ['fire', 90, 60 * 25]]) {
+      const tr = new C.Tracker(base), s = new C.Sim(c, seed); tr.attach(s); const [x, z] = dense(c, s, seed);
+      tr.onApply(s.apply(tool, x, z, 1.5, r)); steps(s, tr, n);
+      for (const id of tr.done) if (id.startsWith('u-')) got[id] = (got[id] || 0) + 1;
+    }
+  }
+  // her biri 6 şehirden en az birinde, en yoğun noktaya en yüksek güçle ulaşılabilir olmalı
+  for (const id of ['u-gok200', 'u-dep60', 'u-hor60', 'u-yan100']) ok(got[id] > 0, id + ' hiçbir şehirde ulaşılamadı');
+  // ateş hortumu: yangının içine hortum
+  const c = C.makeCity(31, 'orta'), s = new C.Sim(c, 2), tr = new C.Tracker(base); tr.attach(s); const [x, z] = dense(c, s, 31);
+  tr.onApply(s.apply('fire', x, z, 1.5, 60)); steps(s, tr, 60 * 3);
+  tr.onApply(s.apply('tornado', x, z, 1.5, 25));
+  let fn = 0, ig = 0; for (let g = 0; g < 60 * 20; g++) { s.step(); for (const v of s.events) { if (v.t === 'firenado') fn++; if (v.t === 'ignite' && fn) ig++; } tr.consume(s.events); s.events.length = 0; }
+  ok(fn === 1 && ig > 0 && tr.done.has('u-atesh'), 'ateş hortumu oluşmadı ya da tutuşturmadı');
+  for (const t of ['meteor', 'bomb', 'quake', 'flood', 'lightning']) tr.onApply(s.apply(t, x, z, 1, 30));
+  ok(tr.done.has('u-hepsi'), '7 felaket görevi verilmedi');
+  // büyük şehrin yarısını yık, sonra tamamen onar
+  const cb = C.makeCity(41, 'buyuk'), sb = new C.Sim(cb, 3), tb = new C.Tracker(base); tb.attach(sb);
+  for (let k = 0; k < 80 && !tb.done.has('u-buyuk'); k++) { const j = (k * 389) % cb.n; tb.onApply(sb.apply('meteor', cb.x[j], cb.z[j], 2, 160)); steps(sb, tb, 60); }
+  ok(tb.done.has('u-buyuk') && cb.n >= 5000, 'büyük şehrin yarısı görevi verilmedi');
+  for (let k = 0; k < 400 && sb.destroyed > 0; k++) { const j = (k * 97) % cb.n; tb.onApply(sb.apply('repair', cb.x[j], cb.z[j], 1, 240)); steps(sb, tb, 2); }
+  ok(tb.done.has('u-dirilis'), 'tamamen onarma görevi verilmedi');
+  // ateş hortumlu oynanış tekrar oynatılınca aynı
+  const a = new C.Sim(c, 9); a.apply('fire', x, z, 1.5, 60); run(a, 3); a.apply('tornado', x, z, 1.5, 25); run(a, 15);
+  const b = new C.Sim(c, 9); b.queue = a.log.map(o => Object.assign({}, o)); run(b, 18);
+  ok(a.destroyed === b.destroyed && a.dmg.every((v, k) => v === b.dmg[k]), 'ateş hortumlu tekrar oynatma farklı');
+  console.log('usta görevleri: ulaşılan ' + JSON.stringify(got) + ', ateş hortumu ' + fn + ' kez, sonrasında ' + ig + ' tutuşma');
+}
 console.log(`${fails === 0 ? 'TÜM TESTLER GEÇTİ' : fails + ' HATA'}  (${((Date.now() - t0) / 1000).toFixed(1)} sn)`);
 process.exitCode = fails ? 1 : 0;

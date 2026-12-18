@@ -69,7 +69,7 @@ for (const P of PROFILES) {
     hedef: P.hedef, boyut: [...sizes].join('/'), dk: P.dk, eylem: k, eylemDk: +(k / P.dk).toFixed(1), arac: tools.size,
     yikimDk: Math.round(collapses / P.dk), patlama: booms, enCokEfekt: peakFx, enCokYanan: peakBurn, enYuksekYikim: +maxPct.toFixed(1),
     t50: t50 === null ? '-' : Math.round(t50), t90: t90 === null ? '-' : Math.round(t90), sifirlama: resets, bosaTik: Math.round(100 * wasted / Math.max(1, k)), bosaArac: JSON.stringify(wastedBy).replace(/"/g, ''), onarim: repairs,
-    benzetimMsSn: +(simMs / total).toFixed(2), tsunami, gorev: tracker ? tracker.done.size + '/' + C.CHALLENGES.length : 'yok',
+    benzetimMsSn: +(simMs / total).toFixed(2), tsunami, gorev: tracker ? C.CHALLENGES.filter(g => tracker.done.has(g.id)).length + '/' + C.CHALLENGES.length + (C.USTA ? ' usta ' + C.USTA.filter(g => tracker.done.has(g.id)).length + '/' + C.USTA.length : '') : 'yok',
   };
   console.log(P.id + ': ' + JSON.stringify(out));
 }

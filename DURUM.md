@@ -26,6 +26,9 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
   - enkaza tıklama bildirimi;
   - duraklatma düzeltmesi;
   - telefon düzeni.
+- **Rekabet incelemesiyle eklenenler** (18 Ara akşam, ayrıntı `REKABET.md`):
+  - 8 usta görevi: 10 görev bitince açılır, liste aynı yerde usta görevlerine geçer.
+  - Ateş hortumu: yanan binaya giren hortum alev alır ve yolunu tutuşturur.
 - **URL seçenekleri:** `?seed=` `?boyut=kucuk|orta|buyuk` `?bot=1` `?fps=1` `?saat=` `?intro=0` `?sessiz`
 
 ## Ölçümler (i5-10210U, Intel UHD, headless Edge)
@@ -35,10 +38,14 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 - **Testler:**
   - `node test/core.test.mjs`: geçti.
   - `node test/profil-sim.mjs`: 8 profil.
+  - `node test/usta-sim.mjs`: görev kovalayan model, usta görevlerini 140 sn'de bitiriyor (ilk 10 görev 82 sn).
+  - `node test/gercek-girdi.mjs --driver test/surucu-ilk.js`: yayındaki sürümü gerçek fare olaylarıyla oynatır.
 
 ## Bekleyen ve bilinen eksikler
 - Tarayıcıda tekrar oynatma küçük fark verdi (146 ↔ 143 bina). Çekirdekte birebir aynı.
-- Görevler bitince yeni hedef yok. Enkazın ayrıntısı yok.
+- Usta görevleri de bitince yeni hedef yok. Enkazın ayrıntısı yok.
+- Aynı anda iki bildirim gelince sonuncusu öncekini örtüyor (ör. ateş hortumu ve görev).
+- Yalnız Türkçe; İngilizce önerildi (büyük iş).
 - **Denenmedi:** gerçek telefon ve dokunmatik, Firefox ve Safari, itch.io iframe.
 
 ## Test dosyaları
@@ -53,3 +60,7 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 - Değerlendirme sonrası: `_yedek\sehir-sandbox_20261218-081030_degerlendirme-sonrasi.zip`
 - Yayın görselleriyle: `_yedek\sehir-sandbox_20261218-111836_yayin-gorsel.zip`
 - Son (2b eki, kule görevi düzeltmesi): `_yedek\sehir-sandbox_20261218-112500_harcama-eki.zip`
+- Rekabet öncesi: `_yedek\sehir-sandbox_20261218-175237_rekabet-oncesi.zip`
+
+## Sürüm önerisi
+**v0.2.0**. README için tek satır: "v0.2.0: 10 görev bitince açılan 8 usta görevi; yangına giren hortum ateş hortumuna dönüşüyor."

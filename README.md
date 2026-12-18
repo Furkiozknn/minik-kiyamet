@@ -40,11 +40,12 @@ URL seçenekleri: `?seed=` `?boyut=kucuk|orta|buyuk` `?saat=` `?intro=0` `?sessi
 
 ## Bilinen eksikler
 
-Prototip. Görevler kısa sürede biter, sonrasında yalnız serbest oyun kalır. Gerçek telefon, Firefox ve Safari
+Prototip. İlk 10 görev kısa sürede biter; ardından 8 usta görevi açılır, onlar da bitince yalnız serbest oyun kalır. Gerçek telefon, Firefox ve Safari
 denenmedi. Ayrıntı: [DURUM.md](DURUM.md), [DEGERLENDIRME.md](DEGERLENDIRME.md).
 
 ## Sürüm
 
+- `v0.2.0`: 10 görev bitince açılan 8 usta görevi; yangına giren hortum ateş hortumuna dönüşüp yolunu tutuşturur.
 - `v0.1.0`: ilk oynanabilir prototip.
 
 ## Lisans

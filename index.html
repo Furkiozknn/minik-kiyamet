@@ -33,6 +33,7 @@
   #gorList li::before { content:'○ '; color:#9aa7b8; }
   #gorList li.ok { opacity:1; color:#9ff0c0; }
   #gorList li.ok::before { content:'✓ '; color:#7dffb0; }
+  #gorList li.hd { grid-column:1/-1; opacity:1; color:#ffd36a; font-weight:700; letter-spacing:1px; } #gorList li.hd::before { content:''; }
   #gorList li.new { animation:gorFlash 1.2s 3; }
   @keyframes gorFlash { 50% { color:#ffd166; } }
   #stats { right:10px; top:10px; width:200px; padding:8px 11px; font-size:13px; }
@@ -422,6 +423,9 @@ S.update = function (e) {
       for (const i of L) {
         const f = 1 - Math.hypot(c.x[i] - e.cx, c.z[i] - e.cz) / (W * 1.5); if (f <= 0) continue;
         this.damage(i, e.p * 2.6 * Math.pow(f, 0.7) * VULN[c.type[i]][3] * (0.5 + this.rng()) * DT);
+        // ateş hortumu: yanan bir binanın üstünden geçen hortum alev alır, sonra yolundaki binaları tutuşturur
+        if (!e.fire && this.inBurn[i] && f > 0.3) { e.fire = true; this.ev({ t: 'firenado', id: e.id, x: e.cx, z: e.cz }); }
+        else if (e.fire && !this.state[i] && !this.inBurn[i] && this.rng() < 1.2 * f * DT) this.ignite(i, 0.2);
       }
       if (this.steps % 6 === 0) this.mark(e.cx, e.cz, W);
       return T < e.dur;
@@ -492,11 +496,27 @@ const CHALLENGES = [
   { id: 'yari', ad: 'Şehrin yarısını yık' },
   { id: 'onar', ad: 'Bir şehirde 150 bina onar' },
 ];
-function Tracker(done) { this.done = new Set((done || []).filter(id => CHALLENGES.some(c => c.id === id))); this.win = []; this.fresh = []; this.sim = null; }
-Tracker.prototype.attach = function (sim) { this.sim = sim; this.win.length = 0; this.ext0 = sim.ext; };
-Tracker.prototype.give = function (id) { if (this.done.has(id)) return; this.done.add(id); this.fresh.push(id); };
+// İkinci kademe: 10 görev bitince açılır (hepsi çekirdek benzetimiyle ulaşılabilir olduğu ölçüldü, bkz. core.test)
+const USTA = [
+  { id: 'u-gok200', ad: 'Tek göktaşıyla 200 bina yık' },
+  { id: 'u-dep60', ad: 'Tek depremle 60 bina yık' },
+  { id: 'u-hor60', ad: 'Tek hortumla 60 bina yık' },
+  { id: 'u-yan100', ad: 'Aynı anda 100 bina yansın' },
+  { id: 'u-atesh', ad: 'Hortumu yangına sok' },
+  { id: 'u-hepsi', ad: '7 felaketin hepsini kullan' },
+  { id: 'u-buyuk', ad: 'Büyük şehrin yarısını yık' },
+  { id: 'u-dirilis', ad: 'Yarı yıkık şehri tam onar' },
+];
+function Tracker(done) { this.done = new Set((done || []).filter(id => CHALLENGES.some(c => c.id === id) || USTA.some(c => c.id === id))); this.win = []; this.fresh = []; this.sim = null; }
+Tracker.prototype.attach = function (sim) { this.sim = sim; this.win.length = 0; this.ext0 = sim.ext; this.tools = new Set(); this.half = false; };
+Tracker.prototype.baseDone = function () { return CHALLENGES.every(c => this.done.has(c.id)); };
+Tracker.prototype.give = function (id) {
+  if (this.done.has(id) || (id.startsWith('u-') && !this.baseDone())) return; // usta görevleri 10 görevden sonra sayılır
+  this.done.add(id); this.fresh.push(id);
+};
 Tracker.prototype.onApply = function (e) {
   if (!e) return; this.give('ilk');
+  if (e.tool !== 'repair') { this.tools.add(e.tool); if (this.tools.size >= 7) this.give('u-hepsi'); }
   const W = { meteor: 6, quake: e.dur || 0, tornado: e.dur || 0 }[e.tool];
   if (W) this.win.push({ tool: e.tool, d0: this.sim.destroyed, t1: this.sim.t + W + 0.5 });
 };
@@ -504,6 +524,7 @@ Tracker.prototype.consume = function (events) {
   const s = this.sim; if (!s) return;
   for (const v of events) {
     if (v.t === 'tsunami') this.give('tsu');
+    else if (v.t === 'firenado') this.give('u-atesh');
     else if (v.t === 'strike' && v.i >= 0) { // ayakta kalan en yüksek binaya düştüyse (asıl kule yıkılmışsa görev imkânsız kalmasın)
       let top = true; const H = s.c.h[v.i]; for (let i = 0; i < s.c.n && top; i++) if (!s.state[i] && s.c.h[i] > H) top = false;
       if (top) this.give('kule');
@@ -514,14 +535,18 @@ Tracker.prototype.consume = function (events) {
     if (w.tool === 'meteor' && d >= 25) this.give('gok25');
     if (w.tool === 'quake' && d >= 30) this.give('dep30');
     if (w.tool === 'tornado' && d >= 15) this.give('hor15');
+    if (w.tool === 'meteor' && d >= 200) this.give('u-gok200');
+    if (w.tool === 'quake' && d >= 60) this.give('u-dep60');
+    if (w.tool === 'tornado' && d >= 60) this.give('u-hor60');
     if (s.t > w.t1) this.win.splice(k, 1);
   }
-  if (s.steps % 15 === 0) { let b = 0; for (const i of s.burning) if (!s.state[i]) b++; if (b >= 40) this.give('yan40'); }
+  if (s.steps % 15 === 0) { let b = 0; for (const i of s.burning) if (!s.state[i]) b++; if (b >= 40) this.give('yan40'); if (b >= 100) this.give('u-yan100'); }
   if (s.ext - this.ext0 >= 10) this.give('son10');
-  if (s.destroyed * 2 >= s.c.n) this.give('yari');
+  if (s.destroyed * 2 >= s.c.n) { this.give('yari'); if (s.c.n >= 5000) this.give('u-buyuk'); this.half = true; }
+  if (this.half && s.destroyed === 0) this.give('u-dirilis');
   if (s.repaired >= 150) this.give('onar');
 };
-const Core = { DT, CHALLENGES, Tracker, ROAD, BLOCK, PITCH, SIZES, TOOLS, TOOL_KEYS, VULN, HOUSE, APT, TOWER, IND, mulberry32, makeCity, Sim, randomAction, clamp01 };
+const Core = { DT, CHALLENGES, USTA, Tracker, ROAD, BLOCK, PITCH, SIZES, TOOLS, TOOL_KEYS, VULN, HOUSE, APT, TOWER, IND, mulberry32, makeCity, Sim, randomAction, clamp01 };
 if (typeof window !== 'undefined') window.Core = Core;
 if (typeof globalThis !== 'undefined') globalThis.Core = Core;
 })();
@@ -540,9 +565,13 @@ const tracker = new C.Tracker(loadDone());
 function saveDone() { if (BOT) return; try { localStorage.setItem(GKEY, JSON.stringify([...tracker.done])); } catch (e) {} }
 function drawGorev(fresh) {
   const ul = document.getElementById('gorList'); ul.textContent = '';
-  for (const g of C.CHALLENGES) { const li = document.createElement('li'); li.textContent = g.ad; li.title = g.ad; if (tracker.done.has(g.id)) li.className = 'ok' + (fresh && fresh.includes(g.id) ? ' new' : ''); ul.appendChild(li); }
-  const t = tracker.done.size + '/' + C.CHALLENGES.length;
-  document.getElementById('sGor').textContent = t; document.getElementById('tabGorev').textContent = 'Görevler ' + t;
+  // 10 görev bitince liste usta görevlerine geçer (satır sayısı aynı kalır, küçük ekranda taşmaz)
+  const usta = tracker.baseDone(), list = usta ? C.USTA : C.CHALLENGES;
+  if (usta) { const h = document.createElement('li'); h.className = 'hd'; h.textContent = 'USTA GÖREVLERİ · ilk 10 görev tamam'; ul.appendChild(h); }
+  for (const g of list) { const li = document.createElement('li'); li.textContent = g.ad; li.title = g.ad; if (tracker.done.has(g.id)) li.className = 'ok' + (fresh && fresh.includes(g.id) ? ' new' : ''); ul.appendChild(li); }
+  const nb = C.CHALLENGES.filter(g => tracker.done.has(g.id)).length, nu = C.USTA.filter(g => tracker.done.has(g.id)).length;
+  const t = usta ? 'usta ' + nu + '/' + C.USTA.length : nb + '/' + C.CHALLENGES.length;
+  document.getElementById('sGor').textContent = t; document.getElementById('tabGorev').textContent = usta ? 'Usta ' + nu + '/' + C.USTA.length : 'Görevler ' + t;
 }
 const $ = id => document.getElementById(id);
 const rnd = Math.random;
@@ -1283,7 +1312,7 @@ function handleEvents() {
   if (!replaying) tracker.consume(E);
   if (tracker.fresh.length) {
     const f = tracker.fresh.splice(0); saveDone(); drawGorev(f);
-    if (!BOT) { toast('Görev tamam: ' + C.CHALLENGES.find(g => g.id === f[0]).ad + '  (' + tracker.done.size + '/' + C.CHALLENGES.length + ')', 3200); sfx('ui'); }
+    if (!BOT) { { const g = C.CHALLENGES.concat(C.USTA).find(g => g.id === f[0]); toast((g.id.startsWith('u-') ? 'Usta görevi tamam: ' : 'Görev tamam: ') + g.ad + '  (' + $('sGor').textContent + ')', 3200); if (tracker.baseDone() && f.some(id => !id.startsWith('u-'))) toast('10 görev tamam! Usta görevleri açıldı (Görevler sekmesi)', 4500); } sfx('ui'); }
   }
   for (const e of E) {
     switch (e.t) {
@@ -1296,6 +1325,7 @@ function handleEvents() {
       case 'quake': quakeFX(e); break;
       case 'flood': sfx('splash', e.x, e.z); break;
       case 'tornado': sfx('whoosh', e.x, e.z); break;
+      case 'firenado': if (!BOT) toast('ATEŞ HORTUMU! Hortum alev aldı', 2600); sfx('ignite', e.x, e.z); break;
       case 'end': if (['quake', 'flood', 'tornado'].includes(e.tool) && !BOT) toast(NAMES[e.tool] + ' bitti: ' + Math.max(0, e.d) + ' bina yıkıldı'); break;
       case 'tsunami': if (!BOT) toast('Dev dalga kıyıya vuruyor!', 2600); shake(0.8); break;
       case 'empty': if (!BOT) toast(e.tool === 'fire' ? 'Burada yanacak bina kalmadı' : 'Yakında ayakta bina yok', 2200); break;
@@ -1339,6 +1369,8 @@ function updEffects(dt) {
       const W = Math.max(0.01, e.cw), Tm = U.uReal.value;
       m.visible = true; m.position.set(e.cx, 0, e.cz); m.scale.set(W * 2.4, 130 + e.w * 1.5, W * 2.4); m.rotation.set(Math.sin(Tm * 0.7 + e.id) * 0.05, -Tm * 3, Math.cos(Tm * 0.6) * 0.05);
       m.material.uniforms.uT.value = Tm; m.material.uniforms.uOp.value = Math.min(1, W / e.w);
+      if (e.fire) m.material.uniforms.uCol.value.setRGB(1.0, 0.42, 0.12); else m.material.uniforms.uCol.value.setRGB(0.55, 0.52, 0.48);
+      if (e.fire) for (let k = 0; k < 4 * qp; k++) { const a = rnd() * 6.283, r = W * (0.3 + rnd() * 0.8), y = 2 + rnd() * 60; FIRE.emit(e.cx + Math.cos(a) * r * (1 + y / 80), y, e.cz + Math.sin(a) * r * (1 + y / 80), -Math.sin(a) * 16, 6 + rnd() * 8, Math.cos(a) * 16, 0.6 + rnd() * 0.5, 2, 4, 1, 0.7, 0.3, 1, 0.3, 0.08, 1, 0.4, -2); }
       for (let k = 0; k < 5 * qp; k++) {
         const a = rnd() * 6.283, r = W * (0.4 + rnd() * 0.9);
         SMOKE.emit(e.cx + Math.cos(a) * r, 1 + rnd() * 3, e.cz + Math.sin(a) * r, -Math.sin(a) * 18 - Math.cos(a) * 3, 4 + rnd() * 6, Math.cos(a) * 18 - Math.sin(a) * 3, 1.5 + rnd(), W * 0.4, W * 1.1, 0.5, 0.45, 0.38, 0.62, 0.58, 0.52, 0.6, 0.5, -3);
