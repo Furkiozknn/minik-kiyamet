@@ -1,0 +1,1 @@
+{"hepsiSn":82,"gorev":"10/10","eylem":15,"sn":{"ilk":0,"gok25":9,"dep30":21,"hor15":25,"yan40":33,"son10":40,"tsu":49,"kule":56,"yari":80,"onar":82},"deneme":{"ilk":1,"gok25":1,"dep30":1,"hor15":1,"yan40":1,"son10":1,"tsu":1,"kule":1,"yari":6,"onar":1}}

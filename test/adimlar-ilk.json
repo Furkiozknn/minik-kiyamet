@@ -1,0 +1,13 @@
+[
+ {"t": 2.0, "js": "SHOT:intro"},
+ {"t": 2.2, "js": "document.getElementById('bStart').click(); 'başladı'"},
+ {"t": 4.0, "js": "SHOT:sehir"},
+ {"t": 4.2, "js": "(() => { const c = __city(); let bi = 0, bh = 0; for (let i = 0; i < c.n; i++) if (c.h[i] > bh) { bh = c.h[i]; bi = i; } __cam.T.tx = c.x[bi]; __cam.T.tz = c.z[bi] + 60; __cam.T.dist = 380; __apply('meteor', c.x[bi], c.z[bi], 1.2, 90); return 'göktaşı ' + c.n + ' bina'; })()"},
+ {"t": 5.75, "js": "SHOT:patlama"},
+ {"t": 8.5, "js": "SHOT:sonra"},
+ {"t": 8.7, "js": "(() => { const c = __city(); __apply('tornado', __cam.T.tx + 150, __cam.T.tz, 1, 22); __apply('fire', __cam.T.tx - 120, __cam.T.tz - 60, 1, 40); __apply('flood', __cam.T.tx, __cam.T.tz + 180, 1, 110); return JSON.stringify(__sim().stats()); })()"},
+ {"t": 14, "js": "SHOT:karisik"},
+ {"t": 14.2, "js": "document.getElementById('sHour').value = 21.5; document.getElementById('sHour').dispatchEvent(new Event('input')); 'gece'"},
+ {"t": 16, "js": "SHOT:gece"},
+ {"t": 16.2, "js": "JSON.stringify(Object.assign({}, __stats, {hist: undefined}))"}
+]

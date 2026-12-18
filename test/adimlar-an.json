@@ -1,0 +1,11 @@
+[
+ {"t": 2.0, "js": "(() => { const c = __city(); let bi = 0, bh = 0; for (let i = 0; i < c.n; i++) if (c.h[i] > bh) { bh = c.h[i]; bi = i; } __cam.T.tx = c.x[bi]; __cam.T.tz = c.z[bi]; __cam.T.dist = 460; const e = __apply('meteor', c.x[bi], c.z[bi], 1.2, 90); window.__iv = setInterval(() => { if (__sim().t >= e.t1 + 0.35) { document.getElementById('bPause').click(); clearInterval(__iv); } }, 5); return 'göktaşı'; })()"},
+ {"t": 4.5, "js": "SHOT:carpma"},
+ {"t": 4.6, "js": "document.getElementById('bPause').click(); 'devam'"},
+ {"t": 6.0, "js": "SHOT:carpma2"},
+ {"t": 6.1, "js": "(() => { const x = __cam.T.tx + 230, z = __cam.T.tz; __cam.T.tx = x; __cam.T.dist = 320; __apply('tornado', x, z, 1.2, 25); __apply('lightning', x - 60, z - 80, 1, 40); return 'hortum'; })()"},
+ {"t": 9.5, "js": "SHOT:hortum"},
+ {"t": 9.7, "js": "__apply('quake', __cam.T.tx, __cam.T.tz, 1.4, 300); 'deprem'"},
+ {"t": 14.0, "js": "SHOT:deprem"},
+ {"t": 14.2, "js": "JSON.stringify({s: __sim().stats(), fps: __stats.fps, calls: __stats.calls, parts: __stats.parts, errs: __errs.length})"}
+]
