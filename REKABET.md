@@ -192,3 +192,38 @@ Yerel sunucu, başsız Edge, tam görünür alan öykünmesi.
 - Rakiplerin uzun oturumu: yalnız 100'er saniye, görmeden tıklanarak oynandı.
 - Reddit, CrazyGames yorumları ve SBYSIM'in kendisi açılamadı.
 - Telefon ve gerçek dokunmatik.
+
+## 9. Görsel yenileme (6b, 19 Aralık 2026)
+
+- **Yön:** "Oyuncak kutusu". Krem kâğıt arayüz, mercan vurgu, sıcak pastel binalar, mor-gri yollar, krem ufuk sisi ve hafif kenar gölgesi (vinyet).
+- **Dersler (fikir düzeyi):**
+  - Minyatür/oyuncak şehir oyunlarında sıcak, doygunluğu düşük renkler "maket" hissi veriyor.
+  - Eski görünüş (lacivert yarı saydam paneller, gri-mavi binalar) sıradan bir şehir kurma oyununa benziyordu.
+  - Diğer 11 oyunun çoğu koyu arayüzlü (ekran-1 görüntüleri yan yana konup bakıldı). Açık krem arayüz Minik Kıyamet'i ayırıyor.
+- **Palet** (tek yer: CSS `:root` ve `PAL`, zemin `PAL.ground`):
+  - Arayüz: mürekkep `#272744`, ikincil `#55557a`, kâğıt `#fbf5ef`, düğme `#f2e6da`.
+  - Vurgular: mercan `#e2574c` (yazıda `#b13a2e`), lavanta `#6e5f8a`, tamam `#2f7d4f`.
+  - Binalar: evler kum/şeftali `#f6e3c6 #f2d3ab`, çatılar mercan/erik `#d0674f #8b6d9c`, apartmanlar gül-bej `#e7c8b4 #c69fa5`, kuleler lavanta-mavi `#9aa9c9 #a497bd`.
+  - Zemin: çimen `#a7c97f`, yol `#5f5a73`, kaldırım `#e9e1d5`.
+- **Kontrast [ölçüm, WCAG formülü]:**
+
+  | Renk çifti | Eski | Yeni |
+  |---|---|---|
+  | Metin / panel | 16.2 | 13.3 |
+  | Vurgulu sayı / panel | 12.5 | 5.5 |
+  | Başlık / panel | 11.5 | 5.3 |
+
+  Yeni paletin diğer çiftleri: ikincil yazı 6.5, tamamlanan görev 4.7, seçili düğme 4.9, BAŞLA 4.2 (20 px kalın, büyük yazı sınırı 3). Sağ alttaki ipucu eskiden 3B sahnenin üstünde gölgeli beyaz yazıydı. Şimdi krem zemin üstünde 13.3.
+- **Tutarlılık:**
+  - Bütün panellerde aynı köşe (12 px), aynı alt gölge (3 px mürekkep) ve tek vurgu rengi.
+  - Seçili sekme koyu zemin üstünde krem yazı. Seçili araç mercan çerçeveli.
+  - Bildirim ve afiş krem/mercan. BAŞLA'ya basınca düğme aşağı iniyor.
+- **Önce/sonra** (aynı tohum 7, aynı sahne): `ekran/v6b-once-*.jpg` ve `ekran/v6b-sonra-*.jpg` (karışık felaket, gece, 640x360 tanıtım, 960x540 arayüz).
+- **Ölçüm:**
+  - Kare hızı önce 56, sonra 56 (başsız Edge, 1280x720, 2920 bina, aynı adımlar).
+  - Konsol hatası 0.
+  - Tanıtım kartı 1280x720, 960x540 ve 640x360'ta kaydırmasız sığıyor (önce ve sonra ölçüldü; kart 38–322 px, 360 px yükseklikte).
+  - Paneller çakışmıyor.
+- **İki kişi kipi:** yok. Oyun tek kişilik serbest bir yıkım kutusu.
+- **Yayın görselleri yeniden üretildi:** kapak, ikon, afiş ve 4 ekran görüntüsü, yeni görünüşle.
+- **Test edilemeyen:** Intel UHD'de gerçek tarayıcı penceresi, renk körlüğü (bilgi yalnız renkle verilmiyor; görev ✓/○ işaretli, ama simülasyonla bakılmadı).

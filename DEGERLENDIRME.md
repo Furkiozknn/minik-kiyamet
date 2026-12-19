@@ -152,3 +152,7 @@ Değişen yerler:
 - **Bölüm 8:** "Görevler tamamlandıktan sonra yeni hedef yok" yerine artık "usta görevlerinden sonra yeni hedef yok".
 - Genel puan 6,6 → 6,8 [yargı].
 
+## Görsel yenileme sonrası not (19.12.2026)
+- Görünüş "oyuncak kutusu" paletine geçti (REKABET.md §9). Oynanış ve denge değişmedi; profil ölçümleri geçerli.
+- Okunurluk: en düşük yazı kontrastı 4.2 (BAŞLA, büyük yazı). Diğer yazılar 4.7–13.3. Kare hızı değişmedi (56).
+

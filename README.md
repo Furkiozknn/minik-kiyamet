@@ -45,6 +45,7 @@ denenmedi. Ayrıntı: [DURUM.md](DURUM.md), [DEGERLENDIRME.md](DEGERLENDIRME.md)
 
 ## Sürüm
 
+- `v0.3.0`: yeni "oyuncak kutusu" görünüşü: krem arayüz, sıcak pastel şehir, daha okunur yazılar.
 - `v0.2.0`: 10 görev bitince açılan 8 usta görevi; yangına giren hortum ateş hortumuna dönüşüp yolunu tutuşturur.
 - `v0.1.0`: ilk oynanabilir prototip.
 

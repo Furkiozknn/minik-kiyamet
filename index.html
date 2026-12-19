@@ -6,62 +6,66 @@
 <title>Minik Kıyamet — Oyuncak Şehir Felaket Kutusu</title>
 <link rel="icon" href="data:,">
 <style>
-  html, body { margin:0; height:100%; overflow:hidden; background:#0d1424; color:#eef3fa;
+  /* Palet "oyuncak kutusu" (tek yer): mürekkep, kâğıt, mercan vurgu, lavanta, sıcak kum */
+  :root { --ink:#272744; --ink2:#55557a; --paper:#fbf5ef; --paper2:#f2e6da; --acc:#e2574c; --accT:#b13a2e; --lav:#6e5f8a; --ok:#2f7d4f; --line:rgba(39,39,68,.16); }
+  html, body { margin:0; height:100%; overflow:hidden; background:#efe4d6; color:var(--ink);
     font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif; user-select:none; -webkit-user-select:none; }
   #gl { position:fixed; inset:0; width:100vw; height:100vh; display:block; touch-action:none; outline:none; }
-  .panel { position:fixed; background:rgba(14,22,40,.8); border:1px solid rgba(255,255,255,.14); border-radius:12px;
-    box-shadow:0 4px 18px rgba(0,0,0,.35); box-sizing:border-box; }
+  .panel { position:fixed; background:rgba(251,245,239,.93); border:1px solid var(--line); border-radius:12px;
+    box-shadow:0 3px 0 rgba(39,39,68,.18), 0 8px 20px rgba(39,39,68,.18); box-sizing:border-box; }
+  #vin { position:fixed; inset:0; pointer-events:none; background:radial-gradient(ellipse 75% 70% at 50% 48%, rgba(0,0,0,0) 60%, rgba(60,36,52,.28) 100%); }
   button { font-family:inherit; color:inherit; cursor:pointer; }
   #top { left:10px; top:10px; max-width:calc(100% - 232px); padding:6px 8px 8px; }
   .tabs { display:flex; gap:4px; margin-bottom:6px; }
-  .tabs button { border:0; background:none; padding:3px 10px; border-radius:8px; font-size:13px; font-weight:700; opacity:.65; }
-  .tabs button.on { background:rgba(255,209,102,.2); color:#ffd166; opacity:1; }
+  .tabs button { border:0; background:none; padding:3px 10px; border-radius:8px; font-size:13px; font-weight:700; color:var(--ink2); }
+  .tabs button.on { background:var(--ink); color:var(--paper); }
   .tabc { display:none; flex-wrap:wrap; gap:6px; align-items:center; }
   .tabc.on { display:flex; }
   .tool { display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:66px; height:54px; padding:2px 6px;
-    border-radius:10px; border:2px solid transparent; background:rgba(255,255,255,.07); font-size:12px; font-weight:700; flex:0 0 auto; }
+    border-radius:10px; border:2px solid transparent; background:var(--paper2); font-size:12px; font-weight:700; flex:0 0 auto; box-shadow:0 2px 0 rgba(39,39,68,.14); }
   .tool i { font-style:normal; font-size:22px; line-height:1.15; }
-  .tool.on { border-color:#ffd166; background:rgba(255,209,102,.18); }
-  .tool:hover { background:rgba(255,255,255,.14); }
-  .btn { border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); border-radius:9px; padding:6px 10px;
+  .tool.on { border-color:var(--acc); background:#ffe3d2; box-shadow:0 2px 0 var(--acc); }
+  .tool:hover { background:#fff; }
+  .btn { border:1px solid var(--line); background:var(--paper2); border-radius:9px; padding:6px 10px;
     font-size:13px; font-weight:700; flex:0 0 auto; }
-  .btn.on { background:rgba(255,209,102,.22); border-color:#ffd166; color:#ffd166; }
-  .btn:hover { background:rgba(255,255,255,.16); }
-  .lbl { font-size:12px; opacity:.75; }
+  .btn.on { background:#ffe3d2; border-color:var(--acc); color:var(--accT); }
+  .btn:hover { background:#fff; }
+  .lbl { font-size:12px; color:var(--ink2); }
   #gorList { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:2px 14px; font-size:12px; max-width:480px; }
-  #gorList li { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; opacity:.8; }
-  #gorList li::before { content:'○ '; color:#9aa7b8; }
-  #gorList li.ok { opacity:1; color:#9ff0c0; }
-  #gorList li.ok::before { content:'✓ '; color:#7dffb0; }
-  #gorList li.hd { grid-column:1/-1; opacity:1; color:#ffd36a; font-weight:700; letter-spacing:1px; } #gorList li.hd::before { content:''; }
+  #gorList li { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--ink2); }
+  #gorList li::before { content:'○ '; color:var(--ink2); }
+  #gorList li.ok { color:var(--ok); }
+  #gorList li.ok::before { content:'✓ '; color:var(--ok); }
+  #gorList li.hd { grid-column:1/-1; color:var(--accT); font-weight:700; letter-spacing:1px; } #gorList li.hd::before { content:''; }
   #gorList li.new { animation:gorFlash 1.2s 3; }
-  @keyframes gorFlash { 50% { color:#ffd166; } }
+  @keyframes gorFlash { 50% { color:var(--acc); } }
   #stats { right:10px; top:10px; width:200px; padding:8px 11px; font-size:13px; }
-  #stats h3 { margin:0 0 4px; font-size:12px; letter-spacing:2px; color:#7fe0c9; }
+  #stats h3 { margin:0 0 4px; font-size:12px; letter-spacing:2px; color:var(--lav); }
   .row { display:flex; justify-content:space-between; gap:8px; line-height:1.45; }
-  .row b { color:#ffd166; }
-  #fpsRows { display:none; border-top:1px solid rgba(255,255,255,.15); margin-top:4px; padding-top:4px; font-size:11px; opacity:.85; }
+  .row b { color:var(--accT); }
+  #fpsRows { display:none; border-top:1px solid var(--line); margin-top:4px; padding-top:4px; font-size:11px; opacity:.85; }
   #ctrl { left:10px; bottom:10px; width:290px; padding:7px 12px 8px; font-size:13px; }
   .sl { display:grid; grid-template-columns:72px 1fr 56px; align-items:center; gap:6px; margin:2px 0; }
-  .sl output { text-align:right; font-weight:700; color:#ffd166; }
-  input[type=range] { width:100%; accent-color:#ffd166; margin:4px 0; }
+  .sl output { text-align:right; font-weight:700; color:var(--accT); }
+  input[type=range] { width:100%; accent-color:var(--acc); margin:4px 0; }
   .crow { display:flex; gap:6px; margin-top:4px; }
-  #hint { position:fixed; right:12px; bottom:10px; max-width:310px; font-size:12px; opacity:.85; text-align:right;
-    text-shadow:0 1px 3px #000; pointer-events:none; line-height:1.4; }
-  #toast { position:fixed; left:50%; top:38%; transform:translate(-50%,-50%); background:rgba(10,16,30,.82); padding:8px 16px;
+  #hint { position:fixed; right:12px; bottom:10px; max-width:310px; font-size:12px; text-align:right; color:var(--ink);
+    background:rgba(251,245,239,.82); border-radius:10px; padding:5px 9px; pointer-events:none; line-height:1.4; }
+  #toast { position:fixed; left:50%; top:38%; transform:translate(-50%,-50%); background:var(--paper); color:var(--ink); box-shadow:0 3px 0 var(--acc); padding:8px 16px;
     border-radius:20px; font-weight:700; font-size:16px; pointer-events:none; opacity:0; transition:opacity .25s; white-space:nowrap; }
   #toast.on { opacity:1; }
   #banner { position:fixed; left:50%; top:22%; transform:translateX(-50%); font-size:22px; font-weight:900; letter-spacing:2px;
-    color:#ffd166; text-shadow:0 2px 8px #000; pointer-events:none; display:none; }
+    color:var(--paper); background:var(--acc); padding:6px 18px; border-radius:12px; box-shadow:0 4px 0 var(--accT); pointer-events:none; display:none; }
   #intro { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; padding:12px; box-sizing:border-box;
-    background:radial-gradient(ellipse at center, rgba(8,12,30,.35), rgba(6,9,24,.82)); z-index:5; }
-  #intro .card { max-width:470px; text-align:center; padding:18px 22px; background:rgba(14,22,40,.88); border-radius:16px;
-    border:1px solid rgba(255,255,255,.16); max-height:100%; overflow:auto; box-sizing:border-box; }
-  #intro h1 { margin:0; font-size:44px; letter-spacing:3px; color:#ffd166; text-shadow:0 3px 0 #b3541e; line-height:1; }
-  #intro h2 { margin:6px 0 10px; font-size:14px; letter-spacing:4px; color:#7fe0c9; }
-  #intro p { margin:6px 0; font-size:14px; line-height:1.45; opacity:.92; }
-  #bStart { margin-top:10px; border:0; border-radius:14px; padding:12px 38px; font-size:20px; font-weight:900; color:#3a1d06;
-    background:linear-gradient(#ffe08a,#ffb84d); box-shadow:0 5px 0 #b46a1c; }
+    background:radial-gradient(ellipse at center, rgba(60,40,60,.12), rgba(39,39,68,.55)); z-index:5; }
+  #intro .card { max-width:470px; text-align:center; padding:18px 22px; background:var(--paper); border-radius:16px;
+    border:1px solid var(--line); box-shadow:0 5px 0 rgba(39,39,68,.25), 0 14px 40px rgba(39,39,68,.3); max-height:100%; overflow:auto; box-sizing:border-box; }
+  #intro h1 { margin:0; font-size:44px; letter-spacing:3px; color:var(--acc); text-shadow:0 3px 0 var(--ink); line-height:1; }
+  #intro h2 { margin:6px 0 10px; font-size:14px; letter-spacing:4px; color:var(--lav); }
+  #intro p { margin:6px 0; font-size:14px; line-height:1.45; }
+  #bStart { margin-top:10px; border:0; border-radius:14px; padding:12px 38px; font-size:20px; font-weight:900; color:#fff;
+    background:linear-gradient(#ee6a5e,#d94b40); box-shadow:0 5px 0 var(--accT); text-shadow:0 1px 0 rgba(0,0,0,.25); }
+  #bStart:active { transform:translateY(3px); box-shadow:0 2px 0 var(--accT); }
   #bShow { position:fixed; right:10px; bottom:10px; display:none; }
   body.hideui .panel, body.hideui #hint { display:none !important; }
   body.hideui #bShow { display:block; }
@@ -97,6 +101,7 @@
 </head>
 <body>
 <canvas id="gl" tabindex="0"></canvas>
+<div id="vin"></div>
 
 <div id="top" class="panel">
   <div class="tabs">
@@ -906,11 +911,13 @@ let boltT = 0;
 
 // ---------- şehir nesneleri ----------
 const PAL = {
-  wall: ['#f2e4c9', '#e9d3b0', '#f5f0e6', '#dcc6a8', '#cfe0e8', '#f0d0c0', '#e6e0f0'],
-  roof: ['#b5523b', '#a0483a', '#7a4a3a', '#5a6a7a', '#c46a4a', '#8a5a44'],
-  apt: ['#d9c2a7', '#c8b8a8', '#e0d6c8', '#b8a89a', '#cbb59b', '#a9b8c2', '#d8cbb4', '#c9a98f'],
-  tower: ['#8fa6b8', '#a8b8c8', '#6f8ea6', '#b9c6cf', '#7f9bb0', '#c9d2d8', '#5f7f99', '#9aa8a0'],
-  ind: ['#b0a898', '#9aa0a6', '#c2b8a0', '#8e9a8a', '#a89080'],
+  // oyuncak kutusu paleti: sıcak kum ve şeftali evler, mercan/erik çatılar, gül-bej apartmanlar, lavanta-mavi kuleler
+  wall: ['#f6e3c6', '#f2d3ab', '#f7ece0', '#eac7a6', '#f3d9cf', '#efe2cf', '#f5dcc0'],
+  roof: ['#d0674f', '#b8543f', '#c46a5a', '#8b6d9c', '#a35a52', '#e07a55'],
+  apt: ['#e7c8b4', '#d9b8b0', '#c69fa5', '#e3d2c0', '#d4b49c', '#cdb7c4', '#e8d5bd', '#d8a99a'],
+  tower: ['#9aa9c9', '#b2bdd6', '#8b9cc0', '#c9cfe0', '#a497bd', '#7f8fb5', '#b7a9cc', '#93a8c4'],
+  ind: ['#c9bfae', '#b5b0a6', '#a9a7b4', '#cbbca3', '#b9a99a'],
+  ground: { grass: '#a7c97f', down: '#d3cbc2', mid: '#cbc9ac', sub: '#acd087', ind: '#c2b9ab', park: '#86b86a', walk: '#e9e1d5', road: '#5f5a73', line: '#f4dd8e', sand: '#ecd7a6', bank: '#c9b98e', pond: '#5fb0cf', path: '#e8d6a6' },
 };
 const treeGeo = merge([
   [new THREE.CylinderGeometry(0.22, 0.32, 2.2, 5, 1, true), M4(0, 1.1, 0), '#7a5a3a'],
@@ -923,7 +930,7 @@ const carGeo = merge([
 ]);
 const carMat = new THREE.MeshLambertMaterial({ vertexColors: true });
 const groundMat = new THREE.MeshLambertMaterial({ alphaTest: 0.5 });
-const outerMat = new THREE.MeshLambertMaterial({ color: 0x86b866 });
+const outerMat = new THREE.MeshLambertMaterial({ color: 0xa7c97f });
 const lampTex = dotTex(true);
 const lampMat = new THREE.PointsMaterial({ size: 7, map: lampTex, vertexColors: true, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true, fog: false });
 const carLightMat = new THREE.PointsMaterial({ size: 3.2, map: lampTex, vertexColors: true, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true, fog: false });
@@ -938,17 +945,17 @@ function drawGround(c) {
   const cv = document.createElement('canvas'); cv.width = cv.height = PX;
   const g = cv.getContext('2d');
   const X = x => (x + E) * k, Z = z => (z + E) * k, L = m => m * k;
-  g.fillStyle = '#86b866'; g.fillRect(0, 0, PX, PX);
+  const G = PAL.ground; g.fillStyle = G.grass; g.fillRect(0, 0, PX, PX);
   for (let i = 0; i < 500; i++) { g.fillStyle = rnd() < 0.5 ? 'rgba(60,110,40,0.10)' : 'rgba(200,220,120,0.08)'; g.beginPath(); g.arc(rnd() * PX, rnd() * PX, 10 + rnd() * 60, 0, 6.283); g.fill(); }
-  const ZC = { down: '#bdb8ae', mid: '#aebb98', sub: '#93c06c', ind: '#aaa395' };
+  const ZC = G;
   for (const b of c.blocks) {
-    g.fillStyle = '#d4d0c6'; g.fillRect(X(b.x0), Z(b.z0), L(BL), L(BL));
-    g.fillStyle = b.park ? '#5c9e4c' : ZC[b.zone]; g.fillRect(X(b.x0 + 2), Z(b.z0 + 2), L(BL - 4), L(BL - 4));
+    g.fillStyle = G.walk; g.fillRect(X(b.x0), Z(b.z0), L(BL), L(BL));
+    g.fillStyle = b.park ? G.park : ZC[b.zone]; g.fillRect(X(b.x0 + 2), Z(b.z0 + 2), L(BL - 4), L(BL - 4));
     if (b.park) {
-      g.strokeStyle = '#dccb9a'; g.lineWidth = L(2.2);
+      g.strokeStyle = G.path; g.lineWidth = L(2.2);
       g.beginPath(); g.moveTo(X(b.x0 + 2), Z(b.z0 + 2)); g.lineTo(X(b.x0 + BL - 2), Z(b.z0 + BL - 2)); g.moveTo(X(b.x0 + BL - 2), Z(b.z0 + 2)); g.lineTo(X(b.x0 + 2), Z(b.z0 + BL - 2)); g.stroke();
       g.beginPath(); g.arc(X(b.x0 + BL / 2), Z(b.z0 + BL / 2), L(7), 0, 6.283); g.stroke();
-      g.fillStyle = '#4fa3c7'; g.beginPath(); g.arc(X(b.x0 + BL / 2), Z(b.z0 + BL / 2), L(3.5), 0, 6.283); g.fill();
+      g.fillStyle = G.pond; g.beginPath(); g.arc(X(b.x0 + BL / 2), Z(b.z0 + BL / 2), L(3.5), 0, 6.283); g.fill();
     } else if (b.zone === 'down') {
       g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 1;
       for (let q = 4; q < BL - 2; q += 4) { g.beginPath(); g.moveTo(X(b.x0 + q), Z(b.z0 + 2)); g.lineTo(X(b.x0 + q), Z(b.z0 + BL - 2)); g.stroke(); }
@@ -956,14 +963,14 @@ function drawGround(c) {
   }
   const coastPoly = off => { g.beginPath(); g.moveTo(X(-E), Z(c.coastZ(-E) + off)); for (let x = -E; x <= E; x += 3) g.lineTo(X(x), Z(c.coastZ(x) + off)); g.lineTo(X(E), PX + 20); g.lineTo(X(-E), PX + 20); g.closePath(); g.fill(); };
   const riverPoly = hw => { g.beginPath(); for (let z = -E - 10; z <= E + 10; z += 3) g.lineTo(X(c.riverX(z) - hw), Z(z)); for (let z = E + 10; z >= -E - 10; z -= 3) g.lineTo(X(c.riverX(z) + hw), Z(z)); g.closePath(); g.fill(); };
-  g.fillStyle = '#e6d39c'; coastPoly(-16);
-  if (c.hasRiver) { g.fillStyle = '#b9ad84'; riverPoly(c.rW / 2 + 3.5); g.globalCompositeOperation = 'destination-out'; riverPoly(c.rW / 2); g.globalCompositeOperation = 'source-over'; }
-  g.fillStyle = '#4b5058';
+  g.fillStyle = G.sand; coastPoly(-16);
+  if (c.hasRiver) { g.fillStyle = G.bank; riverPoly(c.rW / 2 + 3.5); g.globalCompositeOperation = 'destination-out'; riverPoly(c.rW / 2); g.globalCompositeOperation = 'source-over'; }
+  g.fillStyle = G.road;
   for (let kk = 0; kk <= N; kk++) for (let i = 0; i < N; i++) {
     if (c.segH[kk * N + i]) g.fillRect(X(-H + i * P - RD / 2), Z(-H + kk * P - RD / 2), L(P + RD), L(RD));
     if (c.segV[kk * N + i]) g.fillRect(X(-H + kk * P - RD / 2), Z(-H + i * P - RD / 2), L(RD), L(P + RD));
   }
-  g.strokeStyle = '#e9d27a'; g.lineWidth = Math.max(1, L(0.4)); g.setLineDash([L(3), L(3.5)]);
+  g.strokeStyle = G.line; g.lineWidth = Math.max(1, L(0.4)); g.setLineDash([L(3), L(3.5)]);
   g.beginPath();
   for (let kk = 0; kk <= N; kk++) for (let i = 0; i < N; i++) {
     if (c.segH[kk * N + i]) { const z = Z(-H + kk * P); g.moveTo(X(-H + i * P + RD / 2 + 1), z); g.lineTo(X(-H + (i + 1) * P - RD / 2 - 1), z); }
@@ -1027,7 +1034,7 @@ function buildCity(seed, size) {
   const tn = city.trees.length / 3;
   trees = { n: tn, st: new Uint8Array(tn) };
   tMesh = new THREE.InstancedMesh(treeGeo, treeMat, Math.max(1, tn));
-  for (let i = 0; i < tn; i++) { setTree(i); tmpC.setHSL(0.24 + rnd() * 0.1, 0.45 + rnd() * 0.2, 0.32 + rnd() * 0.12); tMesh.setColorAt(i, tmpC); }
+  for (let i = 0; i < tn; i++) { setTree(i); tmpC.setHSL(0.22 + rnd() * 0.1, 0.42 + rnd() * 0.18, 0.36 + rnd() * 0.12); tMesh.setColorAt(i, tmpC); }
   tMesh.count = tn; tMesh.frustumCulled = false;
   // arabalar
   initCars();
@@ -1428,14 +1435,14 @@ function setDay(h) {
   const day = C.clamp01((el + 0.06) / 0.32), dusk = C.clamp01(1 - Math.abs(el - 0.06) / 0.28) * (el > -0.25 ? 1 : 0), night = 1 - C.clamp01((el + 0.14) / 0.22);
   U.uNight.value = night;
   U.uSunDir.value.copy(el > -0.05 ? sunD : moonD);
-  const sunC = lerpC(cA, [1, 0.95, 0.86], [1, 0.62, 0.36], dusk);
+  const sunC = lerpC(cA, [1, 0.93, 0.82], [1, 0.6, 0.38], dusk);
   U.uSunCol.value.copy(sunC).multiplyScalar(day).add(cB.setRGB(0.2, 0.25, 0.4).multiplyScalar(night * 0.7));
-  lerpC(U.uAmb.value, [0.13, 0.15, 0.26], [0.5, 0.54, 0.62], day);
-  const hor = lerpC(cB, [0.78, 0.86, 0.93], [0.96, 0.7, 0.52], dusk * 0.85);
+  lerpC(U.uAmb.value, [0.14, 0.14, 0.27], [0.56, 0.52, 0.6], day);
+  const hor = lerpC(cB, [0.95, 0.89, 0.84], [0.97, 0.68, 0.55], dusk * 0.85);
   lerpC(U.uFogCol.value, [0.05, 0.07, 0.14], [hor.r, hor.g, hor.b], day);
-  lerpC(SKY.uTop.value, [0.01, 0.02, 0.07], [0.33, 0.54, 0.86], day);
+  lerpC(SKY.uTop.value, [0.02, 0.02, 0.08], [0.47, 0.6, 0.86], day);
   SKY.uSun.value.copy(sunD); SKY.uMoon.value.copy(moonD); SKY.uSunCol.value.copy(sunC);
-  lerpC(WU.uDeep.value, [0.03, 0.06, 0.12], [0.12, 0.38, 0.52], day);
+  lerpC(WU.uDeep.value, [0.03, 0.06, 0.12], [0.2, 0.47, 0.62], day);
   WU.uSky.value.copy(U.uFogCol.value).lerp(SKY.uTop.value, 0.4);
   hemi.color.copy(U.uAmb.value).multiplyScalar(1.4); hemi.groundColor.setRGB(0.3, 0.3, 0.25).multiplyScalar(0.3 + day * 0.7); hemi.intensity = 0.9;
   sunL.color.copy(U.uSunCol.value); sunL.intensity = 0.9; sunL.position.copy(U.uSunDir.value).multiplyScalar(100);
