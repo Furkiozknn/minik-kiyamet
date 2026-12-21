@@ -21,7 +21,7 @@ for (let n = 0; n < 400; n++) {
   else if (id === 'u-yan100') act('fire', dense(C.HOUSE), 1.5, 1, 12);
   else if (id === 'u-atesh') { const s = dense(C.HOUSE); act('fire', s, 1.5, 0.6, 3); act('tornado', s, 1.5, 0.6, 10); }
   else if (id === 'u-dep60') act('quake', dense(), 1.5, 1, 14);
-  else if (id === 'u-hepsi') { for (const t of ['meteor', 'bomb', 'quake', 'flood', 'tornado', 'fire', 'lightning']) if (!tr.tools.has(t)) act(t, dense(), 1, 0.5, 4); }
+  else if (id === 'u-hepsi') { for (const t of ['meteor', 'bomb', 'quake', 'flood', 'tornado', 'fire', 'lightning', 'volcano']) if (!tr.tools.has(t)) act(t, dense(), 1, 0.5, 4); }
   else if (id === 'u-buyuk') { if (city.n < 5000) { city = C.makeCity(12, 'buyuk'); sim = new C.Sim(city, 2); tr.attach(sim); run(4); } act('meteor', dense(), 1.5, 1, 3); }
   else if (id === 'u-dirilis') { let b = -1; for (let i = 0; i < city.n; i++) if (sim.state[i]) { b = i; break; } act('repair', [city.x[b], city.z[b]], 1.5, 1, 2); }
 }

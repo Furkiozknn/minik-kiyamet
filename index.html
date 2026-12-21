@@ -92,6 +92,7 @@
   /* Dikey telefon */
   @media (max-width:600px) and (min-height:501px) {
     #top { left:6px; right:6px; top:6px; max-width:none; }
+    #t-fel.on { flex-wrap:nowrap; gap:4px; } #t-fel .tool { min-width:0; flex:1 1 0; padding:0 1px; } /* 8 felaket tek sırada */
     #stats { left:6px; right:6px; top:104px; width:auto; display:grid; grid-template-columns:1fr 1fr; column-gap:14px; }
     #stats h3 { grid-column:1 / 3; }
     #fpsRows { grid-column:1 / 3; }
@@ -115,6 +116,7 @@
     <button class="tool" data-tool="tornado" title="Hortum (5)"><i>🌪️</i><span>Hortum</span></button>
     <button class="tool" data-tool="fire" title="Yangın (6)"><i>🔥</i><span>Yangın</span></button>
     <button class="tool" data-tool="lightning" title="Yıldırım (7)"><i>⚡</i><span>Yıldırım</span></button>
+    <button class="tool" data-tool="volcano" title="Volkan (9)"><i>🌋</i><span>Volkan</span></button>
   </div>
   <div class="tabc" id="t-sehir">
     <button class="tool" data-tool="repair" title="Onar (8)"><i>🛠️</i><span>Onar</span></button>
@@ -155,7 +157,7 @@
   <div class="crow"><button class="btn" id="bPause" title="Duraklat (Boşluk)">⏸ Duraklat</button><span class="lbl" id="toolLbl" style="align-self:center"></span></div>
 </div>
 
-<div id="hint">Sol tık: aracı uygula · sürükle: kaydır<br>Sağ tık sürükle: döndür · tekerlek: yakınlaştır<br>1-8 araç · Boşluk duraklat · H arayüz</div>
+<div id="hint">Sol tık: aracı uygula · sürükle: kaydır<br>Sağ tık sürükle: döndür · tekerlek: yakınlaştır<br>1-9 araç · Boşluk duraklat · H arayüz</div>
 <div id="toast"></div>
 <div id="banner"></div>
 <button class="btn" id="bShow">Arayüzü göster</button>
@@ -165,7 +167,7 @@
     <h1>MİNİK KIYAMET</h1>
     <h2>OYUNCAK ŞEHİR FELAKET KUTUSU</h2>
     <p>Kodla üretilmiş minyatür bir kıyı şehri. Bir araç seç, şehre dokun ve ne olacağını izle. İstersen <b>Görevler</b> sekmesindeki 10 hedefi tamamla.</p>
-    <p>Göktaşı, patlama, deprem, sel, hortum, yangın, yıldırım. Sıkılırsan <b>Onar</b> ile her şeyi geri getir.</p>
+    <p>Göktaşı, patlama, deprem, sel, hortum, yangın, yıldırım, volkan. Sıkılırsan <b>Onar</b> ile her şeyi geri getir.</p>
     <p class="lbl">Fare: tıkla uygula, sürükle kaydır, sağ tık döndür, tekerlek yakınlaştır.<br>Dokunmatik: dokun uygula, tek parmak kaydır, iki parmak yakınlaştır ve döndür.</p>
     <button id="bStart">BAŞLA</button>
   </div>
@@ -195,6 +197,7 @@ const TOOLS = {
   fire:      { name: 'Yangın',   rMin: 10, rMax: 90,  r: 30 },
   lightning: { name: 'Yıldırım', rMin: 15, rMax: 80,  r: 35 },
   repair:    { name: 'Onar',     rMin: 20, rMax: 240, r: 90 },
+  volcano:   { name: 'Volkan',   rMin: 30, rMax: 160, r: 70 }, // sonda: 1-8 tuşları eskisi gibi kalır, volkan 9
 };
 const TOOL_KEYS = Object.keys(TOOLS);
 
@@ -343,6 +346,8 @@ S.apply = function (tool, x, z, p, r) {
     }
     case 'flood': this.startFlood(e); break;
     case 'tornado': e.dur = 12 + p * 6; e.w = r; e.cw = 0; e.hd = this.rng() * 6.283; e.cx = x; e.cz = z; this.fx.push(e); this.ev({ t: 'tornado', id: e.id, x, z, r, p }); break;
+    // volkan: yerden yükselen koni; tepesinde yıkım, çevresine zamanla lav bombaları düşer, düştüğü yeri tutuşturur
+    case 'volcano': e.dur = 10 + p * 4; e.acc = 0; e.cr = Math.max(8, r * 0.22); this.explode(x, z, e.cr, p * 1.2, 'volcano'); this.fx.push(e); this.ev({ t: 'volcano', id: e.id, x, z, r, p, dur: e.dur, cr: e.cr }); break;
     case 'fire': {
       const L = this.near(x, z, r).slice(); let k = 0;
       for (const i of L) { const q = Math.hypot(c.x[i] - x, c.z[i] - z) / r; if (q < 0.5 || this.rng() < 0.6 * (1 - q) + 0.1) if (this.ignite(i, 0.15 + 0.2 * p)) k++; }
@@ -398,6 +403,13 @@ S.update = function (e) {
   const c = this.c, T = this.t - e.t0;
   switch (e.tool) {
     case 'meteor': if (this.t >= e.t1) { this.explode(e.x, e.z, e.r, e.p * 1.35, 'meteor'); return false; } return true;
+    case 'volcano': {
+      const on = T > 1.2 && T < e.dur;
+      if (on) { e.acc += (2 + 2.5 * e.p) * DT; while (e.acc >= 1) { e.acc -= 1; const a = this.rng() * 6.283, d = e.cr + (e.r - e.cr) * Math.sqrt(this.rng()); this.explode(e.x + Math.cos(a) * d, e.z + Math.sin(a) * d, 7 + 6 * e.p, 0.75 * e.p, 'lava'); } }
+      // krater çevresi lav: sürekli hasar ve tutuşma
+      if (on && (this.steps & 7) === 0) for (const i of this.near(e.x, e.z, e.cr * 1.6)) { if (this.state[i]) continue; this.damage(i, 0.06 * e.p); if (!this.inBurn[i] && this.rng() < 0.15) this.ignite(i, 0.2); }
+      return T < e.dur + 0.5;
+    }
     case 'quake': {
       e.amp = clamp01(T / 1.2) * clamp01((e.dur - T) / 2) * e.p;
       for (let k = 0; k < e.list.length; k++) {
@@ -479,7 +491,7 @@ S.stats = function () {
   return { n, destroyed: this.destroyed, damaged: dam, burning, embers: this.burning.length, areaHa: this.hitCount / 100, pct: n ? 100 * sum / n : 0, uses: this.uses, active: this.fx.length };
 };
 // Otomatik deneme için rastgele eylem
-const BOT_W = { meteor: 2, bomb: 3, quake: 1, flood: 1, tornado: 1.5, fire: 2, lightning: 2, repair: 1 };
+const BOT_W = { meteor: 2, bomb: 3, quake: 1, flood: 1, tornado: 1.5, fire: 2, lightning: 2, repair: 1, volcano: 1 };
 function randomAction(rnd, city) {
   let s = 0; for (const k in BOT_W) s += BOT_W[k];
   let r = rnd() * s, tool = 'bomb';
@@ -508,7 +520,7 @@ const USTA = [
   { id: 'u-hor60', ad: 'Tek hortumla 60 bina yık' },
   { id: 'u-yan100', ad: 'Aynı anda 100 bina yansın' },
   { id: 'u-atesh', ad: 'Hortumu yangına sok' },
-  { id: 'u-hepsi', ad: '7 felaketin hepsini kullan' },
+  { id: 'u-hepsi', ad: '8 felaketin hepsini kullan' },
   { id: 'u-buyuk', ad: 'Büyük şehrin yarısını yık' },
   { id: 'u-dirilis', ad: 'Yarı yıkık şehri tam onar' },
 ];
@@ -521,7 +533,7 @@ Tracker.prototype.give = function (id) {
 };
 Tracker.prototype.onApply = function (e) {
   if (!e) return; this.give('ilk');
-  if (e.tool !== 'repair') { this.tools.add(e.tool); if (this.tools.size >= 7) this.give('u-hepsi'); }
+  if (e.tool !== 'repair') { this.tools.add(e.tool); if (this.tools.size >= 8) this.give('u-hepsi'); }
   const W = { meteor: 6, quake: e.dur || 0, tornado: e.dur || 0 }[e.tool];
   if (W) this.win.push({ tool: e.tool, d0: this.sim.destroyed, t1: this.sim.t + W + 0.5 });
 };
@@ -873,11 +885,17 @@ function clearDecals(x, z, r) {
 // ---------- imleç halkası ----------
 const cursor = new THREE.Mesh(new THREE.RingGeometry(0.95, 1, 72).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffd166, transparent: true, opacity: 0.75, depthTest: false, depthWrite: false, fog: false }));
 cursor.renderOrder = 10; cursor.visible = false; scene.add(cursor);
-const TOOL_COL = { meteor: 0xffa24d, bomb: 0xff6a3d, quake: 0xd9b36a, flood: 0x5cc8ff, tornado: 0xb8c4d0, fire: 0xff5a2a, lightning: 0xbfe0ff, repair: 0x7dffb0 };
+const TOOL_COL = { meteor: 0xffa24d, bomb: 0xff6a3d, quake: 0xd9b36a, flood: 0x5cc8ff, tornado: 0xb8c4d0, fire: 0xff5a2a, lightning: 0xbfe0ff, repair: 0x7dffb0, volcano: 0xff7a3d };
 
 // ---------- havuzlu efekt nesneleri: göktaşı, hortum hunisi, sel diski, şimşek ----------
 const meteorMeshes = [];
 for (let k = 0; k < 4; k++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xffc27a, fog: false })); m.visible = false; scene.add(m); meteorMeshes.push(m); }
+// volkan konisi: koyu kaya gövde + kızgın krater ağzı (tepe ayrı mesh, sönerken kararır)
+const volcGeo = new THREE.CylinderGeometry(0.22, 1, 1, 14, 3, true).translate(0, 0.5, 0);
+{ const P = volcGeo.attributes.position; for (let i = 0; i < P.count; i++) { const y = P.getY(i); if (y > 0.05 && y < 0.95) { const k = 1 + Math.sin(i * 2.3) * 0.08; P.setX(i, P.getX(i) * k); P.setZ(i, P.getZ(i) * k); } } volcGeo.computeVertexNormals(); }
+const volcMat = new THREE.MeshLambertMaterial({ color: 0x6a4e42 }), lavaMat = new THREE.MeshBasicMaterial({ color: 0xff6a20, fog: false });
+const volcs = [];
+for (let k = 0; k < 3; k++) { const g = new THREE.Group(), m = new THREE.Mesh(volcGeo, volcMat), top = new THREE.Mesh(new THREE.CircleGeometry(0.22, 14).rotateX(-Math.PI / 2).translate(0, 0.995, 0), lavaMat.clone()); g.add(m, top); g.visible = false; g.userData.top = top; scene.add(g); volcs.push(g); }
 const funnelPts = []; for (let i = 0; i <= 14; i++) { const y = i / 14; funnelPts.push(new THREE.Vector2(0.1 + Math.pow(y, 1.7) * 1.0 + Math.sin(y * 9) * 0.02, y)); }
 const funnelGeo = new THREE.LatheGeometry(funnelPts, 28);
 const funnels = [];
@@ -1053,7 +1071,7 @@ function buildCity(seed, size) {
   FIRE.n = SMOKE.n = 0; clearDecals(0, 0, 1e9);
   for (const r of rings) { r.on = false; r.ring.visible = r.dome.visible = false; }
   for (const f of fballs) { f.on = false; f.m.visible = false; }
-  for (const m of meteorMeshes) m.visible = false; for (const m of funnels) m.visible = false; for (const m of floods) m.visible = false;
+  for (const m of meteorMeshes) m.visible = false; for (const m of funnels) m.visible = false; for (const m of volcs) m.visible = false; for (const m of floods) m.visible = false;
   fxSlots.clear(); U.uFlash.value.w = 0; shakeAmp = 0;
   $('seedLbl').textContent = 'Tohum ' + city.seed + ' · ' + city.n + ' bina';
   for (const b of document.querySelectorAll('[data-size]')) b.classList.toggle('on', b.dataset.size === city.size);
@@ -1309,6 +1327,13 @@ function fireStartFX(e) {
   decal(e.x, e.z, e.r * 0.5, 0x3a302a); treesHit(e.x, e.z, e.r * 0.7, 1);
   sfx('ignite', e.x, e.z);
 }
+function lavaFX(x, z, R) { // düşen lav bombası: küçük kıvılcım, koyu iz; büyük patlama efektini her bombada çalıştırmaz
+  const q = qPart, n = 14 * q | 0;
+  for (let i = 0; i < n; i++) { const a = rnd() * 6.283, sp = R * (0.4 + rnd()); FIRE.emit(x, 2, z, Math.cos(a) * sp, 6 + rnd() * 10, Math.sin(a) * sp, 0.5 + rnd() * 0.5, R * 0.3, R * 0.1, 1, 0.55, 0.15, 0.7, 0.15, 0.03, 0.95, 1.2, 14); }
+  for (let i = 0; i < 4 * q; i++) SMOKE.emit(x, 3, z, (rnd() - 0.5) * 3, 4 + rnd() * 4, (rnd() - 0.5) * 3, 3 + rnd() * 2, R * 0.4, R * 1.4, 0.3, 0.26, 0.24, 0.5, 0.47, 0.45, 0.6, 0.4, -0.4);
+  decal(x, z, R * 0.55, 0x3a1e14); treesHit(x, z, R * 0.6, 1);
+  if (rnd() < 0.35) sfx('boom', x, z, 0.12);
+}
 function quakeFX(e) {
   for (let k = 0; k < 4; k++) { const a = rnd() * 6.283, r = rnd() * e.r * 0.7; decal(e.x + Math.cos(a) * r, e.z + Math.sin(a) * r, 10 + rnd() * 18, 0x5a4a3a); }
   sfx('crumble', e.x, e.z, 1);
@@ -1323,7 +1348,8 @@ function handleEvents() {
   }
   for (const e of E) {
     switch (e.t) {
-      case 'boom': boomFX(e.x, e.z, e.r, e.p, e.kind); break;
+      case 'boom': if (e.kind === 'lava') lavaFX(e.x, e.z, e.r); else boomFX(e.x, e.z, e.r, e.p, e.kind); break;
+      case 'volcano': decal(e.x, e.z, e.cr * 1.8, 0x2a1d18); treesHit(e.x, e.z, e.cr * 1.8, 1); sfx('crumble', e.x, e.z, 1.4); shake(Math.min(5, e.r * 3 / Math.max(80, camDist(e.x, e.z)))); break;
       case 'collapse': collapseFX(e.i); break;
       case 'ignite': if (rnd() < 0.3) sfx('ignite', city.x[e.i], city.z[e.i]); break;
       case 'strike': strikeFX(e); break;
@@ -1351,6 +1377,19 @@ function updEffects(dt) {
   for (const v of q) v.set(0, 0, 1, 0);
   for (const e of sim.fx) {
     live.add(e.id);
+    if (e.tool === 'volcano') {
+      const g = slot(e, volcs); if (!g) continue;
+      const T = sim.t + sim.acc - e.t0, up = Math.min(1, T / 1.2), fade = Math.max(0, Math.min(1, (e.dur + 0.5 - T) / 3)), H = e.cr * 2.6 * (0.3 + 0.7 * up * up * (3 - 2 * up));
+      g.visible = true; g.position.set(e.x, 0, e.z); g.scale.set(e.cr * 1.7, H, e.cr * 1.7);
+      g.userData.top.material.color.setRGB(1, 0.25 + 0.2 * fade, 0.06).multiplyScalar(0.25 + 0.75 * fade);
+      rumble = Math.max(rumble, 0.35 * fade);
+      if (fade > 0.05) for (let k = 0; k < (3 + 3 * e.p) * qp; k++) {
+        const a = rnd() * 6.283, r = e.cr * 0.25 * rnd();
+        FIRE.emit(e.x + Math.cos(a) * r, H, e.z + Math.sin(a) * r, Math.cos(a) * 6, 16 + rnd() * 18, Math.sin(a) * 6, 0.7 + rnd() * 0.6, e.cr * 0.18, e.cr * 0.05, 1, 0.6, 0.2, 0.8, 0.18, 0.04, 0.95, 0.6, 16);
+        if (rnd() < 0.5) SMOKE.emit(e.x, H + 4, e.z, (rnd() - 0.5) * 4, 10 + rnd() * 8, (rnd() - 0.5) * 4, 4 + rnd() * 3, e.cr * 0.35, e.cr * 1.2, 0.22, 0.19, 0.18, 0.42, 0.4, 0.39, 0.7 * fade, 0.3, -0.6);
+      }
+      continue;
+    }
     if (e.tool === 'meteor') {
       const m = slot(e, meteorMeshes); if (!m) continue;
       const f = Math.min(1, (sim.t + sim.acc - e.t0) / (e.t1 - e.t0)), H0 = 520, off = 420;
@@ -1544,7 +1583,7 @@ addEventListener('keydown', e => {
   if (e.target && e.target.tagName === 'INPUT' && e.code !== 'Space') return;
   keys.add(e.code);
   const n = parseInt(e.key, 10);
-  if (n >= 1 && n <= 8) { selectTool(C.TOOL_KEYS[n - 1]); if (n === 8) document.querySelector('[data-tab=sehir]').click(); else document.querySelector('[data-tab=fel]').click(); }
+  if (n >= 1 && n <= 9) { selectTool(C.TOOL_KEYS[n - 1]); if (n === 8) document.querySelector('[data-tab=sehir]').click(); else document.querySelector('[data-tab=fel]').click(); }
   else if (e.code === 'Space') { e.preventDefault(); setPause(!paused); }
   else if (e.code === 'KeyF') setFps(!showFps);
   else if (e.code === 'KeyH') document.body.classList.toggle('hideui');

@@ -72,3 +72,14 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 - Kare hızı 56 → 56. Konsol hatası 0. 640x360'ta da kaydırmasız.
 - Yedekler: değişiklik öncesi `_yedek\sehir-sandbox_20261219-010716_gorsel-oncesi.zip`; sonrası aşağıdaki satırda.
 - Görsel yenileme sonrası: `_yedek\sehir-sandbox_20261219-021638_gorsel-yenileme.zip`
+
+## Yeni felaket: Volkan (19.12.2026)
+- Neden: REKABET'te görevler çabuk bitiyor, araç sayısı rakiplerden az; yeni bir oynanış birleşimi istendi (ateş hortumu gibi).
+- Kural: şehirden yükselen koni; tepesinde ilk yıkım, ardından 10–14 sn boyunca çevreye lav bombaları düşer, düştüğü yeri yıkar ve tutuşturur; krater çevresi sürekli yanar. Güç ve yarıçap kaydırıcılarına uyar. Tuş 9 (1-8 eski yerinde). "Hepsini kullan" usta görevi artık 8 felaket.
+- Görünüm: kaya koni, kızgın krater ağzı, kıvılcım ve duman sütunu; lav bombası için hafif efekt (her bombada büyük patlama efekti çalıştırılmıyor).
+- Dar telefon ekranında (390 px) 8 felaket düğmesi tek sıraya sığacak biçimde daraltıldı.
+- Test: `node test/core.test.mjs` geçti; orta şehirde 57 lav bombası, 20 yıkım, 11 tutuşma, 15,5 sn; tekrar oynatma aynı; 8. felaket olmadan usta görevi verilmiyor.
+- Tarayıcı (başsız Edge): 1280x720'de koni ve lav yağmuru görünüyor, 64 bina yıkıldı, 57 kare/sn, hata 0; 390x844'te düğmeler tek sırada, panel taşmıyor.
+- Test edilemeyen: dokunmatik cihazda gerçek kullanım; ses dengesinin kulakla kontrolü.
+- Önerilen sürüm **v0.4.0**. README satırı: "v0.4.0: yeni felaket Volkan — yükselen koni çevresine lav yağdırır ve yangın çıkarır (tuş 9)."
+- Yedek: `_yedek\sehir-sandbox_20261219-042643_volkan.zip`.

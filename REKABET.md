@@ -227,3 +227,6 @@ Yerel sunucu, başsız Edge, tam görünür alan öykünmesi.
 - **İki kişi kipi:** yok. Oyun tek kişilik serbest bir yıkım kutusu.
 - **Yayın görselleri yeniden üretildi:** kapak, ikon, afiş ve 4 ekran görüntüsü, yeni görünüşle.
 - **Test edilemeyen:** Intel UHD'de gerçek tarayıcı penceresi, renk körlüğü (bilgi yalnız renkle verilmiyor; görev ✓/○ işaretli, ama simülasyonla bakılmadı).
+
+## 10. Volkan (içerik, 19 Aralık 2026)
+Görev bitince hedefin sürmesi usta görevleriyle çözülmüştü; kalan en değerli içerik eksiği yeni bir felaket ve birleşimdi. Volkan eklendi: yangınla birleşir, yıkım ve tutuşturma süreye yayılır (ayrıntı DURUM.md).

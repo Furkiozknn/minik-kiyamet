@@ -147,7 +147,8 @@ console.log('tek uygulama (orta güç, varsayılan yarıçap): ' + Object.entrie
   let fn = 0, ig = 0; for (let g = 0; g < 60 * 20; g++) { s.step(); for (const v of s.events) { if (v.t === 'firenado') fn++; if (v.t === 'ignite' && fn) ig++; } tr.consume(s.events); s.events.length = 0; }
   ok(fn === 1 && ig > 0 && tr.done.has('u-atesh'), 'ateş hortumu oluşmadı ya da tutuşturmadı');
   for (const t of ['meteor', 'bomb', 'quake', 'flood', 'lightning']) tr.onApply(s.apply(t, x, z, 1, 30));
-  ok(tr.done.has('u-hepsi'), '7 felaket görevi verilmedi');
+  ok(!tr.done.has('u-hepsi'), 'volkan kullanılmadan 8 felaket görevi verildi');
+  tr.onApply(s.apply('volcano', x, z, 1, 60)); ok(tr.done.has('u-hepsi'), '8 felaket görevi verilmedi');
   // büyük şehrin yarısını yık, sonra tamamen onar
   const cb = C.makeCity(41, 'buyuk'), sb = new C.Sim(cb, 3), tb = new C.Tracker(base); tb.attach(sb);
   for (let k = 0; k < 80 && !tb.done.has('u-buyuk'); k++) { const j = (k * 389) % cb.n; tb.onApply(sb.apply('meteor', cb.x[j], cb.z[j], 2, 160)); steps(sb, tb, 60); }
@@ -159,6 +160,19 @@ console.log('tek uygulama (orta güç, varsayılan yarıçap): ' + Object.entrie
   const b = new C.Sim(c, 9); b.queue = a.log.map(o => Object.assign({}, o)); run(b, 18);
   ok(a.destroyed === b.destroyed && a.dmg.every((v, k) => v === b.dmg[k]), 'ateş hortumlu tekrar oynatma farklı');
   console.log('usta görevleri: ulaşılan ' + JSON.stringify(got) + ', ateş hortumu ' + fn + ' kez, sonrasında ' + ig + ' tutuşma');
+}
+// Volkan: koni krateri yıkar, çevreye lav bombaları düşer ve tutuşturur, süre sonunda biter; tekrar oynatma aynı
+{
+  const run = () => { const c = C.makeCity(7, 'orta'), s = new C.Sim(c, 5); let i0 = 0; for (let i = 0; i < c.n; i++) if (Math.hypot(c.x[i], c.z[i]) < Math.hypot(c.x[i0], c.z[i0])) i0 = i;
+    s.apply('volcano', c.x[i0], c.z[i0], 1, 90); let lava = 0, ign = 0, gone = -1, maxB = 0;
+    for (let g = 0; g < 60 * 30; g++) { s.step(); for (const v of s.events) { if (v.t === 'boom' && v.kind === 'lava') lava++; if (v.t === 'ignite') ign++; } s.events.length = 0; maxB = Math.max(maxB, s.burning.length); if (gone < 0 && !s.fx.some(e => e.tool === 'volcano')) gone = s.t; }
+    return { s, lava, ign, gone, maxB }; };
+  const a = run(), b = run();
+  ok(a.lava >= 20 && a.lava <= 80, 'lav bombası sayısı beklenmedik: ' + a.lava);
+  ok(a.s.destroyed >= 15, 'volkan yeterince yıkmadı: ' + a.s.destroyed); ok(a.ign > 5, 'volkan tutuşturmadı');
+  ok(a.gone > 10 && a.gone < 20, 'volkan süresi beklenmedik: ' + a.gone);
+  ok(a.s.destroyed === b.s.destroyed && a.lava === b.lava, 'volkan belirlenimci değil');
+  console.log(`volkan: ${a.lava} lav bombası, ${a.s.destroyed} yıkım, ${a.ign} tutuşma, en çok ${a.maxB} yanan, ${a.gone.toFixed(1)} sn sürdü`);
 }
 console.log(`${fails === 0 ? 'TÜM TESTLER GEÇTİ' : fails + ' HATA'}  (${((Date.now() - t0) / 1000).toFixed(1)} sn)`);
 process.exitCode = fails ? 1 : 0;
