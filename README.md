@@ -41,7 +41,7 @@ URL seçenekleri: `?seed=` `?boyut=kucuk|orta|buyuk` `?saat=` `?intro=0` `?sessi
 ## Bilinen eksikler
 
 Prototip. İlk 10 görev kısa sürede biter; ardından 8 usta görevi açılır, onlar da bitince yalnız serbest oyun kalır. Gerçek telefon, Firefox ve Safari
-denenmedi. Ayrıntı: [DURUM.md](DURUM.md), [DEGERLENDIRME.md](DEGERLENDIRME.md).
+denenmedi. Ayrıntı: [DURUM.md](DURUM.md).
 
 ## Sürüm
 

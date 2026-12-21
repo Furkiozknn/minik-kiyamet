@@ -1,5 +1,5 @@
 // Varsayımsal harcama senaryosu (_ortak\DEGERLENDIRME.md 2b) için ölçüm: bedava oynayan, görevleri bilerek kovalayan
-// bir oyuncu 10 görevin hepsine ne kadar sürede ulaşır? (Oyunda satılacak bir şey yok; bkz. DEGERLENDIRME.md 2b.)
+// bir oyuncu 10 görevin hepsine ne kadar sürede ulaşır? (Oyunda satılacak bir şey yok; bkz. _ortak\DEGERLENDIRME.md 2b.)
 // node test/harcama-sim.mjs
 import fs from 'node:fs';
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');

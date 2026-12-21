@@ -1,4 +1,4 @@
-// Sekiz oyuncu profili simülasyonu: node test/profil-sim.mjs > test/sonuc/profil-<etiket>.txt
+// Sekiz oyuncu profili simülasyonu: node test/profil-sim.mjs
 // Her profil oyunun kendi çekirdeğiyle, kendi hedefi, temposu, araç seçimi ve ayarlarıyla oynar.
 import fs from 'node:fs';
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');

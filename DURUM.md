@@ -20,13 +20,13 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
   - gün/gece ve gece ışıkları, prosedürel WebAudio sesi;
   - arabalar ve sokak lambaları.
 - **Aşama 5:** tekrar oynatma, ekran görüntüsü (PNG), şehir boyutu seçenekleri.
-- **Değerlendirmeyle eklenenler** (ayrıntı `DEGERLENDIRME.md`, puan 6,6/10):
+- **Değerlendirmeyle eklenenler** (puan 6,6/10):
   - 10 görev, kalıcı kayıt;
   - denize düşen göktaşının dev dalgası;
   - enkaza tıklama bildirimi;
   - duraklatma düzeltmesi;
   - telefon düzeni.
-- **Rekabet incelemesiyle eklenenler** (18 Ara akşam, ayrıntı `REKABET.md`):
+- **Rekabet incelemesiyle eklenenler** (18 Ara akşam):
   - 8 usta görevi: 10 görev bitince açılır, liste aynı yerde usta görevlerine geçer.
   - Ateş hortumu: yanan binaya giren hortum alev alır ve yolunu tutuşturur.
 - **URL seçenekleri:** `?seed=` `?boyut=kucuk|orta|buyuk` `?bot=1` `?fps=1` `?saat=` `?intro=0` `?sessiz`
@@ -68,7 +68,7 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 Önceki: v0.2.0 — 10 görev bitince açılan 8 usta görevi; yangına giren hortum ateş hortumuna dönüşüyor.
 
 ## Görsel yenileme (19.12.2026)
-- "Oyuncak kutusu" yönü. Palet CSS `:root` ve `PAL` içinde tek yerde. Ayrıntı ve ölçümler REKABET.md §9.
+- "Oyuncak kutusu" yönü. Palet CSS `:root` ve `PAL` içinde tek yerde.
 - Kare hızı 56 → 56. Konsol hatası 0. 640x360'ta da kaydırmasız.
 - Yedekler: değişiklik öncesi `_yedek\sehir-sandbox_20261219-010716_gorsel-oncesi.zip`; sonrası aşağıdaki satırda.
 - Görsel yenileme sonrası: `_yedek\sehir-sandbox_20261219-021638_gorsel-yenileme.zip`
