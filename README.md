@@ -4,7 +4,7 @@
 
 Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tohumdan bir şehir üret, üstüne göktaşı, deprem, sel, hortum,
 yangın ya da yıldırım gönder, sonra onar. Tek `index.html` dosyası; three.js ile yapıldı, bütün görseller ve
-sesler kodla üretilir.
+ses efektleri kodla üretilir.
 
 A toy-city disaster sandbox for the browser: generate a city from a seed, drop meteors, quakes, floods,
 tornadoes, fires and lightning on it, then repair it. One `index.html`, made with three.js.
@@ -15,7 +15,9 @@ tornadoes, fires and lightning on it, then repair it. One `index.html`, made wit
 
 - Tohumlu şehir üretimi: yollar, parseller, park, sahil, nehir, köprüler; üç şehir boyutu
 - Yedi felaket ve onarım aracı; güç ve yarıçap ayarı
-- On görev, kalıcı kayıt
+- Kıyamet Siparişleri: sonu olmayan bölümler. Sayılı hakla kırmızı alanı yık, yeşil mahalleyi koru, 3 yıldız topla
+- On görev ve sekiz usta görevi, kalıcı kayıt
+- Müzik: Abstraction (Tallbeard Studios), CC0; bkz. [muzik/KAYNAK.txt](muzik/KAYNAK.txt)
 - Gün ve gece, arabalar, sokak lambaları, kodla üretilen ses
 - Zaman hızı, duraklatma, tekrar oynatma, ekran görüntüsü alma
 - Telefon ekranına uyan düzen (gerçek telefonda denenmedi)
@@ -34,17 +36,19 @@ Testler:
 
 ```
 node test/core.test.mjs
+node test/siparis-sim.mjs 1 24 20   # siparişler ulaşılabilir mi
 ```
 
 URL seçenekleri: `?seed=` `?boyut=kucuk|orta|buyuk` `?saat=` `?intro=0` `?sessiz`
 
 ## Bilinen eksikler
 
-Prototip. İlk 10 görev kısa sürede biter; ardından 8 usta görevi açılır, onlar da bitince yalnız serbest oyun kalır. Gerçek telefon, Firefox ve Safari
+Prototip. Siparişlerin zorluğu 29. siparişten sonra artmaz; aynı 7 araç takımı döner. Gerçek telefon, Firefox ve Safari
 denenmedi. Ayrıntı: [DURUM.md](DURUM.md).
 
 ## Sürüm
 
+- `v0.5.0`: Kıyamet Siparişleri (sonsuz bölüm, yıldızlar), müzik; önemli bildirimler artık birbirini örtmez, sıraya girer.
 - `v0.4.0`: yeni felaket Volkan (tuş 9): yükselen koni çevresine lav yağdırır ve yangın çıkarır. "Hepsini kullan" usta görevi artık 8 felaket istiyor.
 - `v0.3.0`: yeni "oyuncak kutusu" görünüşü: krem arayüz, sıcak pastel şehir, daha okunur yazılar.
 - `v0.2.0`: 10 görev bitince açılan 8 usta görevi; yangına giren hortum ateş hortumuna dönüşüp yolunu tutuşturur.

@@ -43,8 +43,7 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 
 ## Bekleyen ve bilinen eksikler
 - Tarayıcıda tekrar oynatma küçük fark verdi (146 ↔ 143 bina). Çekirdekte birebir aynı.
-- Usta görevleri de bitince yeni hedef yok. Enkazın ayrıntısı yok.
-- Aynı anda iki bildirim gelince sonuncusu öncekini örtüyor (ör. ateş hortumu ve görev).
+- Enkazın ayrıntısı yok.
 - Yalnız Türkçe; İngilizce önerildi (büyük iş).
 - **Denenmedi:** gerçek telefon ve dokunmatik, Firefox ve Safari, itch.io iframe.
 
@@ -83,3 +82,11 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 - Test edilemeyen: dokunmatik cihazda gerçek kullanım; ses dengesinin kulakla kontrolü.
 - Önerilen sürüm **v0.4.0**. README satırı: "v0.4.0: yeni felaket Volkan — yükselen koni çevresine lav yağdırır ve yangın çıkarır (tuş 9)."
 - Yedek: `_yedek\sehir-sandbox_20261219-042643_volkan.zip`.
+
+## Kıyamet Siparişleri ve müzik (22.12.2026, v0.5.0)
+- Neden: usta görevleri bitince hedef kalmıyordu; bildirimler birbirini örtüyordu.
+- Kural: Siparişler sekmesi. Her numara herkeste aynı şehir ve aynı bölgeler. Kırmızı alanda yeterli bina yık, yeşil mahallelerde kaybı sınırda tut; yalnız iki araç ve 3-5 hak var. Yıldız: teslim + kayıpsız + bir hak artırma. Onar aracı olan siparişlerde kayıp geri alınabilir; düşük güçlü sel yangını yıkmadan söndürür. 7 araç takımı döner, zorluk 29. siparişe kadar artar.
+- Ulaşılabilirlik: `node test/siparis-sim.mjs` rastgele nişan alan modelle 1-36 siparişleri dener; ilk siparişler %70-100, geç siparişler çoğunlukla %50-90, en zorları %21.
+- Bildirimler: görev, ateş hortumu, dev dalga gibi önemliler sıraya girer; araç adı gibi sıradanlar onları örtmez.
+- Müzik: CC0 "Sketchbook 2024-02-21_02" (Abstraction). Model paketi kullanılmadı: şehir tek InstancedMesh ve özel gölgelendiriciyle hasar alıyor, hazır bina modelleri bu yapıya ve görünüşe uymuyor.
+- Test edilemeyen: gerçek oyuncuyla sipariş zorluğu, müziğin kulakla dengesi.

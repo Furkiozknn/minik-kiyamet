@@ -174,5 +174,18 @@ console.log('tek uygulama (orta güç, varsayılan yarıçap): ' + Object.entrie
   ok(a.s.destroyed === b.s.destroyed && a.lava === b.lava, 'volkan belirlenimci değil');
   console.log(`volkan: ${a.lava} lav bombası, ${a.s.destroyed} yıkım, ${a.ign} tutuşma, en çok ${a.maxB} yanan, ${a.gone.toFixed(1)} sn sürdü`);
 }
+// Kıyamet Siparişleri: belirlenimci, bölgeler ayrık, hak ve araç sınırı, onarım kaybı geri alır, yıldızlar doğru
+{
+  for (let n = 1; n <= 40; n++) { const q = C.sipSehir(n), c = C.makeCity(q.seed, q.size), o = C.makeOrder(n, c), o2 = C.makeOrder(n, c);
+    ok(o && JSON.stringify(o) === JSON.stringify(o2), n + '. sipariş üretilemedi ya da belirlenimci değil'); if (!o) continue;
+    const T = new Set(o.target.ids); ok(o.need <= T.size && o.need >= 6 && o.safe.length >= 1 && o.safe.every(s => s.ids.every(i => !T.has(i))), n + '. sipariş bölgeleri bozuk'); }
+  const q = C.sipSehir(3), c = C.makeCity(q.seed, q.size), o = C.makeOrder(3, c), mk = () => { const s = new C.Sim(c, 1); return [s, new C.OrderRun(o, s)]; }, git = (s, r, sn) => { for (let k = 0; k < sn * 30 && !r.sonuc; k++) { s.step(); s.events.length = 0; r.tick(); } };
+  let [s, r] = mk(); ok(!r.canApply('quake') && r.canApply('meteor') && r.canApply('repair'), 'araç sınırı çalışmıyor'); git(s, r, 3); ok(!r.sonuc, 'hamlesiz sonuç geldi');
+  s.burning.length = 0; for (const i of o.target.ids) s.collapse(i); r.onApply({}); s.fx.length = 0; git(s, r, 4); ok(r.sonuc && r.sonuc.ok && r.sonuc.yildiz === 3, 'kusursuz teslim 3 yıldız değil');
+  [s, r] = mk(); for (const i of o.target.ids) s.collapse(i); s.collapse(o.safe[0].ids[0]); r.onApply({}); git(s, r, 4); ok(!r.sonuc && r.kayip === 1, 'onarım hakkı varken sipariş erken bitti');
+  r.onApply(s.apply('repair', c.x[o.safe[0].ids[0]], c.z[o.safe[0].ids[0]], 1, 20)); git(s, r, 4); ok(r.sonuc && r.sonuc.ok && r.kayip === 0, 'onarım kaybı geri almadı');
+  [s, r] = mk(); for (let k = 0; k < o.hak; k++) r.onApply({}); ok(!r.canApply('meteor'), 'hak bitince araç çalıştı'); git(s, r, 4); ok(r.sonuc && !r.sonuc.ok, 'hedef tutmadan hak bitince sipariş düşmedi');
+  console.log('siparişler: 40 sipariş üretildi, kurallar doğru');
+}
 console.log(`${fails === 0 ? 'TÜM TESTLER GEÇTİ' : fails + ' HATA'}  (${((Date.now() - t0) / 1000).toFixed(1)} sn)`);
 process.exitCode = fails ? 1 : 0;

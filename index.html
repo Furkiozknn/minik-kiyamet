@@ -66,6 +66,13 @@
   #bStart { margin-top:10px; border:0; border-radius:14px; padding:12px 38px; font-size:20px; font-weight:900; color:#fff;
     background:linear-gradient(#ee6a5e,#d94b40); box-shadow:0 5px 0 var(--accT); text-shadow:0 1px 0 rgba(0,0,0,.25); }
   #bStart:active { transform:translateY(3px); box-shadow:0 2px 0 var(--accT); }
+  .btn:disabled { opacity:.35; cursor:default; } #sipAr { display:flex; gap:6px; } #sipAr:empty { display:none; }
+  #sipP { display:none; right:10px; top:10px; width:200px; padding:8px 11px; font-size:13px; }
+  #sipP h3 { margin:0 0 4px; font-size:12px; letter-spacing:1px; color:var(--lav); } #sipP .kir { color:#c2352a; font-weight:700; } #sipP .yes { color:var(--ok); font-weight:700; } #sipP .btn { margin-top:5px; width:100%; }
+  body.sip #stats { display:none !important; } body.sip #sipP { display:block; } .tool.yasak { opacity:.28; filter:grayscale(1); }
+  #sonuc { position:fixed; inset:0; display:none; align-items:center; justify-content:center; padding:12px; box-sizing:border-box; background:radial-gradient(ellipse at center, rgba(60,40,60,.05), rgba(39,39,68,.4)); z-index:4; }
+  #sonuc .card { background:var(--paper); border-radius:16px; padding:14px 24px 16px; text-align:center; box-shadow:0 5px 0 rgba(39,39,68,.25), 0 14px 40px rgba(39,39,68,.3); }
+  #sonuc h1 { margin:0; font-size:25px; color:var(--acc); } #rYil { font-size:42px; line-height:1.15; color:#f0a020; letter-spacing:6px; } #sonuc p { margin:4px 0 10px; font-size:14px; }
   #bShow { position:fixed; right:10px; bottom:10px; display:none; }
   body.hideui .panel, body.hideui #hint { display:none !important; }
   body.hideui #bShow { display:block; }
@@ -77,7 +84,7 @@
     .tool span { display:none; }
     .tool i { font-size:20px; }
     .btn { padding:4px 8px; font-size:12px; }
-    #stats { width:160px; font-size:11px; padding:6px 8px; }
+    #stats, #sipP { width:160px; font-size:11px; padding:6px 8px; }
     #ctrl { width:240px; font-size:11px; padding:5px 9px 6px; }
     .sl { grid-template-columns:54px 1fr 46px; gap:4px; }
     input[type=range] { margin:2px 0; }
@@ -93,6 +100,7 @@
   @media (max-width:600px) and (min-height:501px) {
     #top { left:6px; right:6px; top:6px; max-width:none; }
     #t-fel.on { flex-wrap:nowrap; gap:4px; } #t-fel .tool { min-width:0; flex:1 1 0; padding:0 1px; } /* 8 felaket tek sırada */
+    #sipP { left:6px; right:6px; top:104px; width:auto; }
     #stats { left:6px; right:6px; top:104px; width:auto; display:grid; grid-template-columns:1fr 1fr; column-gap:14px; }
     #stats h3 { grid-column:1 / 3; }
     #fpsRows { grid-column:1 / 3; }
@@ -106,7 +114,7 @@
 
 <div id="top" class="panel">
   <div class="tabs">
-    <button data-tab="fel" class="on">Felaketler</button><button data-tab="sehir">Şehir</button><button data-tab="gor">Görünüm</button><button data-tab="gorev" id="tabGorev">Görevler</button>
+    <button data-tab="fel" class="on">Felaketler</button><button data-tab="sehir">Şehir</button><button data-tab="gor">Görünüm</button><button data-tab="gorev" id="tabGorev">Görevler</button><button data-tab="sip" id="tabSip">Siparişler</button>
   </div>
   <div class="tabc on" id="t-fel">
     <button class="tool on" data-tool="meteor" title="Göktaşı (1)"><i>☄️</i><span>Göktaşı</span></button>
@@ -135,8 +143,20 @@
     <button class="btn" id="bHide" title="Arayüzü gizle (H)">Arayüzü gizle</button>
   </div>
   <div class="tabc" id="t-gorev"><ul id="gorList"></ul></div>
+  <div class="tabc" id="t-sip">
+    <button class="btn" id="bSipG" title="Önceki sipariş">◀</button><button class="btn on" id="bSip">1. siparişi al</button><button class="btn" id="bSipI" title="Sonraki sipariş">▶</button>
+    <button class="btn" id="bSipCik" style="display:none">Serbest oyna</button><span id="sipAr"></span><span class="lbl" id="sipLbl"></span>
+  </div>
 </div>
 
+<div id="sipP" class="panel">
+  <h3 id="pAd"></h3>
+  <div class="row"><span class="kir">Kırmızı alanda yık</span><b id="pHed"></b></div>
+  <div class="row"><span class="yes">Yeşilde kayıp</span><b id="pKay"></b></div>
+  <div class="row"><span>Kalan hak</span><b id="pHak"></b></div>
+  <div class="row"><span>Araç</span><b id="pAr"></b></div>
+  <div id="pDur" class="lbl"></div><button class="btn" id="bBitir" style="display:none">Onarmadan bitir</button>
+</div>
 <div id="stats" class="panel">
   <h3>ŞEHİR RAPORU</h3>
   <div class="row"><span>Yıkılan bina</span><b id="sYik">0</b></div>
@@ -158,6 +178,7 @@
 </div>
 
 <div id="hint">Sol tık: aracı uygula · sürükle: kaydır<br>Sağ tık sürükle: döndür · tekerlek: yakınlaştır<br>1-9 araç · Boşluk duraklat · H arayüz</div>
+<div id="sonuc"><div class="card"><h1 id="rAd"></h1><div id="rYil"></div><p id="rTxt"></p><div><button class="btn" id="bTekrar">Tekrar dene</button> <button class="btn on" id="bSonraki">Sonraki sipariş</button> <button class="btn" id="bSerbest">Serbest oyna</button></div></div></div>
 <div id="toast"></div>
 <div id="banner"></div>
 <button class="btn" id="bShow">Arayüzü göster</button>
@@ -166,7 +187,7 @@
   <div class="card">
     <h1>MİNİK KIYAMET</h1>
     <h2>OYUNCAK ŞEHİR FELAKET KUTUSU</h2>
-    <p>Kodla üretilmiş minyatür bir kıyı şehri. Bir araç seç, şehre dokun ve ne olacağını izle. İstersen <b>Görevler</b> sekmesindeki 10 hedefi tamamla.</p>
+    <p>Kodla üretilmiş minyatür bir kıyı şehri. Bir araç seç, şehre dokun ve ne olacağını izle. İstersen <b>Görevler</b> sekmesindeki 10 hedefi tamamla ya da <b>Siparişler</b>'de sayılı hakla kırmızı alanı yık, yeşil mahalleyi koru.</p>
     <p>Göktaşı, patlama, deprem, sel, hortum, yangın, yıldırım, volkan. Sıkılırsan <b>Onar</b> ile her şeyi geri getir.</p>
     <p class="lbl">Fare: tıkla uygula, sürükle kaydır, sağ tık döndür, tekerlek yakınlaştır.<br>Dokunmatik: dokun uygula, tek parmak kaydır, iki parmak yakınlaştır ve döndür.</p>
     <button id="bStart">BAŞLA</button>
@@ -563,7 +584,49 @@ Tracker.prototype.consume = function (events) {
   if (this.half && s.destroyed === 0) this.give('u-dirilis');
   if (s.repaired >= 150) this.give('onar');
 };
-const Core = { DT, CHALLENGES, USTA, Tracker, ROAD, BLOCK, PITCH, SIZES, TOOLS, TOOL_KEYS, VULN, HOUSE, APT, TOWER, IND, mulberry32, makeCity, Sim, randomAction, clamp01 };
+// ---------- Kıyamet Siparişleri: sonsuz bölümler. Kırmızı alanı yık, yeşil mahalleye dokunma, sayılı hakla ----------
+const SIP_ARAC = [
+  { t: ['bomb', 'meteor'], ad: 'Nişancı' }, { t: ['fire', 'flood'], ad: 'Kundakçı', ev: 1, oran: 0.38, ek: 1 }, { t: ['meteor', 'repair'], ad: 'Kır ve onar' },
+  { t: ['volcano', 'flood'], ad: 'Yanardağ', oran: 0.5, ek: 1 }, { t: ['tornado', 'repair'], ad: 'Rüzgâr avcısı', ev: 1, oran: 0.52 }, { t: ['quake', 'repair'], ad: 'Fay hattı', kule: 1 }, { t: ['bomb', 'lightning'], ad: 'Cerrah' },
+];
+function sipSehir(n) { return { seed: 7000 + n * 13, size: n > 7 && n % 3 === 0 ? 'orta' : 'kucuk' }; }
+function makeOrder(n, city) { // n: 1'den başlar; aynı numara herkeste aynı sipariştir
+  n = Math.max(1, Math.floor(n) || 1);
+  const R = mulberry32((n * 2654435761) >>> 0), K = SIP_ARAC[(n - 1) % SIP_ARAC.length], zor = Math.min(1, (n - 1) / 28), c = city, q = (x, z, r) => c.query(x, z, r, []);
+  const r = 46 + R() * 16 + zor * 14, sr = 30 + zor * 16, ara = 26 - zor * 16, nSafe = n < 4 ? 1 : n < 15 ? 2 : 3; let best = null, bs = -1;
+  for (let k = 0; k < 90; k++) {
+    const i = Math.floor(R() * c.n), x = c.x[i], z = c.z[i]; if (Math.max(Math.abs(x), Math.abs(z)) > c.H - r * 0.6) continue;
+    const ids = q(x, z, r); if (ids.length < 12) continue;
+    const safe = [], a0 = R() * 6.283;
+    for (let a = 0; a < 12 && safe.length < nSafe; a++) { const w = a0 + a * 2.4, d = r + sr + ara, sx = x + Math.cos(w) * d, sz = z + Math.sin(w) * d, L = q(sx, sz, sr);
+      if (L.length >= 7 && safe.every(o => Math.hypot(o.x - sx, o.z - sz) > sr * 2)) safe.push({ x: sx, z: sz, r: sr, ids: L }); }
+    if (!safe.length) continue;
+    let ev = 0, kule = 0; for (const j of ids) { if (c.type[j] === HOUSE) ev++; if (c.type[j] === TOWER || c.type[j] === APT) kule++; }
+    const s = safe.length * 2 + (K.ev ? ev / ids.length * 4 : K.kule ? kule / ids.length * 4 : 1) + Math.min(1, ids.length / 40);
+    if (s > bs) { bs = s; best = { x, z, r, ids, safe }; }
+  }
+  if (!best) return null;
+  const oran = (K.oran || 0.62) + zor * (K.oran ? 0.12 : 0.26), tot = best.safe.reduce((s, o) => s + o.ids.length, 0), hak = (n < 8 ? 4 : 3) + (K.ek || 0) + (K.t[1] === 'repair' && K.oran ? 1 : 0);
+  return { n, ad: K.ad, tools: K.t.slice(), hak, par: hak - 1, target: best, safe: best.safe, need: Math.max(6, Math.round(best.ids.length * oran)), maxLoss: Math.max(2, Math.round(tot * (0.2 - zor * 0.12))), safeN: tot };
+}
+const SIP_BEKLE = 40; // son hamleden sonra ortalığın durulması için en çok bu kadar benzetim sn'si beklenir
+function OrderRun(order, sim) { this.o = order; this.sim = sim; this.used = 0; this.lastT = sim.t; this.hedef = 0; this.kayip = 0; this.sonuc = null; }
+OrderRun.prototype.canApply = function (tool) { return !this.sonuc && this.used < this.o.hak && this.o.tools.includes(tool); };
+OrderRun.prototype.onApply = function (e) { if (e) { this.used++; this.lastT = this.sim.t; } };
+OrderRun.prototype.sakin = function () { // etkin felaket ve iki bölgede yanan bina kalmadı mı?
+  const s = this.sim; if (s.fx.length) return false; if (s.t - this.lastT > SIP_BEKLE) return true; if (!s.burning.length) return true;
+  const yan = L => L.some(i => s.inBurn[i] && !s.state[i]); return !yan(this.o.target.ids) && !this.o.safe.some(o => yan(o.ids));
+};
+OrderRun.prototype.tick = function () {
+  if (this.sonuc) return this.sonuc; const s = this.sim, o = this.o; let h = 0, k = 0;
+  for (const i of o.target.ids) h += s.state[i]; for (const g of o.safe) for (const i of g.ids) k += s.state[i];
+  this.hedef = h; this.kayip = k; if (!this.used || s.t - this.lastT < 1.6 || !this.sakin()) return null;
+  const tamam = h >= o.need && k <= o.maxLoss;
+  if (tamam && (k === 0 || this.used >= o.hak || !o.tools.includes('repair') || this.bitir)) return this.sonuc = { ok: true, yildiz: 1 + (k === 0 ? 1 : 0) + (this.used <= o.par ? 1 : 0), h, k };
+  if (this.used >= o.hak || (k > o.maxLoss && !o.tools.includes('repair'))) return this.sonuc = { ok: false, yildiz: 0, h, k };
+  return null;
+};
+const Core = { SIP_ARAC, sipSehir, makeOrder, OrderRun, DT, CHALLENGES, USTA, Tracker, ROAD, BLOCK, PITCH, SIZES, TOOLS, TOOL_KEYS, VULN, HOUSE, APT, TOWER, IND, mulberry32, makeCity, Sim, randomAction, clamp01 };
 if (typeof window !== 'undefined') window.Core = Core;
 if (typeof globalThis !== 'undefined') globalThis.Core = Core;
 })();
@@ -1200,6 +1263,9 @@ function auInit() {
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   AU.noise = nb;
   const loop = (type, f, q) => { const s = ctx.createBufferSource(); s.buffer = nb; s.loop = true; const fl = ctx.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const g = ctx.createGain(); g.gain.value = 0; s.connect(fl); fl.connect(g); g.connect(AU.master); s.start(); return { g, fl }; };
+  // müzik: Abstraction (CC0), bkz. muzik/KAYNAK.txt; dosya açılamazsa yalnız ortam sesi kalır
+  AU.mus = ctx.createGain(); AU.mus.gain.value = 0.22; AU.mus.connect(AU.master);
+  fetch('muzik/sehir.ogg').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).then(b => { const m = ctx.createBufferSource(); m.buffer = b; m.loop = true; m.connect(AU.mus); m.start(); window.__muzik = b.duration; }).catch(() => { });
   AU.loops = { wind: loop('bandpass', 380, 0.9), fire: loop('highpass', 2200, 0.6), rumble: loop('lowpass', 80, 1.2), water: loop('lowpass', 650, 0.6), amb: loop('lowpass', 260, 0.4) };
 }
 function setLoop(name, v, f) {
@@ -1344,7 +1410,7 @@ function handleEvents() {
   if (!replaying) tracker.consume(E);
   if (tracker.fresh.length) {
     const f = tracker.fresh.splice(0); saveDone(); drawGorev(f);
-    if (!BOT) { { const g = C.CHALLENGES.concat(C.USTA).find(g => g.id === f[0]); toast((g.id.startsWith('u-') ? 'Usta görevi tamam: ' : 'Görev tamam: ') + g.ad + '  (' + $('sGor').textContent + ')', 3200); if (tracker.baseDone() && f.some(id => !id.startsWith('u-'))) toast('10 görev tamam! Usta görevleri açıldı (Görevler sekmesi)', 4500); } sfx('ui'); }
+    if (!BOT) { for (const id of f) { const g = C.CHALLENGES.concat(C.USTA).find(g => g.id === id); toast((id.startsWith('u-') ? 'Usta görevi tamam: ' : 'Görev tamam: ') + g.ad + '  (' + $('sGor').textContent + ')', 2400, true); } if (tracker.baseDone() && f.some(id => !id.startsWith('u-'))) toast('10 görev tamam! Usta görevleri açıldı (Görevler sekmesi)', 2600, true); if (C.USTA.every(g => tracker.done.has(g.id))) toast('Usta görevleri de bitti! Siparişler sekmesi hiç bitmez', 2600, true); sfx('ui'); }
   }
   for (const e of E) {
     switch (e.t) {
@@ -1358,9 +1424,9 @@ function handleEvents() {
       case 'quake': quakeFX(e); break;
       case 'flood': sfx('splash', e.x, e.z); break;
       case 'tornado': sfx('whoosh', e.x, e.z); break;
-      case 'firenado': if (!BOT) toast('ATEŞ HORTUMU! Hortum alev aldı', 2600); sfx('ignite', e.x, e.z); break;
+      case 'firenado': if (!BOT) toast('ATEŞ HORTUMU! Hortum alev aldı', 2200, true); sfx('ignite', e.x, e.z); break;
       case 'end': if (['quake', 'flood', 'tornado'].includes(e.tool) && !BOT) toast(NAMES[e.tool] + ' bitti: ' + Math.max(0, e.d) + ' bina yıkıldı'); break;
-      case 'tsunami': if (!BOT) toast('Dev dalga kıyıya vuruyor!', 2600); shake(0.8); break;
+      case 'tsunami': if (!BOT) toast('Dev dalga kıyıya vuruyor!', 2200, true); shake(0.8); break;
       case 'empty': if (!BOT) toast(e.tool === 'fire' ? 'Burada yanacak bina kalmadı' : 'Yakında ayakta bina yok', 2200); break;
     }
   }
@@ -1503,8 +1569,15 @@ function selectTool(t) {
   $('sRad').value = Math.round(radFrac[t] * 100); $('oRad').textContent = Math.round(radius()) + ' m';
   $('toolLbl').textContent = 'Araç: ' + C.TOOLS[t].name; cursor.material.color.set(TOOL_COL[t]);
 }
-let toastT = 0;
-function toast(s, ms) { const el = $('toast'); el.textContent = s; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), ms || 1800); }
+// bildirimler: önemli olanlar sıraya girer ve birbirini örtmez; sıradan olan yalnız boş ekrana yazılır
+let toastT = 0, onemli = false; const toastQ = [];
+function toastYaz(s, ms) { const el = $('toast'); el.textContent = s; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(toastSon, ms); }
+function toastSon() { const q = toastQ.shift(); if (q) toastYaz(q[0], q[1]); else { onemli = false; $('toast').classList.remove('on'); } }
+function toast(s, ms, on) {
+  if (!on) { if (!onemli) toastYaz(s, ms || 1800); return; }
+  if (toastQ.some(q => q[0] === s)) return; ms = Math.min(ms || 1800, 2600);
+  if (onemli) { if (toastQ.length < 6) toastQ.push([s, ms]); } else { onemli = true; toastYaz(s, ms); }
+}
 function banner(s) { const el = $('banner'); el.textContent = s || ''; el.style.display = s ? 'block' : 'none'; }
 for (const b of document.querySelectorAll('.tool')) b.onclick = () => { selectTool(b.dataset.tool); auInit(); sfx('ui'); };
 for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => {
@@ -1518,10 +1591,10 @@ $('sSpd').oninput = e => { speedIdx = +e.target.value; $('oSpd').textContent = S
 $('sHour').oninput = e => { hour = +e.target.value; setDay(hour); };
 function setPause(v) { paused = v; $('bPause').textContent = paused ? '▶ Devam' : '⏸ Duraklat'; $('bPause').classList.toggle('on', paused); }
 $('bPause').onclick = () => setPause(!paused);
-$('bReset').onclick = () => { buildCity(city.seed, city.size); toast('Şehir yeniden kuruldu'); replaying = false; banner(''); };
+$('bReset').onclick = () => { if (sip) { sipBasla(sip.o.n); return; } buildCity(city.seed, city.size); toast('Şehir yeniden kuruldu'); replaying = false; banner(''); };
 const newSeed = () => (Math.random() * 1e9) >>> 0;
-$('bNew').onclick = () => { buildCity(newSeed(), city.size); toast('Yeni şehir: tohum ' + city.seed); replaying = false; banner(''); };
-for (const b of document.querySelectorAll('[data-size]')) b.onclick = () => { buildCity(city.seed, b.dataset.size); camHome(); toast(b.textContent + ' şehir: ' + city.n + ' bina'); };
+$('bNew').onclick = () => { sipCik(); buildCity(newSeed(), city.size); toast('Yeni şehir: tohum ' + city.seed); replaying = false; banner(''); };
+for (const b of document.querySelectorAll('[data-size]')) b.onclick = () => { sipCik(); buildCity(city.seed, b.dataset.size); camHome(); toast(b.textContent + ' şehir: ' + city.n + ' bina'); };
 $('bAuto').onclick = () => { autoDay = !autoDay; $('bAuto').classList.toggle('on', autoDay); };
 function setMute(v) { muted = v; if (AU.master) AU.master.gain.value = muted ? 0 : 0.7; $('bMute').textContent = muted ? 'Ses: kapalı' : 'Ses: açık'; }
 $('bMute').onclick = () => { auInit(); setMute(!muted); };
@@ -1537,14 +1610,61 @@ $('bShot').onclick = () => {
 $('bReplay').onclick = () => {
   const log = sim.log.slice();
   if (!log.length) { toast('Henüz bir şey yapmadın'); return; }
-  buildCity(city.seed, city.size); sim.queue = log.map(a => Object.assign({}, a)); replaying = true; setPause(false);
+  sipCik(); buildCity(city.seed, city.size); sim.queue = log.map(a => Object.assign({}, a)); replaying = true; setPause(false);
   banner('TEKRAR OYNATILIYOR'); toast(log.length + ' eylem yeniden oynatılıyor');
 };
 $('bStart').onclick = () => { $('intro').style.display = 'none'; auInit(); setMute(muted); toast('Bir araç seç ve şehre tıkla'); };
+// ---------- Kıyamet Siparişleri ----------
+const SKEY = 'minik-kiyamet-siparis-1';
+let sip = null, sipNo = 1, sipYil = (() => { try { const v = JSON.parse(localStorage.getItem(SKEY) || '[]'); return Array.isArray(v) && !BOT ? v.map(x => Math.max(0, Math.min(3, x | 0))) : []; } catch (e) { return []; } })();
+const sipAcik = () => { let k = 1; while (sipYil[k - 1] > 0) k++; return k; }; // sıradaki çözülmemiş sipariş
+sipNo = sipAcik();
+const sipG = new THREE.Group(); scene.add(sipG);
+const sipMat = col => new THREE.ShaderMaterial({ uniforms: { uC: { value: new THREE.Color(col) }, uT: U.uReal }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+  vertexShader: 'varying float vY; varying float vA; void main(){ vY = uv.y; vA = uv.x; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: 'uniform vec3 uC; uniform float uT; varying float vY; varying float vA; void main(){ float s = 0.75 + 0.25 * step(0.5, fract(vA * 40.0 + uT * 0.25)); gl_FragColor = vec4(uC, (pow(1.0 - vY, 1.6) * 0.8 + 0.06) * s); }' });
+const sipKir = sipMat(0xff3a2a), sipYes = sipMat(0x24d070);
+function sipCember(o, mat, h) { const m = new THREE.Mesh(new THREE.CylinderGeometry(o.r, o.r, h, 64, 1, true).translate(0, h / 2, 0), mat); m.position.set(o.x, 0, o.z); m.renderOrder = 5; sipG.add(m);
+  const d = new THREE.Mesh(new THREE.CircleGeometry(o.r, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: mat.uniforms.uC.value, transparent: true, opacity: 0.16, depthWrite: false })); d.position.set(o.x, 0.6, o.z); d.renderOrder = 1; sipG.add(d); }
+function sipTemiz() { for (const m of sipG.children) { m.geometry.dispose(); if (m.material.isMeshBasicMaterial) m.material.dispose(); } sipG.clear(); }
+function sipBasla(n) {
+  $('sonuc').style.display = 'none'; const q = C.sipSehir(n); sip = null; replaying = false; banner(''); buildCity(q.seed, q.size); sipNo = n;
+  const o = C.makeOrder(n, city); sip = new C.OrderRun(o, sim); sipTemiz(); sipCember(o.target, sipKir, 46); for (const s of o.safe) sipCember(s, sipYes, 34);
+  document.body.classList.add('sip'); if (paused) setPause(false); cam.T.tx = o.target.x; cam.T.tz = o.target.z + 25; cam.T.dist = 300 + o.target.r * 1.5; cam.T.pitch = 0.95; camLimit();
+  $('pAd').textContent = n + '. SİPARİŞ · ' + o.ad; $('pAr').textContent = o.tools.map(t => C.TOOLS[t].name).join(' + '); $('bBitir').style.display = 'none';
+  for (const b of document.querySelectorAll('.tool')) b.classList.toggle('yasak', !o.tools.includes(b.dataset.tool));
+  $('sipAr').textContent = ''; for (const t of o.tools) { const b = document.querySelector('.tool[data-tool=' + t + ']').cloneNode(true); b.onclick = () => { selectTool(t); auInit(); sfx('ui'); }; $('sipAr').appendChild(b); }
+  selectTool(o.tools[0]); $('sPow').value = 60; $('sPow').oninput({ target: $('sPow') }); radFrac[o.tools[0]] = Math.max(0, Math.min(1, (o.target.r * 0.7 - C.TOOLS[o.tools[0]].rMin) / (C.TOOLS[o.tools[0]].rMax - C.TOOLS[o.tools[0]].rMin))); selectTool(o.tools[0]);
+  document.querySelector('[data-tab=sip]').click(); sipCiz(); toast(o.tools[1] === 'flood' ? 'Kırmızı alanı yık · düşük güçlü sel söndürür ama yıkmaz' : o.tools[1] === 'repair' ? 'Kırmızı alanı yık · yeşilde kaybı Onar ile geri al' : 'Kırmızı alanı yık, yeşile dokunma', 2600, true);
+}
+function sipCik() { if (!sip) return; sip = null; sipTemiz(); $('sonuc').style.display = 'none'; document.body.classList.remove('sip'); for (const b of document.querySelectorAll('.tool.yasak')) b.classList.remove('yasak'); sipCiz(); placeStats(); }
+function sipCiz() {
+  const top = sipYil.reduce((a, b) => a + (b || 0), 0), y = sipYil[sipNo - 1] || 0;
+  $('bSip').textContent = sip && sip.o.n === sipNo ? 'Baştan başla' : sipNo + '. siparişi al'; $('bSipCik').style.display = sip ? '' : 'none';
+  if (!sip) $('sipAr').textContent = '';
+  $('bSipG').disabled = sipNo <= 1; $('bSipI').disabled = sipNo >= sipAcik(); $('sipLbl').textContent = '★'.repeat(y) + '☆'.repeat(3 - y) + ' · toplam ' + top + ' yıldız';
+}
+function sipTik() {
+  if (!sip) return; const o = sip.o, once = sip.sonuc, r = sip.tick();
+  const yaz = (id, t) => { if ($(id).textContent !== t) $(id).textContent = t; };
+  yaz('pHed', sip.hedef + ' / ' + o.need); yaz('pKay', sip.kayip + ' / en çok ' + o.maxLoss); yaz('pHak', '●'.repeat(Math.max(0, o.hak - sip.used)) + '○'.repeat(Math.min(o.hak, sip.used)));
+  const tamam = sip.hedef >= o.need && sip.kayip <= o.maxLoss, sakin = sip.used && sip.sakin();
+  yaz('pDur', !sip.used ? 'Kaydır, yakınlaş, nişan al' : !sakin ? 'Ortalık durulsun…' : sip.hedef < o.need ? 'Biraz daha yık' : sip.kayip ? 'Yeşildeki yıkığı onar' : '');
+  $('bBitir').style.display = !r && tamam && sakin ? '' : 'none';
+  if (!r || once) return;
+  if (r.ok && !BOT) { sipYil[o.n - 1] = Math.max(sipYil[o.n - 1] || 0, r.yildiz); try { localStorage.setItem(SKEY, JSON.stringify(Array.from(sipYil, x => x || 0))); } catch (e) {} }
+  $('rAd').textContent = r.ok ? 'SİPARİŞ TESLİM' : 'SİPARİŞ TUTMADI'; $('rYil').textContent = '★'.repeat(r.yildiz) + '☆'.repeat(3 - r.yildiz);
+  $('rTxt').innerHTML = (r.ok ? (r.k ? 'Yeşilde ' + r.k + ' bina gitti (hiç kayıp vermezsen +1 yıldız)' : 'Yeşil mahalle sapasağlam!') + (sip.used > o.par ? '<br>Bir hak artırırsan +1 yıldız' : '') : r.k > o.maxLoss ? 'Yeşil mahallede ' + r.k + ' bina yıkıldı, en çok ' + o.maxLoss + ' olabilirdi' : 'Kırmızı alanda ' + r.h + ' bina yıkıldı, ' + o.need + ' gerekiyordu');
+  $('bSonraki').style.display = sipYil[o.n - 1] > 0 ? '' : 'none'; $('sonuc').style.display = 'flex'; sfx(r.ok ? 'repair' : 'crumble', undefined, undefined, 1); sipCiz();
+}
+$('bSip').onclick = () => { auInit(); sipBasla(sipNo); }; $('bSipCik').onclick = $('bSerbest').onclick = sipCik; $('bTekrar').onclick = () => sipBasla(sip.o.n); $('bSonraki').onclick = () => sipBasla(sip.o.n + 1);
+$('bSipG').onclick = () => { sipNo = Math.max(1, sipNo - 1); sipCiz(); }; $('bSipI').onclick = () => { sipNo = Math.min(sipAcik(), sipNo + 1); sipCiz(); }; $('bBitir').onclick = () => { if (sip) sip.bitir = true; };
+window.__sip = () => sip;
 function camHome() { cam.T.tx = 0; cam.T.tz = city.H * 0.1; cam.T.dist = city.H * 1.25; cam.T.pitch = 0.92; cam.T.yaw = 0.7; }
 function applyAt(px, py) {
   const p = groundAt(px, py); if (!p || Math.abs(p.x) > city.E || Math.abs(p.z) > city.E) return;
-  const e = sim.apply(tool, p.x, p.z, pVal(), radius());
+  if (sip && !sip.canApply(tool)) { if (!sip.sonuc) toast(sip.used >= sip.o.hak ? 'Hakkın bitti, sonucu bekle' : 'Bu siparişte yalnız ' + $('pAr').textContent, 1600); return; }
+  const e = sim.apply(tool, p.x, p.z, pVal(), radius()); if (sip) sip.onApply(e);
   if (e) { stats.applied++; tracker.onApply(e); if (!BOT) toast(C.TOOLS[tool].name + (tool === 'repair' ? ': ' + (e.n || 0) + ' bina onarıldı' : '')); }
 }
 
@@ -1583,7 +1703,7 @@ addEventListener('keydown', e => {
   if (e.target && e.target.tagName === 'INPUT' && e.code !== 'Space') return;
   keys.add(e.code);
   const n = parseInt(e.key, 10);
-  if (n >= 1 && n <= 9) { selectTool(C.TOOL_KEYS[n - 1]); if (n === 8) document.querySelector('[data-tab=sehir]').click(); else document.querySelector('[data-tab=fel]').click(); }
+  if (n >= 1 && n <= 9) { selectTool(C.TOOL_KEYS[n - 1]); if (sip) return; if (n === 8) document.querySelector('[data-tab=sehir]').click(); else document.querySelector('[data-tab=fel]').click(); }
   else if (e.code === 'Space') { e.preventDefault(); setPause(!paused); }
   else if (e.code === 'KeyF') setFps(!showFps);
   else if (e.code === 'KeyH') document.body.classList.toggle('hideui');
@@ -1612,7 +1732,7 @@ function resize() {
 }
 addEventListener('resize', resize);
 const phoneMQ = window.matchMedia('(max-width:600px) and (min-height:501px)');
-function placeStats() { $('stats').style.top = phoneMQ.matches ? Math.ceil($('top').getBoundingClientRect().bottom + 6) + 'px' : ''; }
+function placeStats() { $('sipP').style.top = $('stats').style.top = phoneMQ.matches ? Math.ceil($('top').getBoundingClientRect().bottom + 6) + 'px' : ''; }
 addEventListener('resize', placeStats);
 
 // ---------- otomatik deneme (?bot=1) ----------
@@ -1670,7 +1790,7 @@ function frame(now) {
   if (autoDay && !paused) { hour = (hour + sdt * 24 / 240) % 24; $('sHour').value = hour; setDay(hour); }
   sim.advance(sdt);
   U.uTime.value = sim.t + sim.acc;
-  handleEvents();
+  handleEvents(); if (sip) sipTik();
   const D = sim.dirty;
   if (D.length) {
     const a = infoAttr.array;
@@ -1692,7 +1812,7 @@ function frame(now) {
 // ---------- başlat ----------
 const startSeed = Q.get('seed') ? (parseInt(Q.get('seed'), 10) >>> 0) : newSeed();
 const startSize = ['kucuk', 'orta', 'buyuk'].includes(Q.get('boyut')) ? Q.get('boyut') : 'orta';
-resize(); buildCity(startSeed, startSize); camHome(); drawGorev();
+resize(); buildCity(startSeed, startSize); camHome(); drawGorev(); sipCiz();
 cam.tx = cam.T.tx; cam.tz = cam.T.tz; cam.dist = cam.T.dist * 1.25; cam.yaw = cam.T.yaw - 0.5; cam.pitch = cam.T.pitch;
 selectTool('meteor'); $('sHour').value = hour; setDay(hour); setMute(muted); setFps(showFps);
 if (BOT || Q.get('intro') === '0') $('intro').style.display = 'none';
