@@ -96,6 +96,8 @@
     .sl { margin:0; }
     #ctrl .crow { margin-top:2px; }
   }
+  .dok #hint { display:none; }
+  @media (orientation:portrait) { .tool { height:50px; } .tool span { display:block; font-size:9px; letter-spacing:-.2px; } }
   /* Dikey telefon */
   @media (max-width:600px) and (min-height:501px) {
     #top { left:6px; right:6px; top:6px; max-width:none; }
@@ -165,7 +167,7 @@
   <div class="row"><span>Etkilenen alan</span><b id="sAlan">0 ha</b></div>
   <div class="row opt"><span>Toplam hasar</span><b id="sPct">%0</b></div>
   <div class="row opt"><span>Felaket</span><b id="sFel">0</b></div>
-  <div class="row opt"><span>Kaçışan insan</span><b id="sIns">0</b></div>
+  <div class="row"><span>Kaçışan insan</span><b id="sIns">0</b></div>
   <div class="row opt"><span>Görevler</span><b id="sGor">0/10</b></div>
   <div id="fpsRows"></div>
 </div>
@@ -190,7 +192,7 @@
     <h2>OYUNCAK ŞEHİR FELAKET KUTUSU</h2>
     <p>Kodla üretilmiş minyatür bir kıyı şehri. Bir araç seç, şehre dokun ve ne olacağını izle. İstersen <b>Görevler</b> sekmesindeki 10 hedefi tamamla ya da <b>Siparişler</b>'de sayılı hakla kırmızı alanı yık, yeşil mahalleyi koru.</p>
     <p>Göktaşı, patlama, deprem, sel, hortum, yangın, yıldırım, volkan. Sıkılırsan <b>Onar</b> ile her şeyi geri getir.</p>
-    <p class="lbl">Fare: tıkla uygula, sürükle kaydır, sağ tık döndür, tekerlek yakınlaştır.<br>Dokunmatik: dokun uygula, tek parmak kaydır, iki parmak yakınlaştır ve döndür.</p>
+    <p class="lbl"><span class="kl">Fare: tıkla uygula, sürükle kaydır, sağ tık döndür, tekerlek yakınlaştır.</span><span class="dk">Dokunmatik: dokun uygula, tek parmak kaydır, iki parmak yakınlaştır ve döndür.</span></p>
     <button id="bStart">BAŞLA</button>
   </div>
 </div>
@@ -202,8 +204,8 @@ addEventListener('unhandledrejection', e => window.__errs.push(String(e.reason))
 </script>
 
 <!-- ======================= ÇEKİRDEK (pencere ve DOM gerektirmez; Node testleri bu bloğu ayıklar) ======================= -->
-<script src="ceviri.js?v=0.7.0"></script>
-<script src="ortak.js?v=0.7.0"></script>
+<script src="ceviri.js?v=0.7.1"></script>
+<script src="ortak.js?v=0.7.1"></script>
 <script id="core">
 (function () {
 'use strict';
@@ -1819,7 +1821,7 @@ addEventListener('keydown', e => {
   keys.add(e.code);
   const n = parseInt(e.key, 10);
   if (n >= 1 && n <= 9) { selectTool(C.TOOL_KEYS[n - 1]); if (sip) return; if (n === 8) document.querySelector('[data-tab=sehir]').click(); else document.querySelector('[data-tab=fel]').click(); }
-  else if (e.code === 'Space') { e.preventDefault(); setPause(!paused); }
+  else if (e.code === 'Space' || (e.dokunmatik && e.code === 'Escape' && !paused)) { e.preventDefault(); setPause(!paused); }   // Escape: Android geri tuşu
   else if (e.code === 'KeyF') setFps(!showFps);
   else if (e.code === 'KeyH') document.body.classList.toggle('hideui');
   else if (e.code === 'KeyM') { auInit(); setMute(!muted); }
@@ -1839,6 +1841,7 @@ function keyCam(dt) {
 }
 
 // ---------- boyut ve kalite ----------
+let boyutla = false;   // çözünürlük kare çizildikten sonra değişirse tuval boşalıp bir kare şehirsiz kalıyordu: sonraki karenin başında uygulanır
 function resize() {
   const w = innerWidth, h = innerHeight;
   renderer.setPixelRatio(DPR * qScale); renderer.setSize(w, h, false);
@@ -1877,8 +1880,8 @@ function updStats(dt, rdt) {
     stats.heap = performance.memory ? +(performance.memory.usedJSHeapSize / 1048576).toFixed(1) : 0;
     if (Q.get('scale') !== 'sabit') {
       if (stats.fps < 30) { lowT++; highT = 0; } else if (stats.fps > 55) { highT++; lowT = 0; } else { lowT = highT = 0; }
-      if (lowT >= 2 && (qScale > 0.6 || qPart > 0.35)) { qScale = Math.max(0.6, qScale - 0.1); qPart = Math.max(0.35, qPart - 0.15); resize(); lowT = 0; }
-      if (highT >= 4 && (qScale < 1 || qPart < 1)) { qScale = Math.min(1, qScale + 0.1); qPart = Math.min(1, qPart + 0.15); resize(); highT = 0; }
+      if (lowT >= 2 && (qScale > 0.6 || qPart > 0.35)) { qScale = Math.max(0.6, qScale - 0.1); qPart = Math.max(0.35, qPart - 0.15); boyutla = true; lowT = 0; }
+      if (highT >= 4 && (qScale < 1 || qPart < 1)) { qScale = Math.min(1, qScale + 0.1); qPart = Math.min(1, qPart + 0.15); boyutla = true; highT = 0; }
     }
     stats.scale = +qScale.toFixed(2);
   }
@@ -1898,6 +1901,7 @@ function updStats(dt, rdt) {
 let last = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);
+  if (boyutla) { boyutla = false; resize(); }
   const rdt = Math.min(0.1, (now - last) / 1000); last = now;
   const dt = Math.min(rdt, 0.05), sdt = paused ? 0 : dt * SPEEDS[speedIdx];
   U.uReal.value += dt;

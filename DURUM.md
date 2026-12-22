@@ -102,3 +102,6 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 ## v0.7.0 (22.12.2026)
 - Sokaklarda insanlar: felakette kaçışırlar, savrulan kalkıp koşar, onarımda sevinirler; raporda kaçışan insan sayısı.
 - İnsanlar: `initMen`, `menScare`, `updMen`; şehir büyüklüğüne göre en çok 900 kişi, kimse ölmez. Büyük şehirde üç göktaşı, hortum ve depremle ölçüm (1300 kişi ve daha ayrıntılı modelle): 54-59 yerine 48-51 kare/sn; sonra kişi sayısı ve model hafifletildi.
+
+## v0.7.1 (23.12.2026)
+- Görüntü kalitesi değişirken şehir bir an kaybolmaz; dokunmatik anlatım ayrıldı; kaçışan insan sayısı hep görünür. Android geri tuşu oyunu duraklatır, sayfadan çıkarmaz; duraklatınca dil ve ses düğmeleri skoru örtmez, menüde sürüm yazar.
