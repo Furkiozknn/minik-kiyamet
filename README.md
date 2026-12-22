@@ -50,6 +50,7 @@ denenmedi. Ayrıntı: [DURUM.md](DURUM.md).
 
 ## Sürüm
 
+- `v0.6.1`: itch.io tam ekran düğmesi sağ alttaki ses ve paylaş düğmelerini örtmüyor.
 - `v0.6.0`: İngilizce arayüz (menüdeki düğme), genel ses seviyesi ve oyun sonunda skor paylaşma.
 - `v0.5.0`: Kıyamet Siparişleri (sonsuz bölüm, yıldızlar), müzik; önemli bildirimler artık birbirini örtmez, sıraya girer.
 - `v0.4.0`: yeni felaket Volkan (tuş 9): yükselen koni çevresine lav yağdırır ve yangın çıkarır. "Hepsini kullan" usta görevi artık 8 felaket istiyor.
