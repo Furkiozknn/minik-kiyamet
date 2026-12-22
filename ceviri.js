@@ -176,3 +176,7 @@ window.CEVIRI = [
   ["▶ Devam", "▶ Resume"],
   ["{} + {}", "{} + {}"],
 ];
+// Parmakla oynanırken: [Türkçe metin, dokunmatikte Türkçesi, dokunmatikte İngilizcesi].
+window.DOKUNMA = [
+  ["Bir araç seç ve şehre tıkla", "Bir araç seç ve şehre dokun", "Pick a tool and tap the city"],
+];
