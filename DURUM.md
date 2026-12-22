@@ -90,3 +90,7 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 - Bildirimler: görev, ateş hortumu, dev dalga gibi önemliler sıraya girer; araç adı gibi sıradanlar onları örtmez.
 - Müzik: CC0 "Sketchbook 2024-02-21_02" (Abstraction). Model paketi kullanılmadı: şehir tek InstancedMesh ve özel gölgelendiriciyle hasar alıyor, hazır bina modelleri bu yapıya ve görünüşe uymuyor.
 - Test edilemeyen: gerçek oyuncuyla sipariş zorluğu, müziğin kulakla dengesi.
+
+## Dil, ses, paylaşma (v0.6.0, 22.12.2026)
+- `ortak.js` + `ceviri.js`. Kodda Türkçe metin anahtardır; yeni metin ekleyince `ceviri` tablosuna İngilizcesi de eklenir (`#` sayı, `{}` herhangi metin, sıra aynı kalmalı).
+- Çevrilmemiş metinler: konsolda `Ortak.eksik`.

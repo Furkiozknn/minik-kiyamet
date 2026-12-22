@@ -1,5 +1,7 @@
 # Minik Kıyamet
 
+*English:* free browser game, [play it here](https://furkiozknn.github.io/minik-kiyamet/). The menu has a Türkçe/English button.
+
 **Oyna / Play:** https://furkiozknn.github.io/minik-kiyamet/ · [itch.io](https://furkiozknn.itch.io/minik-kiyamet)
 
 Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tohumdan bir şehir üret, üstüne göktaşı, deprem, sel, hortum,
@@ -48,6 +50,7 @@ denenmedi. Ayrıntı: [DURUM.md](DURUM.md).
 
 ## Sürüm
 
+- `v0.6.0`: İngilizce arayüz (menüdeki düğme), genel ses seviyesi ve oyun sonunda skor paylaşma.
 - `v0.5.0`: Kıyamet Siparişleri (sonsuz bölüm, yıldızlar), müzik; önemli bildirimler artık birbirini örtmez, sıraya girer.
 - `v0.4.0`: yeni felaket Volkan (tuş 9): yükselen koni çevresine lav yağdırır ve yangın çıkarır. "Hepsini kullan" usta görevi artık 8 felaket istiyor.
 - `v0.3.0`: yeni "oyuncak kutusu" görünüşü: krem arayüz, sıcak pastel şehir, daha okunur yazılar.
