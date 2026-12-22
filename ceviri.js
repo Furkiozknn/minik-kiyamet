@@ -34,6 +34,7 @@ window.CEVIRI = [
   ["Görünüm", "View"],
   ["Görevler", "Goals"],
   ["Siparişler", "Orders"],
+  ["Kaçışan insan", "People fleeing"],
   ["Göktaşı", "Meteor"],
   ["Patlama", "Blast"],
   ["Deprem", "Quake"],

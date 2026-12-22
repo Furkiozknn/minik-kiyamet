@@ -98,3 +98,7 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 ## v0.6.2 (22.12.2026)
 - Telefonda dokunmatik anlatım ve yerleşim, İngilizce arayüzde kalan Türkçeler, ses düzeyi dengesi.
 - Dokunmatikte ayrı metin: çeviri tablosunda `DOKUNMA`. Paylaşma düğmesi tıklanarak denendi.
+
+## v0.7.0 (22.12.2026)
+- Sokaklarda insanlar: felakette kaçışırlar, savrulan kalkıp koşar, onarımda sevinirler; raporda kaçışan insan sayısı.
+- İnsanlar: `initMen`, `menScare`, `updMen`; şehir büyüklüğüne göre en çok 900 kişi, kimse ölmez. Büyük şehirde üç göktaşı, hortum ve depremle ölçüm (1300 kişi ve daha ayrıntılı modelle): 54-59 yerine 48-51 kare/sn; sonra kişi sayısı ve model hafifletildi.
