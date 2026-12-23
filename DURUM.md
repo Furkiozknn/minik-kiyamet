@@ -154,8 +154,8 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 - Telefon ve tablet için yeni düzen: düğmeler büyük, dik ve yan tutunca ayrı yerleşim, menü ve duraklatmada devam. Zayıf cihazda daha akıcı: uzak ağaç ve insanlar sadeleşti, çözünürlük kendini ayarlar. Müzik dosyası küçüldü, İngilizcede kalan yazılar çevrildi.
 
 ## Android paketi (23.12.2026)
-- Paket adı `io.github.furkiozknn.minikkiyamet`, v0.14.1, sürüm kodu 1. Kaynak bu deponun dışında, `D:\Claude Code\android` klasöründe; oyun dosyaları buradan kopyalanır. Kancalar: `Ortak.geri()`, `Ortak.oyunda`, `window.GIZLILIK`, `__durum()`, `__ses()`.
-- Tablet (Galaxy Tab A7, Android 12) denemesi v0.14.0 ile 37/37, v0.14.1 ile dönme ve yazı boyu 4/4; imzalı paket aynı tablette kuruldu, hatasız açıldı. 20 dakika boyunca 3,5 saniyede bir felaketle ortanca 58 kare (en düşük %5'i 39), 29,5 derece, bellek 125 MB, dışarı giden istek yok.
+- Paket adı `io.github.furkiozknn.minikkiyamet`, v0.15.1, sürüm kodu 1. Kaynak bu deponun dışında, `D:\Claude Code\android` klasöründe; oyun dosyaları buradan kopyalanır. Kancalar: `Ortak.geri()`, `Ortak.oyunda`, `window.GIZLILIK`, `__durum()`, `__ses()`.
+- Tablet (Galaxy Tab A7, Android 12) denemesi v0.14.0 ile 37/37, v0.15.1 ile 38/38; imzalı paket aynı tablette kuruldu, hatasız açıldı. 20 dakika boyunca 3,5 saniyede bir felaketle ortanca 58 kare (en düşük %5'i 39), 29,5 derece, bellek 125 MB, dışarı giden istek yok.
 - Hız: binaların değişmeyen ışık hesabı köşe gölgelendiricisinde; `updMen` açıları önden hesaplanır. Çözünürlük 55 karenin altında düşer, 59 karede geri çıkar, düştükten sonra 60 saniye tavanını aşmaz.
 - Boyut: APK 2,2 MB, AAB 2,7 MB, kurulu 2,2 MB. Web paketi 2,1 MB'den 1,4 MB'ye indi.
 - Elde denenemeyen: gelen arama, dar ve çentikli gerçek telefon, kulaklık çıkınca ses.
