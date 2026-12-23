@@ -114,3 +114,10 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 
 ## v0.8.2 (23.12.2026)
 - Three.js oyunun kendi klasöründen yüklenir; oyun başka bir siteye bağlı kalmadan açılır.
+
+## Ara sahneler (23.12.2026, yayınlanmadı)
+- `sahne.js` (ortak modül; bant, alt yazı, geçme) ve `index.html`deki "ara sahneler" bölümü. Giriş ilk BAŞLA'da bir kez (yeniden: açılış kartı ve Görünüm'deki Hikâye); ilk siparişte ve on görev bitince birer geçiş; ilk teslim edilen ve ilk tutmayan siparişte sonuç kartından önce kapanış. "Bir kez" kaydı `fo_sahne_minik-kiyamet_*`, deneme kancası `window.__sahne`.
+- Giriş ve usta kareleri ayrı küçük bir şehirde (tohum 42) çizilir; oyuncunun şehri, benzetimi ve görev sayacı kenara konup aynen geri gelir. Sipariş ve kapanış kareleri oyuncunun kendi şehrindedir. `?bot` kipinde sahne çıkmaz.
+
+## v0.9.0 (23.12.2026)
+- Kısa ara sahneler: kutudan çıkan şehir, ilk sipariş, usta görevleri ve siparişin iki sonu. Dokunuş ya da tuş hemen geçer; girişi menüdeki Hikâye düğmesi yeniden oynatır.
