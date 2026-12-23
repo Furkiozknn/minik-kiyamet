@@ -207,9 +207,9 @@ addEventListener('unhandledrejection', e => window.__errs.push(String(e.reason))
 </script>
 
 <!-- ======================= ÇEKİRDEK (pencere ve DOM gerektirmez; Node testleri bu bloğu ayıklar) ======================= -->
-<script src="ceviri.js?v=0.11.0"></script>
-<script src="ortak.js?v=0.11.0"></script>
-<script src="sahne.js?v=0.11.0"></script>
+<script src="ceviri.js?v=0.11.1"></script>
+<script src="ortak.js?v=0.11.1"></script>
+<script src="sahne.js?v=0.11.1"></script>
 <script id="core">
 (function () {
 'use strict';
@@ -2056,8 +2056,8 @@ function updStats(dt, rdt) {
     fpsAcc = 0; fpsN = 0; fpsWorst = 0;
     stats.heap = performance.memory ? +(performance.memory.usedJSHeapSize / 1048576).toFixed(1) : 0;
     if (Q.get('scale') !== 'sabit') {
-      if (stats.fps < 30) { lowT++; highT = 0; } else if (stats.fps > 55) { highT++; lowT = 0; } else { lowT = highT = 0; }
-      if (lowT >= 2 && (qScale > 0.6 || qPart > 0.35)) { qScale = Math.max(0.6, qScale - 0.1); qPart = Math.max(0.35, qPart - 0.15); boyutla = true; lowT = 0; }
+      if (stats.fps < 50) { lowT++; highT = 0; } else if (stats.fps > 55) { highT++; lowT = 0; } else { lowT = highT = 0; }
+      if (lowT >= 2 && (qScale > 0.6 || qPart > 0.35)) { const agir = stats.fps < 30, q = qScale; qScale = Math.min(q, Math.max(agir ? 0.6 : 0.7, q - 0.1)); if (agir) qPart = Math.max(0.35, qPart - 0.15); if (agir || q !== qScale) boyutla = true; lowT = 0; }   // önce çözünürlük, çok yavaşsa parçacık da azalır
       if (highT >= 4 && (qScale < 1 || qPart < 1)) { qScale = Math.min(1, qScale + 0.1); qPart = Math.min(1, qPart + 0.15); boyutla = true; highT = 0; }
     }
     stats.scale = +qScale.toFixed(2);

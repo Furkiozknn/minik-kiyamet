@@ -126,9 +126,12 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 - Gerçek kayıt sesler: hortumda, selde ve yanardağda kent sireni çalar; binalar taş ve tuğla sesiyle çöker, yangın çıtırdar, su gürler.
 
 ## Şehir nesneleri
-- `model/sehir.glb` (37 KB): küçük okuyucu `index.html` içinde (`MODEL`, `modelKur`), GLTFLoader yok. Su kuleleri (`ust`, `ustMat`) binanın köşe gölgelendiricisini kullanır: onunla sallanır, çöker, onarılınca kalkar. Her 9 arabadan biri taksi, her 24'ten biri polis (`ozel`). Dosya gelmezse kutu arabalar kalır.
+- `model/sehir.glb` (24 KB): küçük okuyucu `index.html` içinde (`MODEL`, `modelKur`), GLTFLoader yok. Su kuleleri (`ust`, `ustMat`) binanın köşe gölgelendiricisini kullanır: onunla sallanır, çöker, onarılınca kalkar. Her 9 arabadan biri taksi, her 24'ten biri polis (`ozel`). Dosya gelmezse kutu arabalar kalır.
 - Çığlık: kaçışan sayısı bir anda artınca `sfx('panik')`, en sık 7 saniyede bir.
-- Ölçüm (PC): 218 bin üçgen, 18 çizim, 56-57 kare/sn.
+- Ölçüm (PC): 205 bin üçgen, 18 çizim, 56-57 kare/sn. Tablet (Galaxy Tab A7): 52, yakından 57, dört patlama ve hortumda en az 30 kare/sn.
 
 ## v0.11.0 (23.12.2026)
 - Sokaklarda taksiler ve polis arabaları, çatılarda binayla birlikte çöken su kuleleri. Felakette kalabalık çığlık atar.
+
+## v0.11.1 (23.12.2026)
+- Tablet ve telefonda daha akıcı: çözünürlük ayarı daha erken devreye girer, araba ve su kulesi modelleri hafifledi.
