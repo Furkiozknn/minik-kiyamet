@@ -6,3 +6,5 @@ cokus1-3 (.ogg): "bricks_drop", "bricks_pile", "bricks_crunchy", ci, 400 Sounds 
 cokus4.ogg: "Concrete Break Denoised", loganzsound, CC0. https://freesound.org/people/loganzsound/
 patlama06, patlama18, patlama19, patlama21 (.ogg): NIIIEMAND, CC0, https://niiiemand.itch.io/niiiemands-explosion-sfx
 gok1, gok2, gok3 (.ogg): CluckFox, CC0, "Porch 1" ve "Porch 2" kayıtlarından kesildi, https://cluckfox.itch.io/rain-and-thunder
+panik1-3.ogg: kalabalık çığlığı. Dillon Becker, "Super Dialogue Audio Pack" bağırışlarından yapıldı, CC BY 4.0; perdesi, uzaklığı ve yönü değiştirilen sesler üst üste bindirildi
+  https://dillonbecker.itch.io/sdap  (https://creativecommons.org/licenses/by/4.0/)

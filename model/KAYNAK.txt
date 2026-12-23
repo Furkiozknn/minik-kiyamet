@@ -1,0 +1,4 @@
+Taksi, polis arabası, su kulesi (sehir.glb): "City Builder Bits", KayKit (Kay Lousberg)
+https://kaylousberg.itch.io/city-builder-bits
+Lisans: CC0 (kamu malı)
+Blender ile üçgenleri azaltıldı, dokusu yerine düz köşe rengi kullanılır.

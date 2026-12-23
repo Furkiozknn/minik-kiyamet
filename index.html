@@ -207,9 +207,9 @@ addEventListener('unhandledrejection', e => window.__errs.push(String(e.reason))
 </script>
 
 <!-- ======================= ÇEKİRDEK (pencere ve DOM gerektirmez; Node testleri bu bloğu ayıklar) ======================= -->
-<script src="ceviri.js?v=0.10.0"></script>
-<script src="ortak.js?v=0.10.0"></script>
-<script src="sahne.js?v=0.10.0"></script>
+<script src="ceviri.js?v=0.11.0"></script>
+<script src="ortak.js?v=0.11.0"></script>
+<script src="sahne.js?v=0.11.0"></script>
 <script id="core">
 (function () {
 'use strict';
@@ -726,6 +726,10 @@ varying vec3 vN; varying vec3 vW; varying vec3 vW0; varying vec3 vCol; varying v
 void main() {
   vec3 p = position;
   float ft = aInfo.z, sd = fract(aInfo.w), pr = 0.0;
+#ifdef USTU
+  p = vec3(p.x / length(instanceMatrix[0].xyz) + sd * 0.4 - 0.2, 1.0 + p.y / length(instanceMatrix[1].xyz), p.z / length(instanceMatrix[2].xyz) + 0.16);
+#endif
+  vec3 p0 = p;
   if (ft > 0.5) pr = clamp((uTime - ft) / 2.0, 0.0, 1.0);
   else if (ft < -0.5) pr = 1.0 - clamp((uTime + ft) / 1.4, 0.0, 1.0);
   float e = pr * pr;
@@ -735,7 +739,7 @@ void main() {
   p.y *= mix(1.0, 0.08, e);
   p.xz += dir * p.y * tilt;
   p.xz *= 1.0 + e * 0.3;
-  vec4 w0 = modelMatrix * instanceMatrix * vec4(position, 1.0);
+  vec4 w0 = modelMatrix * instanceMatrix * vec4(p0, 1.0);
   vec4 w = modelMatrix * instanceMatrix * vec4(p, 1.0);
   for (int k = 0; k < 4; k++) {
     vec4 q = uQuake[k];
@@ -745,6 +749,8 @@ void main() {
   vW = w.xyz; vW0 = w0.xyz; vN = normal; vInfo = aInfo; vFall = e;
 #ifdef USE_INSTANCING_COLOR
   vCol = instanceColor;
+#elif defined(USTU)
+  vCol = color;
 #else
   vCol = vec3(1.0);
 #endif
@@ -786,6 +792,7 @@ void main() {
 }`;
 const bMat = new THREE.ShaderMaterial({ uniforms: { ...U, uIsRoof: { value: 0 } }, vertexShader: BV, fragmentShader: BF });
 const rMat = new THREE.ShaderMaterial({ uniforms: { ...U, uIsRoof: { value: 1 } }, vertexShader: BV, fragmentShader: BF });
+const ustMat = new THREE.ShaderMaterial({ uniforms: rMat.uniforms, vertexShader: BV, fragmentShader: BF, vertexColors: true, defines: { USTU: 1 } });   // çatının üstündeki su kulesi: binayla sallanır, onunla çöker
 
 // ---------- gökyüzü ve deniz ----------
 const SKY = { uTop: { value: new THREE.Color() }, uHor: U.uFogCol, uSun: { value: new THREE.Vector3(0, 1, 0) }, uMoon: { value: new THREE.Vector3(0, 1, 0) }, uSunCol: { value: new THREE.Color(1, 0.9, 0.7) }, uNight: U.uNight };
@@ -1030,6 +1037,24 @@ const lampTex = dotTex(true);
 const lampMat = new THREE.PointsMaterial({ size: 7, map: lampTex, vertexColors: true, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true, fog: false });
 const carLightMat = new THREE.PointsMaterial({ size: 3.2, map: lampTex, vertexColors: true, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true, fog: false });
 
+// taksi, polis arabası ve su kulesi: KayKit, City Builder Bits (CC0, model/KAYNAK.txt). Dosya gelmezse kutu arabalar kalır, çatılar boş olur
+const MODEL = {}, KULE_C = new THREE.Color('#e8a27c'); let ust = null, ozel = [];
+fetch('model/sehir.glb').then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(b => {   // tek parçalı küçük GLB: konum, köşe rengi, sıra
+  const n = new DataView(b).getUint32(12, true), j = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 20, n))), al = (i, T, k) => { const a = j.accessors[i]; return new T(b, 28 + n + j.bufferViews[a.bufferView].byteOffset, a.count * k); };
+  for (const m of j.meshes) { const q = m.primitives[0], P = al(q.attributes.POSITION, Float32Array, 3), K = al(q.attributes.COLOR_0, Uint8Array, 4), I = al(q.indices, Uint16Array, 1), p = [], c = [];
+    for (const i of I) { p.push(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]); tmpC.setRGB(K[i * 4] / 255, K[i * 4 + 1] / 255, K[i * 4 + 2] / 255).convertLinearToSRGB(); if (m.name === 'sukulesi') tmpC.lerp(KULE_C, 0.3); c.push(tmpC.r, tmpC.g, tmpC.b); }
+    const g = MODEL[m.name] = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.computeVertexNormals(); }
+  if (city && !ust && !Sahne.acik) modelKur();
+}).catch(e => console.log('şehir modeli yok: ' + e));
+function modelKur() {
+  ust = null; ozel = []; if (!MODEL.sukulesi) return;
+  const L = []; for (let i = 0; i < city.n; i++) if (city.type[i] === 1 && city.h[i] > 14 && Math.min(city.w[i], city.d[i]) > 8 && (city.rnd[i] * 7919 % 1) < 0.34) L.push(i);
+  const g = MODEL.sukulesi.clone().scale(1.45, 1.45, 1.45), a = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1, L.length) * 4), 4); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute('aInfo', a);
+  const m = new THREE.InstancedMesh(g, ustMat, Math.max(1, L.length)); m.count = L.length; m.frustumCulled = false; L.forEach((i, k) => { bMesh.getMatrixAt(i, tmpM); m.setMatrixAt(k, tmpM); }); ust = { m, L, a }; ustYaz(); cityObjs.push(m); scene.add(m);
+  for (const [ad, bol, kal] of [['taksi', 9, 3], ['polis', 24, 5]]) { const q = []; for (let i = kal; i < cars.n; i += bol) q.push(i); const c = new THREE.InstancedMesh(MODEL[ad], carMat, Math.max(1, q.length)); c.count = q.length; c.frustumCulled = false; c.userData.ortak = true; q.forEach((i, k) => c.setColorAt(k, tmpC.setRGB(1, 1, 1))); ozel.push({ m: c, q, yan: new Uint8Array(q.length) }); cityObjs.push(c); scene.add(c); }
+  updCars(0);
+}
+function ustYaz() { if (!ust) return; const s = infoAttr.array, h = ust.a.array; ust.L.forEach((i, k) => { for (let q = 0; q < 4; q++) h[k * 4 + q] = s[i * 4 + q]; }); ust.a.needsUpdate = true; }
 let city, sim, bMesh, rMesh, tMesh, cMesh, ground, outer, lamps, carLights, infoAttr;
 const cityObjs = [];
 let trees = null, cars = null, men = null, pMesh = null, menMark = null;
@@ -1087,7 +1112,7 @@ function drawGround(c) {
 function disposeCity() {
   for (const o of cityObjs) {
     scene.remove(o);
-    if (o.geometry && o.geometry !== treeGeo && o.geometry !== carGeo && o.geometry !== manGeo) o.geometry.dispose();
+    if (o.geometry && o.geometry !== treeGeo && o.geometry !== carGeo && o.geometry !== manGeo && !o.userData.ortak) o.geometry.dispose();
     if (o.material === groundMat && groundMat.map) { groundMat.map.dispose(); groundMat.map = null; }
     if (o.dispose) o.dispose();
   }
@@ -1144,6 +1169,7 @@ function buildCity(seed, size) {
   lamps = new THREE.Points(lg, lampMat); lamps.frustumCulled = false;
   cityObjs.push(bMesh, rMesh, ground, outer, tMesh, cMesh, lamps, carLights, pMesh, menMark);
   scene.add(bMesh, rMesh, ground, outer, tMesh, cMesh, lamps, carLights, pMesh, menMark);
+  modelKur();
   fxTemizle(); sehirYaz();
   stats.builds++;
 }
@@ -1205,6 +1231,7 @@ function initCars() {
   carLights = new THREE.Points(lg, carLightMat); carLights.frustumCulled = false;
   updCars(0);
 }
+const HIC = new THREE.Matrix4().makeScale(0, 0, 0);
 function drivable(a, k, s) { const N = city.N; return s >= 0 && s < N && (a === 0 ? city.segH[k * N + s] : city.segV[k * N + s]) === 1; }
 function updCars(dt) {
   const c = cars, H = city.H, P = C.PITCH, lp = carLights.geometry.attributes.position.array;
@@ -1243,6 +1270,7 @@ function updCars(dt) {
     lp[i * 6] = c.x[i] + sx * 2.1; lp[i * 6 + 1] = on ? 0.8 : -50; lp[i * 6 + 2] = c.z[i] + sz * 2.1;
     lp[i * 6 + 3] = c.x[i] - sx * 2.1; lp[i * 6 + 4] = on ? 0.8 : -50; lp[i * 6 + 5] = c.z[i] - sz * 2.1;
   }
+  for (const o of ozel) { let boya = false; o.q.forEach((i, k) => { cMesh.getMatrixAt(i, tmpM); o.m.setMatrixAt(k, tmpM); cMesh.setMatrixAt(i, HIC); const y = c.st[i] === 2 ? 1 : 0; if (o.yan[k] !== y) { o.yan[k] = y; o.m.setColorAt(k, tmpC.setRGB(y ? 0.2 : 1, y ? 0.17 : 1, y ? 0.15 : 1)); boya = true; } }); o.m.instanceMatrix.needsUpdate = true; if (boya) o.m.instanceColor.needsUpdate = true; }
   cMesh.instanceMatrix.needsUpdate = true; carLights.geometry.attributes.position.needsUpdate = true;
 }
 function carsHit(x, z, R, P, kind, fid) {
@@ -1283,7 +1311,7 @@ function initMen() {
     const a = R() < 0.5 ? 0 : 1, k = Math.floor(R() * (N + 1)), s = Math.floor(R() * N);
     if (drivable(a, k, s)) L.push({ a, k, pos: -city.H + (s + 0.12 + R() * 0.76) * C.PITCH, dir: R() < 0.5 ? -1 : 1, yan: R() < 0.5 ? -1 : 1, hiz: 2.2 + R() * 1.6, st: 0, t: 0, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, tx: 0, tz: 0, fid: 0, yaw: 0, tilt: 0, faz: R() * 6.28 });
   }
-  men = { L, kacan: 0 };
+  men = { L, kacan: 0, once: 0 };
   pMesh = new THREE.InstancedMesh(manGeo, manMat, Math.max(1, L.length)); pMesh.count = L.length; pMesh.frustumCulled = false;
   for (let i = 0; i < L.length; i++) pMesh.setColorAt(i, tmpC.set(MEN_COL[i % MEN_COL.length]));
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(L.length * 3), 3).setUsage(THREE.DynamicDrawUsage));
@@ -1369,6 +1397,7 @@ function updMen(dt) {
     dummy.position.set(m.x, m.y, m.z); dummy.rotation.set(0, m.yaw, 0); dummy.rotateX(m.tilt); dummy.scale.set(1.7, 1.7, 1.7); dummy.updateMatrix(); pMesh.setMatrixAt(i, dummy.matrix);
     mp[i * 3] = m.x; mp[i * 3 + 1] = m.st === 1 ? m.y + 10 : -50; mp[i * 3 + 2] = m.z;
   }
+  if (kacan - men.once > 14 && rate('panik', 7000)) sfx('panik', undefined, undefined, Math.min(1, kacan / 160)); men.once += (kacan - men.once) * (kacan > men.once ? 0.08 : 0.02);   // kalabalık bir anda kaçışınca bağırır
   men.kacan = kacan;
   pMesh.instanceMatrix.needsUpdate = true; menMark.geometry.attributes.position.needsUpdate = true;
 }
@@ -1391,7 +1420,7 @@ function auInit() {
   AU.mus = ctx.createGain(); AU.mus.gain.value = 0.22; AU.mus.connect(AU.master);
   fetch('muzik/sehir.ogg').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).then(b => { const m = ctx.createBufferSource(); m.buffer = b; m.loop = true; m.connect(AU.mus); m.start(); window.__muzik = b.duration; }).catch(() => { });
   // patlama, gök gürültüsü, çöküş, siren, alev ve su kayıtları (bkz. ses/KAYNAK.txt); açılamazsa üretilen sesler çalar
-  AU.kayit = {}; for (const k of ['patlama06', 'patlama18', 'patlama19', 'patlama21', 'gok1', 'gok2', 'gok3', 'cokus1', 'cokus2', 'cokus3', 'cokus4', 'siren', 'alev', 'sel']) fetch('ses/' + k + '.ogg').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).then(b => { AU.kayit[k] = b; const L = AU.loops && AU.loops[{ alev: 'fire', sel: 'water' }[k]]; if (L) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; s.loop = true; g.gain.value = 3.1; s.connect(g); g.connect(L.g); s.start(); L.fl.disconnect(); } }).catch(() => { });   // alev ve su döngüsü gürültünün yerine geçer
+  AU.kayit = {}; for (const k of ['patlama06', 'patlama18', 'patlama19', 'patlama21', 'gok1', 'gok2', 'gok3', 'cokus1', 'cokus2', 'cokus3', 'cokus4', 'siren', 'alev', 'sel', 'panik1', 'panik2', 'panik3']) fetch('ses/' + k + '.ogg').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).then(b => { AU.kayit[k] = b; const L = AU.loops && AU.loops[{ alev: 'fire', sel: 'water' }[k]]; if (L) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; s.loop = true; g.gain.value = 3.1; s.connect(g); g.connect(L.g); s.start(); L.fl.disconnect(); } }).catch(() => { });   // alev ve su döngüsü gürültünün yerine geçer
   AU.loops = { wind: loop('bandpass', 380, 0.9), fire: loop('highpass', 2200, 0.6), rumble: loop('lowpass', 80, 1.2), water: loop('lowpass', 650, 0.6), amb: loop('lowpass', 260, 0.4) };
 }
 function setLoop(name, v, f) {
@@ -1421,6 +1450,7 @@ function sfx(kind, x, z, size) {
   const t = AU.ctx.currentTime, v = x === undefined ? 1 : distVol(x, z);
   switch (kind) {
     case 'boom': { const s = Math.min(1.6, 0.5 + size), k = kayitCal(size > 0.5 ? ['patlama06', 'patlama19', 'patlama21'] : ['patlama18', 'patlama21'], t, 0.95 * v * s, 1.2 - 0.35 * s); noiseHit(t, 1.2 + s, k ? 900 : 2400, 60, (k ? 0.3 : 0.6) * v * s, 'lowpass'); tone(t, 1.0 + s * 0.6, 70, 28, 0.55 * v * s); break; }
+    case 'panik': kayitCal(['panik1', 'panik2', 'panik3'], t + 0.15, (0.1 + 0.16 * size) * Math.min(1, 420 / cam.dist), 1); break;
     case 'crumble': if (rate('cr', 90)) { const g = v * Math.min(1, 0.3 + size), k = kayitCal(['cokus1', 'cokus2', 'cokus3', 'cokus4'], t, 0.45 * g, 0.85 - 0.3 * Math.min(1, size)); noiseHit(t, 0.5 + size * 0.6, 900, 120, (k ? 0.13 : 0.22) * g, 'lowpass'); } break;
     case 'siren': if (rate('siren', 30000)) kayitCal(['siren'], t + 0.8, 0.26, 1); break;   // kent sireni: hortum, yanardağ, sel
     case 'thunder': { const dl = Math.min(1.2, (1 - v) * 1.5); if (kayitCal(['gok1', 'gok2', 'gok3'], t + dl, 1.6 * v, 1)) break; noiseHit(t + dl, 0.25, 6000, 1500, 0.5 * v, 'highpass'); noiseHit(t + dl + 0.05, 2.2, 700, 50, 0.6 * v, 'lowpass'); break; }
@@ -1911,13 +1941,13 @@ function sahneAc(l, bitti, koru) {
 function kutuSehri(kareler, bitti) {
   const kop = P => { const o = { n: P.n }; for (const k in P) if (P[k] instanceof Float32Array) o[k] = P[k].slice(); return o; };
   const geri = (P, o) => { for (const k in o) if (k === 'n') P.n = o.n; else P[k].set(o[k]); };
-  const v = [city, sim, bMesh, rMesh, tMesh, cMesh, ground, outer, lamps, carLights, infoAttr, trees, cars, men, pMesh, menMark], obj = cityObjs.splice(0), harita = groundMat.map;
+  const v = [city, sim, bMesh, rMesh, tMesh, cMesh, ground, outer, lamps, carLights, infoAttr, trees, cars, men, pMesh, menMark, ust, ozel], obj = cityObjs.splice(0), harita = groundMat.map;
   const tr = { sim: tracker.sim, win: tracker.win.slice(), ext0: tracker.ext0, tools: tracker.tools, half: tracker.half }, ates = kop(FIRE), duman = kop(SMOKE);
   const iz = [decals.instanceMatrix.array.slice(), decals.instanceColor.array.slice(), decalPos.slice(), decalNext], halka = sipG.visible, kurulum = stats.builds;
   for (const o of obj) o.visible = false; groundMat.map = null; sipG.visible = false; buildCity(42, 'kucuk');
   sahneAc(kareler(), () => {
     disposeCity(); cityObjs.push(...obj); for (const o of obj) o.visible = true; groundMat.map = harita; groundMat.needsUpdate = true;
-    [city, sim, bMesh, rMesh, tMesh, cMesh, ground, outer, lamps, carLights, infoAttr, trees, cars, men, pMesh, menMark] = v;
+    [city, sim, bMesh, rMesh, tMesh, cMesh, ground, outer, lamps, carLights, infoAttr, trees, cars, men, pMesh, menMark, ust, ozel] = v; if (!ust) modelKur();
     Object.assign(tracker, tr); fxTemizle(); geri(FIRE, ates); geri(SMOKE, duman); sipG.visible = halka; stats.builds = kurulum; sehirYaz();
     decals.instanceMatrix.array.set(iz[0]); decals.instanceColor.array.set(iz[1]); decalPos.set(iz[2]); decalNext = iz[3]; decals.instanceMatrix.needsUpdate = decals.instanceColor.needsUpdate = true;
     bitti();
@@ -2005,7 +2035,7 @@ function kapanis(r, bitti) {
       { sure: 3.4, yazi: fazla ? 'Eyvah, yeşil mahalleye fazla dokundun!' : 'Hakkın bitti, halkadakiler bayram ediyor.', gir() { if (!fazla) yer = kalabalik(h, 22, g.x, g.z); cal(330, 0.3, 0.08); cal(262, 0.6, 0.08, 'triangle', 0.25); }, kare(k, t, dt) {
         sahneCiz(dt); if (fazla) return cevre(q, a1 + ara(0.2, -0.2, k), q.r * ara(2.8, 2.1, k), ara(80, 60, k), 4, 46); const [x, z] = yer(ara(-16, -6, k), -0.8), [hx, hz] = yer(26, 0); bak(x, ara(14, 8, k), z, hx, 5, hz, 46); } },
       { sure: 3.6, yazi: 'Dert değil: tekrar dersen şehir baştan dizilir.', gir() {   // yalnız görüntü: binalar kalkar, benzetimdeki hasar yerinde durur
-        const a = infoAttr.array; for (let i = 0; i < city.n; i++) if (sim.state[i] || sim.dmg[i] > 0 || sim.burn[i] > 0) { a[i * 4] = a[i * 4 + 1] = 0; if (sim.state[i]) a[i * 4 + 2] = -(U.uTime.value + 0.5 + city.rnd[i] * 1.1); } infoAttr.needsUpdate = true; FIRE.n = 0; if (AU.ctx) sfx('repair');
+        const a = infoAttr.array; for (let i = 0; i < city.n; i++) if (sim.state[i] || sim.dmg[i] > 0 || sim.burn[i] > 0) { a[i * 4] = a[i * 4 + 1] = 0; if (sim.state[i]) a[i * 4 + 2] = -(U.uTime.value + 0.5 + city.rnd[i] * 1.1); } infoAttr.needsUpdate = true; ustYaz(); FIRE.n = 0; if (AU.ctx) sfx('repair');
       }, kare(k, t, dt) {
         const y = yumus(k); sahneCiz(dt); cevre(q, a2 + ara(-0.25, 0.25, k), q.r * ara(2.4, 4.6, y), ara(42, 150, y), 8, 48); } },
     ], () => { for (let i = 0; i < city.n; i++) sim.touch(i); bitti(); }, 0.6);
@@ -2051,7 +2081,7 @@ function hasarYaz() { // benzetimde değişen binaları gölgelendiriciye yazar
   if (D.length) {
     const a = infoAttr.array;
     for (const i of D) { a[i * 4] = Math.min(1, sim.dmg[i]); a[i * 4 + 1] = sim.burn[i]; a[i * 4 + 2] = sim.fallT[i]; sim.flag[i] = 0; }
-    D.length = 0; infoAttr.needsUpdate = true;
+    D.length = 0; infoAttr.needsUpdate = true; ustYaz();
   }
 }
 function parla(rdt) {
@@ -2093,7 +2123,7 @@ if (BOT || Q.get('intro') === '0') $('intro').style.display = 'none';
 placeStats();
 requestAnimationFrame(frame);
 // dil, ses seviyesi, paylaşma
-Ortak.kur({ kose: { right: '8px', bottom: '8px' }, adres: 'https://furkiozknn.github.io/minik-kiyamet/', kaynak: ['Abstraction · FREE Music Loop Bundle · tallbeard.itch.io · CC0', 'Work With Sounds / Konrad Gutkowski · Siren · commons.wikimedia.org · CC BY 4.0', 'NOX SOUND · Essentials Series · nox-sound-design.itch.io · CC0', 'ci · 400 Sounds Pack · ci.itch.io · CC0', 'loganzsound · Concrete Break · freesound.org · CC0', 'NIIIEMAND · Explosion SFX · niiiemand.itch.io · CC0', 'CluckFox · Rain and Thunder · cluckfox.itch.io · CC0'], menude: () => !Sahne.acik && ($('t-gor').classList.contains('on') || ($('intro').style.display !== 'none' && $('intro').isConnected)),
+Ortak.kur({ kose: { right: '8px', bottom: '8px' }, adres: 'https://furkiozknn.github.io/minik-kiyamet/', kaynak: ['Abstraction · FREE Music Loop Bundle · tallbeard.itch.io · CC0', 'Work With Sounds / Konrad Gutkowski · Siren · commons.wikimedia.org · CC BY 4.0', 'NOX SOUND · Essentials Series · nox-sound-design.itch.io · CC0', 'ci · 400 Sounds Pack · ci.itch.io · CC0', 'loganzsound · Concrete Break · freesound.org · CC0', 'NIIIEMAND · Explosion SFX · niiiemand.itch.io · CC0', 'CluckFox · Rain and Thunder · cluckfox.itch.io · CC0', 'Dillon Becker · Super Dialogue Audio Pack · dillonbecker.itch.io · CC BY 4.0 · değiştirildi / changed', 'KayKit (Kay Lousberg) · City Builder Bits · kaylousberg.itch.io · CC0'], menude: () => !Sahne.acik && ($('t-gor').classList.contains('on') || ($('intro').style.display !== 'none' && $('intro').isConnected)),
   paylas: () => sip && $('sonuc').style.display === 'flex' && $('rYil').textContent.includes('★') ? `Minik Kıyamet'te ${sip.o.n}. siparişi ${$('rYil').textContent.split('★').length - 1} yıldızla teslim ettim. Sen kaç yıldız alırsın?` : '' });
 </script>
 </body>
