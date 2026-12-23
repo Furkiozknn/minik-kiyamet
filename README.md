@@ -57,6 +57,7 @@ telefon, Firefox ve Safari denenmedi. Ayrıntı: [DURUM.md](DURUM.md).
 
 ## Sürüm
 
+- `v0.14.1`: oyun uzun süre arkada bekleyip dönünce yollar ve işaretler silinmez; en büyük yazı boyunda market başlığındaki sayı kapatma düğmesinin altında kalmaz.
 - `v0.14.0`: telefon ve tablet için yeni düzen: düğmeler büyük, dik ve yan tutunca ayrı yerleşim, menü ve duraklatmada devam. Zayıf cihazda daha akıcı: uzak ağaç ve insanlar sadeleşti, çözünürlük kendini ayarlar. Müzik dosyası küçüldü, İngilizcede kalan yazılar çevrildi.
 - `v0.13.0`: market ürünleri standart, nadir, altın ve efsane diye ayrıldı; her kademenin kendi rozeti ve çerçevesi var. Kıyamet günü ve Neon şehir artık parayla değil, görevlerle açılır.
 - `v0.12.0`: market açıldı: yıkımdan moloz, görev ve yıldızlardan madalya. Göktaşı yağmuru, üçüz hortum, dev göktaşı ve kıyamet günü; güç ve etki kademeleri, ek hak, mahalle sigortası, kış, şeker ve neon şehir temaları, iki göktaşı rengi. Seviye kilidi ve şehir başına sınır var.

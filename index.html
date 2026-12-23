@@ -240,10 +240,10 @@ const acilmadi = e => { hataKaydi('' + e); hataYaz('Oyun açılamadı. Yeniden d
 </script>
 
 <!-- ======================= ÇEKİRDEK (pencere ve DOM gerektirmez; Node testleri bu bloğu ayıklar) ======================= -->
-<script src="ceviri.js?v=0.14.0"></script>
-<script src="ortak.js?v=0.14.0"></script>
-<script src="sahne.js?v=0.14.0"></script>
-<script src="market.js?v=0.14.0"></script>
+<script src="ceviri.js?v=0.14.1"></script>
+<script src="ortak.js?v=0.14.1"></script>
+<script src="sahne.js?v=0.14.1"></script>
+<script src="market.js?v=0.14.1"></script>
 <script id="core">
 (function () {
 'use strict';
@@ -754,13 +754,13 @@ function merge(parts) {
 }
 const M4 = (x, y, z) => new THREE.Matrix4().makeTranslation(x, y, z);
 function dotTex(soft) {
-  const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d');
+  const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d', { willReadFrequently: true });
   const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
   gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(soft ? 0.25 : 0.4, 'rgba(255,255,255,0.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(cv);
 }
 function decalTex() {
-  const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d');
+  const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d', { willReadFrequently: true });
   const gr = g.createRadialGradient(64, 64, 2, 64, 64, 62);
   gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.55, 'rgba(255,255,255,0.65)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
@@ -1133,7 +1133,7 @@ const dummy = new THREE.Object3D(), tmpM = new THREE.Matrix4(), tmpC = new THREE
 function drawGround(c) {
   const PX = 2048, E = c.E, k = PX / (2 * E), H = c.H, N = c.N, P = C.PITCH, RD = C.ROAD, BL = C.BLOCK;
   const cv = document.createElement('canvas'); cv.width = cv.height = PX;
-  const g = cv.getContext('2d');
+  const g = cv.getContext('2d', { willReadFrequently: true });
   const X = x => (x + E) * k, Z = z => (z + E) * k, L = m => m * k;
   const G = PAL.ground; g.fillStyle = G.grass; g.fillRect(0, 0, PX, PX);
   for (let i = 0; i < 500; i++) { g.fillStyle = rnd() < 0.5 ? 'rgba(60,110,40,0.10)' : 'rgba(200,220,120,0.08)'; g.beginPath(); g.arc(rnd() * PX, rnd() * PX, 10 + rnd() * 60, 0, 6.283); g.fill(); }
@@ -1370,7 +1370,7 @@ function carsRepair(x, z, R) {
 // st 0: yürüyor · 1: kaçıyor · 2: havada · 3: yerde sersem · 4: suda · 5: seviniyor
 const MEN_COL = ['#ff5a4d', '#ffd23f', '#3fc1c9', '#ffffff', '#7bd389', '#ff9f43', '#b57edc', '#4d7cff'];
 const markTex = (() => { // kaçanın başındaki ünlem
-  const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d');
+  const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d', { willReadFrequently: true });
   g.lineCap = 'round'; for (const [w, s] of [[22, '#3a2440'], [12, '#ffe14d']]) { g.strokeStyle = s; g.lineWidth = w; g.beginPath(); g.moveTo(32, 14); g.lineTo(32, 34); g.moveTo(32, 51); g.lineTo(32, 51.1); g.stroke(); }
   return new THREE.CanvasTexture(cv);
 })();
