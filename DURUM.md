@@ -168,3 +168,13 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 
 ## v0.15.1 (23.12.2026)
 - Yan tutulan telefonda bilgi yazıları ve Duraklatıldı yazısı soldaki panelin üstüne binmez.
+
+## Sonraki güncelleme (liste, 24.12.2026)
+
+23.12.2026 karakter testi ve telefon boyu denemesinden kalanlar. Hiçbiri oyunu bozmuyor; işe başlarken önce hâlâ geçerli mi bak.
+
+- Telefon, dik: felaket adları yaklaşık 9 piksel. Alınan özel felaketin düğmesinde ad yok, yalnız simge ve "1 / 1".
+- Telefon, yan (640x360): paneller ekranın çoğunu kaplıyor; tek yanı çentikli olanda Market düğmesinin ucu ve ikinci özel felaket düğmesi Şehir Raporu'nun altında yarım kalıyor (dokununca çalışıyor); "Duraklatıldı" rozeti "Zaman ve saat" düğmesine biniyor.
+- Volkan ve hortumun ilk dokunuştaki gücü düşük; siparişlerde tam güç bedelsiz.
+- Ürün alınca "yeni şehirde dene" düğmesi; göktaşı yağmurundan bir kullanım bedava.
+- Usta görevleri bitince final şehri ya da kupa; Market sekmesi öteki sekmelerle aynı renkte olsun.
