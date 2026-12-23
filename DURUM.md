@@ -121,3 +121,6 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 
 ## v0.9.0 (23.12.2026)
 - Kısa ara sahneler: kutudan çıkan şehir, ilk sipariş, usta görevleri ve siparişin iki sonu. Dokunuş ya da tuş hemen geçer; girişi menüdeki Hikâye düğmesi yeniden oynatır.
+
+## v0.10.0 (23.12.2026)
+- Gerçek kayıt sesler: hortumda, selde ve yanardağda kent sireni çalar; binalar taş ve tuğla sesiyle çöker, yangın çıtırdar, su gürler.

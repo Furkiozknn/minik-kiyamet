@@ -1,3 +1,8 @@
-patlama06, patlama18, patlama19, patlama21 (.ogg): NIIIEMAND, https://niiiemand.itch.io/niiiemands-explosion-sfx
-gok1, gok2, gok3 (.ogg): CluckFox, "Porch 1" ve "Porch 2" kayıtlarından kesildi, https://cluckfox.itch.io/rain-and-thunder
-Lisans: ikisi de CC0 (kamu malı)
+siren.ogg: "WWS Siren", Work With Sounds / Konrad Gutkowski, CC BY 4.0; ortası kısaltıldı, ses düzeyi ayarlandı
+  https://commons.wikimedia.org/wiki/File:WWS_Siren.ogg  (https://creativecommons.org/licenses/by/4.0/)
+alev, sel (.ogg): "Ambiance_Fire_Big", "Ambiance_Waterfall_Strong", NOX SOUND, Essentials Series, CC0
+  https://nox-sound-design.itch.io/essentials-series-sfx-nox-sound
+cokus1-3 (.ogg): "bricks_drop", "bricks_pile", "bricks_crunchy", ci, 400 Sounds Pack, CC0. https://ci.itch.io/400-sounds-pack
+cokus4.ogg: "Concrete Break Denoised", loganzsound, CC0. https://freesound.org/people/loganzsound/
+patlama06, patlama18, patlama19, patlama21 (.ogg): NIIIEMAND, CC0, https://niiiemand.itch.io/niiiemands-explosion-sfx
+gok1, gok2, gok3 (.ogg): CluckFox, CC0, "Porch 1" ve "Porch 2" kayıtlarından kesildi, https://cluckfox.itch.io/rain-and-thunder

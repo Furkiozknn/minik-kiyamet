@@ -207,9 +207,9 @@ addEventListener('unhandledrejection', e => window.__errs.push(String(e.reason))
 </script>
 
 <!-- ======================= ÇEKİRDEK (pencere ve DOM gerektirmez; Node testleri bu bloğu ayıklar) ======================= -->
-<script src="ceviri.js?v=0.9.0"></script>
-<script src="ortak.js?v=0.9.0"></script>
-<script src="sahne.js?v=0.9.0"></script>
+<script src="ceviri.js?v=0.10.0"></script>
+<script src="ortak.js?v=0.10.0"></script>
+<script src="sahne.js?v=0.10.0"></script>
 <script id="core">
 (function () {
 'use strict';
@@ -1390,8 +1390,8 @@ function auInit() {
   // müzik: Abstraction (CC0), bkz. muzik/KAYNAK.txt; dosya açılamazsa yalnız ortam sesi kalır
   AU.mus = ctx.createGain(); AU.mus.gain.value = 0.22; AU.mus.connect(AU.master);
   fetch('muzik/sehir.ogg').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).then(b => { const m = ctx.createBufferSource(); m.buffer = b; m.loop = true; m.connect(AU.mus); m.start(); window.__muzik = b.duration; }).catch(() => { });
-  // patlama ve gök gürültüsü kayıtları (CC0, bkz. ses/KAYNAK.txt); açılamazsa üretilen sesler çalar
-  AU.kayit = {}; for (const k of ['patlama06', 'patlama18', 'patlama19', 'patlama21', 'gok1', 'gok2', 'gok3']) fetch('ses/' + k + '.ogg').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).then(b => { AU.kayit[k] = b; }).catch(() => { });
+  // patlama, gök gürültüsü, çöküş, siren, alev ve su kayıtları (bkz. ses/KAYNAK.txt); açılamazsa üretilen sesler çalar
+  AU.kayit = {}; for (const k of ['patlama06', 'patlama18', 'patlama19', 'patlama21', 'gok1', 'gok2', 'gok3', 'cokus1', 'cokus2', 'cokus3', 'cokus4', 'siren', 'alev', 'sel']) fetch('ses/' + k + '.ogg').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).then(b => { AU.kayit[k] = b; const L = AU.loops && AU.loops[{ alev: 'fire', sel: 'water' }[k]]; if (L) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; s.loop = true; g.gain.value = 3.1; s.connect(g); g.connect(L.g); s.start(); L.fl.disconnect(); } }).catch(() => { });   // alev ve su döngüsü gürültünün yerine geçer
   AU.loops = { wind: loop('bandpass', 380, 0.9), fire: loop('highpass', 2200, 0.6), rumble: loop('lowpass', 80, 1.2), water: loop('lowpass', 650, 0.6), amb: loop('lowpass', 260, 0.4) };
 }
 function setLoop(name, v, f) {
@@ -1421,7 +1421,8 @@ function sfx(kind, x, z, size) {
   const t = AU.ctx.currentTime, v = x === undefined ? 1 : distVol(x, z);
   switch (kind) {
     case 'boom': { const s = Math.min(1.6, 0.5 + size), k = kayitCal(size > 0.5 ? ['patlama06', 'patlama19', 'patlama21'] : ['patlama18', 'patlama21'], t, 0.95 * v * s, 1.2 - 0.35 * s); noiseHit(t, 1.2 + s, k ? 900 : 2400, 60, (k ? 0.3 : 0.6) * v * s, 'lowpass'); tone(t, 1.0 + s * 0.6, 70, 28, 0.55 * v * s); break; }
-    case 'crumble': if (rate('cr', 90)) { noiseHit(t, 0.5 + size * 0.6, 900, 120, 0.22 * v * Math.min(1, 0.3 + size), 'lowpass'); } break;
+    case 'crumble': if (rate('cr', 90)) { const g = v * Math.min(1, 0.3 + size), k = kayitCal(['cokus1', 'cokus2', 'cokus3', 'cokus4'], t, 0.45 * g, 0.85 - 0.3 * Math.min(1, size)); noiseHit(t, 0.5 + size * 0.6, 900, 120, (k ? 0.13 : 0.22) * g, 'lowpass'); } break;
+    case 'siren': if (rate('siren', 30000)) kayitCal(['siren'], t + 0.8, 0.26, 1); break;   // kent sireni: hortum, yanardağ, sel
     case 'thunder': { const dl = Math.min(1.2, (1 - v) * 1.5); if (kayitCal(['gok1', 'gok2', 'gok3'], t + dl, 1.6 * v, 1)) break; noiseHit(t + dl, 0.25, 6000, 1500, 0.5 * v, 'highpass'); noiseHit(t + dl + 0.05, 2.2, 700, 50, 0.6 * v, 'lowpass'); break; }
     case 'whoosh': noiseHit(t, 1.2, 300, 2400, 0.25 * v, 'bandpass'); break;
     case 'splash': noiseHit(t, 1.4, 1800, 300, 0.35 * v, 'lowpass'); break;
@@ -1547,15 +1548,15 @@ function handleEvents() {
   for (const e of E) {
     switch (e.t) {
       case 'boom': if (e.kind === 'lava') lavaFX(e.x, e.z, e.r); else boomFX(e.x, e.z, e.r, e.p, e.kind); break;
-      case 'volcano': decal(e.x, e.z, e.cr * 1.8, 0x2a1d18); treesHit(e.x, e.z, e.cr * 1.8, 1); sfx('crumble', e.x, e.z, 1.4); shake(Math.min(5, e.r * 3 / Math.max(80, camDist(e.x, e.z)))); break;
+      case 'volcano': sfx('siren'); decal(e.x, e.z, e.cr * 1.8, 0x2a1d18); treesHit(e.x, e.z, e.cr * 1.8, 1); sfx('crumble', e.x, e.z, 1.4); shake(Math.min(5, e.r * 3 / Math.max(80, camDist(e.x, e.z)))); break;
       case 'collapse': collapseFX(e.i); break;
       case 'ignite': if (rnd() < 0.3) sfx('ignite', city.x[e.i], city.z[e.i]); break;
       case 'strike': strikeFX(e); break;
       case 'repair': repairFX(e); break;
       case 'firestart': fireStartFX(e); break;
       case 'quake': quakeFX(e); break;
-      case 'flood': sfx('splash', e.x, e.z); break;
-      case 'tornado': sfx('whoosh', e.x, e.z); break;
+      case 'flood': sfx('siren'); sfx('splash', e.x, e.z); break;
+      case 'tornado': sfx('siren'); sfx('whoosh', e.x, e.z); break;
       case 'firenado': if (!BOT) toast('ATEŞ HORTUMU! Hortum alev aldı', 2200, true); sfx('ignite', e.x, e.z); break;
       case 'end': if (['quake', 'flood', 'tornado'].includes(e.tool) && !BOT) toast(NAMES[e.tool] + ' bitti: ' + Math.max(0, e.d) + ' bina yıkıldı'); break;
       case 'tsunami': if (!BOT) toast('Dev dalga kıyıya vuruyor!', 2200, true); shake(0.8); break;
@@ -2092,7 +2093,7 @@ if (BOT || Q.get('intro') === '0') $('intro').style.display = 'none';
 placeStats();
 requestAnimationFrame(frame);
 // dil, ses seviyesi, paylaşma
-Ortak.kur({ kose: { right: '8px', bottom: '8px' }, adres: 'https://furkiozknn.github.io/minik-kiyamet/', kaynak: ['Abstraction · FREE Music Loop Bundle · tallbeard.itch.io · CC0', 'NIIIEMAND · Explosion SFX · niiiemand.itch.io · CC0', 'CluckFox · Rain and Thunder · cluckfox.itch.io · CC0'], menude: () => !Sahne.acik && ($('t-gor').classList.contains('on') || ($('intro').style.display !== 'none' && $('intro').isConnected)),
+Ortak.kur({ kose: { right: '8px', bottom: '8px' }, adres: 'https://furkiozknn.github.io/minik-kiyamet/', kaynak: ['Abstraction · FREE Music Loop Bundle · tallbeard.itch.io · CC0', 'Work With Sounds / Konrad Gutkowski · Siren · commons.wikimedia.org · CC BY 4.0', 'NOX SOUND · Essentials Series · nox-sound-design.itch.io · CC0', 'ci · 400 Sounds Pack · ci.itch.io · CC0', 'loganzsound · Concrete Break · freesound.org · CC0', 'NIIIEMAND · Explosion SFX · niiiemand.itch.io · CC0', 'CluckFox · Rain and Thunder · cluckfox.itch.io · CC0'], menude: () => !Sahne.acik && ($('t-gor').classList.contains('on') || ($('intro').style.display !== 'none' && $('intro').isConnected)),
   paylas: () => sip && $('sonuc').style.display === 'flex' && $('rYil').textContent.includes('★') ? `Minik Kıyamet'te ${sip.o.n}. siparişi ${$('rYil').textContent.split('★').length - 1} yıldızla teslim ettim. Sen kaç yıldız alırsın?` : '' });
 </script>
 </body>

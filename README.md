@@ -5,8 +5,8 @@
 **Oyna / Play:** https://furkiozknn.github.io/minik-kiyamet/ · [itch.io](https://furkiozknn.itch.io/minik-kiyamet)
 
 Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tohumdan bir şehir üret, üstüne göktaşı, deprem, sel, hortum,
-yangın ya da yıldırım gönder, sonra onar. Tek `index.html` dosyası; three.js ile yapıldı, bütün görseller ve
-ses efektleri kodla üretilir.
+yangın ya da yıldırım gönder, sonra onar. Tek `index.html` dosyası; three.js ile yapıldı, bütün görseller kodla
+üretilir, ses efektlerinin bir bölümü hazır kayıttır.
 
 A toy-city disaster sandbox for the browser: generate a city from a seed, drop meteors, quakes, floods,
 tornadoes, fires and lightning on it, then repair it. One `index.html`, made with three.js.
@@ -50,6 +50,7 @@ denenmedi. Ayrıntı: [DURUM.md](DURUM.md).
 
 ## Sürüm
 
+- `v0.10.0`: gerçek kayıt sesler: hortumda, selde ve yanardağda kent sireni çalar; binalar taş ve tuğla sesiyle çöker, yangın çıtırdar, su gürler.
 - `v0.9.0`: kısa ara sahneler: kutudan çıkan şehir, ilk sipariş, usta görevleri ve siparişin iki sonu. Dokunuş ya da tuş hemen geçer; girişi menüdeki Hikâye düğmesi yeniden oynatır.
 - `v0.8.2`: three.js oyunun kendi klasöründen yüklenir; oyun başka bir siteye bağlı kalmadan açılır.
 - `v0.8.1`: açılış kartında Boşluk ya da Enter oyunu başlatır; kart açıkken oyun sessizce duraklamaz.
@@ -70,5 +71,7 @@ denenmedi. Ayrıntı: [DURUM.md](DURUM.md).
 MIT. Bkz. [LICENSE](LICENSE).
 
 three.js 0.160.0 (`three/`): three.js yazarları, MIT. Bkz. `three/LICENSE`.
+
+Siren: Work With Sounds / Konrad Gutkowski, [WWS Siren](https://commons.wikimedia.org/wiki/File:WWS_Siren.ogg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), kısaltılarak kullanıldı. Alev ve su: NOX SOUND, [Essentials Series](https://nox-sound-design.itch.io/essentials-series-sfx-nox-sound); yıkıntı: ci, [400 Sounds Pack](https://ci.itch.io/400-sounds-pack) ve loganzsound, CC0.
 
 Patlama ve gök gürültüsü: NIIIEMAND, [Explosion SFX](https://niiiemand.itch.io/niiiemands-explosion-sfx) ve CluckFox, [Rain and Thunder](https://cluckfox.itch.io/rain-and-thunder), CC0. Ayrıntı: `ses/KAYNAK.txt`.
