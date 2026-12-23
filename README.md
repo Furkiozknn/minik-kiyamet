@@ -22,7 +22,7 @@ tornadoes, fires and lightning on it, then repair it. One `index.html`, made wit
 - Müzik: Abstraction (Tallbeard Studios), CC0; bkz. [muzik/KAYNAK.txt](muzik/KAYNAK.txt)
 - Gün ve gece, arabalar, sokak lambaları, kodla üretilen ses
 - Zaman hızı, duraklatma, tekrar oynatma, ekran görüntüsü alma
-- Telefon ekranına uyan düzen (gerçek telefonda denenmedi)
+- Telefon ve tablete uyan düzen, dik ve yan (Android tablette denendi)
 
 ## Market
 
@@ -52,11 +52,12 @@ URL seçenekleri: `?seed=` `?boyut=kucuk|orta|buyuk` `?saat=` `?intro=0` `?sessi
 
 ## Bilinen eksikler
 
-Prototip. Siparişlerin zorluğu 29. siparişten sonra artmaz; aynı 7 araç takımı döner. Gerçek telefon, Firefox ve Safari
-denenmedi. Ayrıntı: [DURUM.md](DURUM.md).
+Prototip. Siparişlerin zorluğu 29. siparişten sonra artmaz; aynı 7 araç takımı döner. Android tablette denendi; dar
+telefon, Firefox ve Safari denenmedi. Ayrıntı: [DURUM.md](DURUM.md).
 
 ## Sürüm
 
+- `v0.14.0`: telefon ve tablet için yeni düzen: düğmeler büyük, dik ve yan tutunca ayrı yerleşim, menü ve duraklatmada devam. Zayıf cihazda daha akıcı: uzak ağaç ve insanlar sadeleşti, çözünürlük kendini ayarlar. Müzik dosyası küçüldü, İngilizcede kalan yazılar çevrildi.
 - `v0.13.0`: market ürünleri standart, nadir, altın ve efsane diye ayrıldı; her kademenin kendi rozeti ve çerçevesi var. Kıyamet günü ve Neon şehir artık parayla değil, görevlerle açılır.
 - `v0.12.0`: market açıldı: yıkımdan moloz, görev ve yıldızlardan madalya. Göktaşı yağmuru, üçüz hortum, dev göktaşı ve kıyamet günü; güç ve etki kademeleri, ek hak, mahalle sigortası, kış, şeker ve neon şehir temaları, iki göktaşı rengi. Seviye kilidi ve şehir başına sınır var.
 - `v0.11.1`: tablet ve telefonda daha akıcı: çözünürlük ayarı daha erken devreye girer, araba ve su kulesi modelleri hafifledi.
