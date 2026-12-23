@@ -173,7 +173,7 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 
 23.12.2026 karakter testi ve telefon boyu denemesinden kalanlar. Hiçbiri oyunu bozmuyor; işe başlarken önce hâlâ geçerli mi bak.
 
-- Telefon, dik: felaket adları yaklaşık 9 piksel. Alınan özel felaketin düğmesinde ad yok, yalnız simge ve "1 / 1".
+- Telefon, dik: felaket adları yaklaşık 9 piksel, kaydırıcılar 34-38 piksel yüksek. Alınan özel felaketin düğmesinde ad yok, yalnız simge ve "1 / 1".
 - Telefon, yan (640x360): paneller ekranın çoğunu kaplıyor; tek yanı çentikli olanda Market düğmesinin ucu ve ikinci özel felaket düğmesi Şehir Raporu'nun altında yarım kalıyor (dokununca çalışıyor).
 - Volkan ve hortumun ilk dokunuştaki gücü düşük; siparişlerde tam güç bedelsiz.
 - Ürün alınca "yeni şehirde dene" düğmesi; göktaşı yağmurundan bir kullanım bedava.
