@@ -1,6 +1,6 @@
 # Minik Kıyamet — Durum
 
-Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, three.js 0.160 (importmap, CDN). Görsel ve ses kodla üretiliyor.
+Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, three.js 0.160 (importmap, `three/` klasörü). Görsel ve ses kodla üretiliyor.
 
 ## Yapılanlar
 - **Aşama 1:** Tohumlu şehir üretimi:
@@ -111,3 +111,6 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 
 ## v0.8.1 (23.12.2026)
 - Açılış kartında Boşluk ya da Enter oyunu başlatır; kart açıkken oyun sessizce duraklamaz.
+
+## v0.8.2 (23.12.2026)
+- Three.js oyunun kendi klasöründen yüklenir; oyun başka bir siteye bağlı kalmadan açılır.

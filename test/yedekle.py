@@ -1,5 +1,5 @@
 # _ortak\yedekle.ps1 ile aynı iş (PowerShell betik ilkesi .ps1'i engellediği için Python karşılığı).
-# python test/yedekle.py [etiket]  →  D:\Claude Code\oyunlar\_yedek\sehir-sandbox_<tarih-saat>_<etiket>.zip
+# python test/yedekle.py [etiket]  →  ..\_yedek\sehir-sandbox_<tarih-saat>_<etiket>.zip
 import os, re, sys, zipfile, datetime
 oyun = 'sehir-sandbox'
 kaynak = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

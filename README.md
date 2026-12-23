@@ -26,7 +26,7 @@ tornadoes, fires and lightning on it, then repair it. One `index.html`, made wit
 
 ## Çalıştırma
 
-`index.html` bir web sunucusundan açılmalı (three.js CDN'den yüklenir):
+`index.html` bir web sunucusundan açılmalı (three.js `three/` klasöründen yüklenir):
 
 ```
 python -m http.server 8000
@@ -50,6 +50,7 @@ denenmedi. Ayrıntı: [DURUM.md](DURUM.md).
 
 ## Sürüm
 
+- `v0.8.2`: three.js oyunun kendi klasöründen yüklenir; oyun başka bir siteye bağlı kalmadan açılır.
 - `v0.8.1`: açılış kartında Boşluk ya da Enter oyunu başlatır; kart açıkken oyun sessizce duraklamaz.
 - `v0.8.0`: patlama ve gök gürültüsü hazır ses kaydı. Menüdeki sürüm yazısına dokununca hazır varlıkların kaynakları açılır.
 - `v0.7.1`: görüntü kalitesi değişirken şehir bir an kaybolmaz; dokunmatik anlatım ayrıldı; kaçışan insan sayısı hep görünür. Android geri tuşu oyunu duraklatır, sayfadan çıkarmaz; duraklatınca dil ve ses düğmeleri skoru örtmez, menüde sürüm yazar.
@@ -66,5 +67,7 @@ denenmedi. Ayrıntı: [DURUM.md](DURUM.md).
 ## Lisans
 
 MIT. Bkz. [LICENSE](LICENSE).
+
+three.js 0.160.0 (`three/`): three.js yazarları, MIT. Bkz. `three/LICENSE`.
 
 Patlama ve gök gürültüsü: NIIIEMAND, [Explosion SFX](https://niiiemand.itch.io/niiiemands-explosion-sfx) ve CluckFox, [Rain and Thunder](https://cluckfox.itch.io/rain-and-thunder), CC0. Ayrıntı: `ses/KAYNAK.txt`.
