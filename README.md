@@ -24,6 +24,12 @@ tornadoes, fires and lightning on it, then repair it. One `index.html`, made wit
 - Zaman hızı, duraklatma, tekrar oynatma, ekran görüntüsü alma
 - Telefon ekranına uyan düzen (gerçek telefonda denenmedi)
 
+## Market
+
+YÄ±kÄ±lan her 10 bina 1 moloz, gÃ¶revler ve sipariÅŸ yÄ±ldÄ±zlarÄ± madalya verir. Bunlarla Ã¶zel felaketler (gÃ¶ktaÅŸÄ± yaÄŸmuru,
+Ã¼Ã§Ã¼z hortum, dev gÃ¶ktaÅŸÄ±, kÄ±yamet gÃ¼nÃ¼), kalÄ±cÄ± gÃ¼Ã§lendirmeler, sipariÅŸ desteÄŸi, Ã¼Ã§ ÅŸehir temasÄ± ve gÃ¶ktaÅŸÄ± renkleri
+alÄ±nÄ±r. ÃœrÃ¼nlerin seviye kilidi vardÄ±r; Ã¶zel felaketler ÅŸehir baÅŸÄ±na sayÄ±lÄ±dÄ±r. GerÃ§ek parayla satÄ±ÅŸ yoktur.
+
 ## Çalıştırma
 
 `index.html` bir web sunucusundan açılmalı (three.js `three/` klasöründen yüklenir):
@@ -50,6 +56,7 @@ denenmedi. Ayrıntı: [DURUM.md](DURUM.md).
 
 ## Sürüm
 
+- `v0.12.0`: market aÃ§Ä±ldÄ±: yÄ±kÄ±mdan moloz, gÃ¶rev ve yÄ±ldÄ±zlardan madalya. GÃ¶ktaÅŸÄ± yaÄŸmuru, Ã¼Ã§Ã¼z hortum, dev gÃ¶ktaÅŸÄ± ve kÄ±yamet gÃ¼nÃ¼; gÃ¼Ã§ ve etki kademeleri, ek hak, mahalle sigortasÄ±, kÄ±ÅŸ, ÅŸeker ve neon ÅŸehir temalarÄ±, iki gÃ¶ktaÅŸÄ± rengi. Seviye kilidi ve ÅŸehir baÅŸÄ±na sÄ±nÄ±r var.
 - `v0.11.1`: tablet ve telefonda daha akıcı: çözünürlük ayarı daha erken devreye girer, araba ve su kulesi modelleri hafifledi.
 - `v0.11.0`: sokaklarda taksiler ve polis arabaları, çatılarda binayla birlikte çöken su kuleleri. Felakette kalabalık çığlık atar.
 - `v0.10.0`: gerçek kayıt sesler: hortumda, selde ve yanardağda kent sireni çalar; binalar taş ve tuğla sesiyle çöker, yangın çıtırdar, su gürler.

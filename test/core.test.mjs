@@ -187,5 +187,13 @@ console.log('tek uygulama (orta güç, varsayılan yarıçap): ' + Object.entrie
   [s, r] = mk(); for (let k = 0; k < o.hak; k++) r.onApply({}); ok(!r.canApply('meteor'), 'hak bitince araç çalıştı'); git(s, r, 4); ok(r.sonuc && !r.sonuc.ok, 'hedef tutmadan hak bitince sipariş düşmedi');
   console.log('siparişler: 40 sipariş üretildi, kurallar doğru');
 }
+// Özel felaketler (market): hepsi yıkar, kayıttan tekrar oynatınca aynı sonucu verir
+{
+  const kos = (s, sn) => { for (let k = 0; k < sn / C.DT; k++) { s.step(); s.events.length = 0; } };
+  for (const id in C.OZEL) { const c = C.makeCity(11, 'orta'), a = new C.Sim(c, 11); kos(a, 1); ok(a.ozel(id, c.cx || 0, 0), id + ' çalışmadı'); kos(a, 45);
+    const b = new C.Sim(c, 11); b.queue = a.log.map(q => Object.assign({}, q)); kos(b, 46); ok(a.destroyed > 20, id + ' az yıktı: ' + a.destroyed); ok(a.destroyed === b.destroyed, id + ' tekrarda farklı: ' + a.destroyed + ' / ' + b.destroyed);
+    console.log('özel: ' + id + ' ' + a.uses + ' hamle, ' + a.destroyed + ' / ' + c.n + ' bina'); }
+  ok(!new C.Sim(C.makeCity(1, 'kucuk'), 1).ozel('yok', 0, 0), 'bilinmeyen özel felaket');
+}
 console.log(`${fails === 0 ? 'TÜM TESTLER GEÇTİ' : fails + ' HATA'}  (${((Date.now() - t0) / 1000).toFixed(1)} sn)`);
 process.exitCode = fails ? 1 : 0;

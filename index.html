@@ -66,6 +66,7 @@
   #bStart { margin-top:10px; border:0; border-radius:14px; padding:12px 38px; font-size:20px; font-weight:900; color:#fff;
     background:linear-gradient(#ee6a5e,#d94b40); box-shadow:0 5px 0 var(--accT); text-shadow:0 1px 0 rgba(0,0,0,.25); }
   #bStart:active { transform:translateY(3px); box-shadow:0 2px 0 var(--accT); }
+  #bMarket { background:var(--acc); color:#fff; } #ozelAr { display:none; gap:6px; margin-top:6px; } #t-fel.on + #ozelAr:not(:empty) { display:flex; } body.sip #ozelAr { display:none !important; } #ozelAr .tool:disabled { opacity:.35; } #ozelAr .tool span { display:block; font-size:10px; line-height:1; }
   .btn:disabled { opacity:.35; cursor:default; } #sipAr { display:flex; gap:6px; } #sipAr:empty { display:none; }
   #sipP { display:none; right:10px; top:10px; width:200px; padding:8px 11px; font-size:13px; }
   #sipP h3 { margin:0 0 4px; font-size:12px; letter-spacing:1px; color:var(--lav); } #sipP .kir { color:#c2352a; font-weight:700; } #sipP .yes { color:var(--ok); font-weight:700; } #sipP .btn { margin-top:5px; width:100%; }
@@ -118,7 +119,7 @@
 
 <div id="top" class="panel">
   <div class="tabs">
-    <button data-tab="fel" class="on">Felaketler</button><button data-tab="sehir">Şehir</button><button data-tab="gor">Görünüm</button><button data-tab="gorev" id="tabGorev">Görevler</button><button data-tab="sip" id="tabSip">Siparişler</button>
+    <button data-tab="fel" class="on">Felaketler</button><button data-tab="sehir">Şehir</button><button data-tab="gor">Görünüm</button><button data-tab="gorev" id="tabGorev">Görevler</button><button data-tab="sip" id="tabSip">Siparişler</button><button id="bMarket">Market</button>
   </div>
   <div class="tabc on" id="t-fel">
     <button class="tool on" data-tool="meteor" title="Göktaşı (1)"><i>☄️</i><span>Göktaşı</span></button>
@@ -130,6 +131,7 @@
     <button class="tool" data-tool="lightning" title="Yıldırım (7)"><i>⚡</i><span>Yıldırım</span></button>
     <button class="tool" data-tool="volcano" title="Volkan (9)"><i>🌋</i><span>Volkan</span></button>
   </div>
+  <div id="ozelAr"></div>
   <div class="tabc" id="t-sehir">
     <button class="tool" data-tool="repair" title="Onar (8)"><i>🛠️</i><span>Onar</span></button>
     <button class="btn" id="bReset" title="Aynı şehri baştan kur">Sıfırla</button>
@@ -171,6 +173,7 @@
   <div class="row opt"><span>Toplam hasar</span><b id="sPct">%0</b></div>
   <div class="row opt"><span>Felaket</span><b id="sFel">0</b></div>
   <div class="row"><span>Kaçışan insan</span><b id="sIns">0</b></div>
+  <div class="row"><span>Moloz</span><b id="sMol">0</b></div>
   <div class="row opt"><span>Görevler</span><b id="sGor">0/10</b></div>
   <div id="fpsRows"></div>
 </div>
@@ -207,9 +210,10 @@ addEventListener('unhandledrejection', e => window.__errs.push(String(e.reason))
 </script>
 
 <!-- ======================= ÇEKİRDEK (pencere ve DOM gerektirmez; Node testleri bu bloğu ayıklar) ======================= -->
-<script src="ceviri.js?v=0.11.1"></script>
-<script src="ortak.js?v=0.11.1"></script>
-<script src="sahne.js?v=0.11.1"></script>
+<script src="ceviri.js?v=0.12.0"></script>
+<script src="ortak.js?v=0.12.0"></script>
+<script src="sahne.js?v=0.12.0"></script>
+<script src="market.js?v=0.12.0"></script>
 <script id="core">
 (function () {
 'use strict';
@@ -520,6 +524,22 @@ S.stats = function () {
   for (const i of this.burning) if (!this.state[i]) burning++;
   return { n, destroyed: this.destroyed, damaged: dam, burning, embers: this.burning.length, areaHa: this.hitCount / 100, pct: n ? 100 * sum / n : 0, uses: this.uses, active: this.fx.length };
 };
+// Özel felaketler (market): bilinen felaketleri sıraya dizer. Hamleler kuyruktan `apply` ile geçtiği için tekrar oynatma aynı kalır.
+const OZEL = {
+  yagmur: { ad: 'Göktaşı yağmuru', R: 120 }, ucuz: { ad: 'Üçüz hortum', R: 70 }, dev: { ad: 'Dev göktaşı', R: 230 }, kiyamet: { ad: 'Kıyamet günü', R: 260 },
+};
+S.ozel = function (tur, x, z) {
+  if (!OZEL[tur] || !isFinite(x) || !isFinite(z)) return false;
+  const c = this.c, R = mulberry32((this.steps * 7919 + Math.round(x * 13 + z * 31)) >>> 0), at = (sn, tool, px, pz, p, r) => this.queue.push({ s: this.steps + Math.round(sn / DT), tool, x: px, z: pz, p, r });
+  if (tur === 'yagmur') for (let k = 0; k < 9; k++) { const a = k * 2.4 + R(), d = OZEL.yagmur.R * Math.sqrt((k + 0.3) / 9); at(k * 0.42, 'meteor', x + Math.cos(a) * d, z + Math.sin(a) * d, 0.8 + R() * 0.3, 34 + R() * 12); }
+  else if (tur === 'ucuz') for (let k = 0; k < 3; k++) { const a = k * 2.094 + R(); at(k * 0.7, 'tornado', x + Math.cos(a) * 55, z + Math.sin(a) * 55, 1, 16); }
+  else if (tur === 'dev') at(0, 'meteor', x, z, 1.7, OZEL.dev.R);
+  else {
+    const L = ['lightning', 'fire', 'meteor', 'lightning', 'quake', 'bomb', 'fire', 'tornado', 'meteor', 'lightning', 'volcano', 'bomb', 'meteor', 'fire', 'flood', 'meteor'];
+    L.forEach((t, k) => { const i = Math.floor(R() * c.n), T = TOOLS[t]; at(k * 0.8, t, c.x[i], c.z[i], 1 + R() * 0.3, T.rMin + (T.rMax - T.rMin) * 0.5); });
+  }
+  this.queue.sort((a, b) => a.s - b.s); return true;
+};
 // Otomatik deneme için rastgele eylem
 const BOT_W = { meteor: 2, bomb: 3, quake: 1, flood: 1, tornado: 1.5, fire: 2, lightning: 2, repair: 1, volcano: 1 };
 function randomAction(rnd, city) {
@@ -635,7 +655,7 @@ OrderRun.prototype.tick = function () {
   if (this.used >= o.hak || (k > o.maxLoss && !o.tools.includes('repair'))) return this.sonuc = { ok: false, yildiz: 0, h, k };
   return null;
 };
-const Core = { SIP_ARAC, sipSehir, makeOrder, OrderRun, DT, CHALLENGES, USTA, Tracker, ROAD, BLOCK, PITCH, SIZES, TOOLS, TOOL_KEYS, VULN, HOUSE, APT, TOWER, IND, mulberry32, makeCity, Sim, randomAction, clamp01 };
+const Core = { OZEL, SIP_ARAC, sipSehir, makeOrder, OrderRun, DT, CHALLENGES, USTA, Tracker, ROAD, BLOCK, PITCH, SIZES, TOOLS, TOOL_KEYS, VULN, HOUSE, APT, TOWER, IND, mulberry32, makeCity, Sim, randomAction, clamp01 };
 if (typeof window !== 'undefined') window.Core = Core;
 if (typeof globalThis !== 'undefined') globalThis.Core = Core;
 })();
@@ -1055,6 +1075,21 @@ function modelKur() {
   updCars(0);
 }
 function ustYaz() { if (!ust) return; const s = infoAttr.array, h = ust.a.array; ust.L.forEach((i, k) => { for (let q = 0; q < 4; q++) h[k * 4 + q] = s[i * 4 + q]; }); ust.a.needsUpdate = true; }
+// şehir teması (market): paletin üstüne yazar, kurulu şehri yeniden boyar
+const PAL0 = Object.assign({}, PAL), AGAC = { h: 0.22, s: 0.42, l: 0.36, p: 1 }, AGAC0 = Object.assign({}, AGAC), GOK = [1, 0.8, 0.4, 0.9, 0.3, 0.1];
+const TEMA = {
+  kar: { dis: 0xdfe8ef, isik: 2.3, agac: { h: 0.52, s: 0.12, l: 0.78, p: 2 }, pal: { roof: ['#f4f8fb', '#e6eef5', '#dbe6ef', '#fbfdff'], wall: ['#d98f74', '#c9836d', '#e3b08a', '#b9756a', '#e9c9a4'], ground: { grass: '#e4ecf2', down: '#cfd6de', mid: '#dbe3ea', sub: '#edf3f7', ind: '#c4ccd4', park: '#d3e2e6', walk: '#f2f6f9', road: '#6b7286', line: '#e9eef2', sand: '#e6e3d8', bank: '#c8d3da', pond: '#a9d3e6', path: '#cfd9df' } } },
+  seker: { dis: 0xffd3e4, isik: 2, agac: { h: 0.9, s: 0.55, l: 0.66, p: 1.8 }, pal: { roof: ['#ff7fa8', '#7fd8c8', '#ffb84f', '#b48cff', '#ff9f8a'], wall: ['#fff3f7', '#ffe3ee', '#e6fbf5', '#fff4d8', '#f0e6ff'], apt: ['#ffc4d9', '#c8f1e6', '#ffe1a8', '#dccbff', '#ffd2c4'], tower: ['#ff9fc4', '#8fe3d3', '#c3a6ff', '#ffc978', '#9fd0ff'], ind: ['#ffd9b0', '#e8c9ff', '#c9f0dd'], ground: { grass: '#ffd3e4', down: '#fff0d6', mid: '#ffe6ef', sub: '#d9f5e6', ind: '#f1dcff', park: '#a8ead0', walk: '#fffaf2', road: '#a9789e', line: '#ffffff', sand: '#ffeab8', bank: '#f3c6a0', pond: '#8fdcf0', path: '#fff3c4' } } },
+  neon: { dis: 0x232047, isik: 1.5, agac: { h: 0.48, s: 0.75, l: 0.42, p: 1.6 }, pal: { roof: ['#ff3d81', '#00d5c8', '#8a5bff', '#ffb000'], wall: ['#3b3566', '#453b78', '#332f5c', '#524489'], apt: ['#4b2f7a', '#2f4a86', '#5b2f74', '#2f5f80'], tower: ['#2d3f8f', '#5a2fa0', '#1f6f8f', '#7a2f8f'], ind: ['#3a3f5f', '#4a4468', '#34506a'], ground: { grass: '#232047', down: '#2f2a58', mid: '#2a2650', sub: '#26244c', ind: '#302c4c', park: '#17504f', walk: '#453f78', road: '#14122a', line: '#ff4fa0', sand: '#54407a', bank: '#3a3264', pond: '#12c6d6', path: '#6a4fb0' } } },
+};
+function temaKur(ad) {
+  const t = TEMA[ad]; for (const k in PAL0) PAL[k] = t && t.pal[k] || PAL0[k]; Object.assign(AGAC, t ? t.agac : AGAC0); outerMat.color.set(t ? t.dis : 0xa7c97f).multiplyScalar(t ? t.isik : 1); groundMat.color.setScalar(t ? t.isik : 1); if (!city) return;
+  for (let i = 0; i < city.n; i++) { const y = city.type[i], q = city.rnd[i], pal = y === 0 ? PAL.wall : y === 1 ? PAL.apt : y === 2 ? PAL.tower : PAL.ind; bMesh.setColorAt(i, tmpC.set(pal[Math.floor(q * 997) % pal.length])); rMesh.setColorAt(i, tmpC.set(PAL.roof[Math.floor(q * 541) % PAL.roof.length])); }
+  for (let i = 0; i < trees.n; i++) if (!trees.st[i]) tMesh.setColorAt(i, agacRengi());
+  bMesh.instanceColor.needsUpdate = rMesh.instanceColor.needsUpdate = true; if (tMesh.instanceColor) tMesh.instanceColor.needsUpdate = true;
+  if (groundMat.map) groundMat.map.dispose(); groundMat.map = drawGround(city); groundMat.needsUpdate = true;
+}
+const agacRengi = () => tmpC.setHSL(AGAC.h + rnd() * 0.1, AGAC.s + rnd() * 0.18, AGAC.l + rnd() * 0.12).multiplyScalar(AGAC.p);
 let city, sim, bMesh, rMesh, tMesh, cMesh, ground, outer, lamps, carLights, infoAttr;
 const cityObjs = [];
 let trees = null, cars = null, men = null, pMesh = null, menMark = null;
@@ -1154,7 +1189,7 @@ function buildCity(seed, size) {
   const tn = city.trees.length / 3;
   trees = { n: tn, st: new Uint8Array(tn) };
   tMesh = new THREE.InstancedMesh(treeGeo, treeMat, Math.max(1, tn));
-  for (let i = 0; i < tn; i++) { setTree(i); tmpC.setHSL(0.22 + rnd() * 0.1, 0.42 + rnd() * 0.18, 0.36 + rnd() * 0.12); tMesh.setColorAt(i, tmpC); }
+  for (let i = 0; i < tn; i++) { setTree(i); tMesh.setColorAt(i, agacRengi()); }
   tMesh.count = tn; tMesh.frustumCulled = false;
   // arabalar
   initCars(); initMen();
@@ -1169,7 +1204,7 @@ function buildCity(seed, size) {
   lamps = new THREE.Points(lg, lampMat); lamps.frustumCulled = false;
   cityObjs.push(bMesh, rMesh, ground, outer, tMesh, cMesh, lamps, carLights, pMesh, menMark);
   scene.add(bMesh, rMesh, ground, outer, tMesh, cMesh, lamps, carLights, pMesh, menMark);
-  modelKur();
+  modelKur(); ozelSifir();
   fxTemizle(); sehirYaz();
   stats.builds++;
 }
@@ -1196,7 +1231,7 @@ function treesHit(x, z, R, mode) { // mode 1: yanık, 2: devrilmiş
   const T = city.trees; let ch = false;
   for (let i = 0; i < trees.n; i++) {
     const d = Math.hypot(T[i * 3] - x, T[i * 3 + 1] - z); if (d > R) continue;
-    if (mode === 0) { if (trees.st[i]) { trees.st[i] = 0; setTree(i); tmpC.setHSL(0.24 + rnd() * 0.1, 0.5, 0.36); tMesh.setColorAt(i, tmpC); ch = true; } continue; }
+    if (mode === 0) { if (trees.st[i]) { trees.st[i] = 0; setTree(i); tMesh.setColorAt(i, agacRengi()); ch = true; } continue; }
     if (trees.st[i] === 2) continue;
     if (mode === 2 || d < R * 0.5) { trees.st[i] = 2; setTree(i); }
     else if (trees.st[i] === 0) trees.st[i] = 1;
@@ -1625,7 +1660,7 @@ function updEffects(dt) {
       const x = e.x + e.ax * off * (1 - f), y = 4 + H0 * (1 - f), z = e.z + e.az * off * (1 - f);
       m.visible = true; m.position.set(x, y, z); m.scale.setScalar(3 + e.r * 0.06);
       for (let k = 0; k < 4 * qp; k++) {
-        FIRE.emit(x + (rnd() - 0.5) * 3, y + (rnd() - 0.5) * 3, z + (rnd() - 0.5) * 3, 0, 0, 0, 0.5 + rnd() * 0.3, 7 + e.r * 0.08, 2, 1, 0.8, 0.4, 0.9, 0.3, 0.1, 0.9, 0, 0);
+        FIRE.emit(x + (rnd() - 0.5) * 3, y + (rnd() - 0.5) * 3, z + (rnd() - 0.5) * 3, 0, 0, 0, 0.5 + rnd() * 0.3, 7 + e.r * 0.08, 2, ...GOK, 0.9, 0, 0);
         SMOKE.emit(x, y, z, (rnd() - 0.5) * 2, 1, (rnd() - 0.5) * 2, 2.5 + rnd() * 2, 4, 12, 0.35, 0.32, 0.3, 0.6, 0.58, 0.55, 0.5, 0.3, -0.3);
       }
     } else if (e.tool === 'quake') {
@@ -1724,10 +1759,10 @@ function setDay(h) {
 let tool = 'meteor', paused = false, speedIdx = 2, power = 0.6, replaying = false;
 const SPEEDS = [0.25, 0.5, 1, 2, 3];
 const radFrac = {}; for (const k of C.TOOL_KEYS) { const T = C.TOOLS[k]; radFrac[k] = (T.r - T.rMin) / (T.rMax - T.rMin); }
-const radius = () => { const T = C.TOOLS[tool]; return T.rMin + (T.rMax - T.rMin) * radFrac[tool]; };
-const pVal = () => 0.25 + power * 1.25;
+const radius = () => { const T = C.TOOLS[tool]; return (T.rMin + (T.rMax - T.rMin) * radFrac[tool]) * (sip ? 1 : 1 + 0.1 * Market.sahip('nisan')); };
+const pVal = () => (0.25 + power * 1.25) * (sip ? 1 : 1 + 0.08 * Market.sahip('guc'));
 function selectTool(t) {
-  if (!C.TOOLS[t]) return; tool = t;
+  if (!C.TOOLS[t]) return; tool = t; ozelSec = '';
   for (const b of document.querySelectorAll('.tool')) b.classList.toggle('on', b.dataset.tool === t);
   $('sRad').value = Math.round(radFrac[t] * 100); $('oRad').textContent = Math.round(radius()) + ' m';
   $('toolLbl').textContent = 'Araç: ' + C.TOOLS[t].name; cursor.material.color.set(TOOL_COL[t]);
@@ -1744,8 +1779,8 @@ function toast(s, ms, on) {
 }
 function banner(s) { const el = $('banner'); el.textContent = s || ''; el.style.display = s ? 'block' : 'none'; }
 for (const b of document.querySelectorAll('.tool')) b.onclick = () => { selectTool(b.dataset.tool); auInit(); sfx('ui'); };
-for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => {
-  for (const o of document.querySelectorAll('.tabs button')) o.classList.toggle('on', o === b);
+for (const b of document.querySelectorAll('.tabs button[data-tab]')) b.onclick = () => {
+  for (const o of document.querySelectorAll('.tabs button[data-tab]')) o.classList.toggle('on', o === b);
   for (const c of document.querySelectorAll('.tabc')) c.classList.toggle('on', c.id === 't-' + b.dataset.tab);
   placeStats();
 };
@@ -1753,6 +1788,7 @@ $('sPow').oninput = e => { power = (e.target.value - 10) / 90; $('oPow').textCon
 $('sRad').oninput = e => { radFrac[tool] = e.target.value / 100; $('oRad').textContent = Math.round(radius()) + ' m'; };
 $('sSpd').oninput = e => { speedIdx = +e.target.value; $('oSpd').textContent = String(SPEEDS[speedIdx]).replace('.', ',') + '×'; };
 $('sHour').oninput = e => { hour = +e.target.value; setDay(hour); };
+for (const b of document.querySelectorAll('#t-fel .tool')) b.addEventListener('click', () => ozelYaz());
 function setPause(v) { paused = v; $('bPause').textContent = paused ? '▶ Devam' : '⏸ Duraklat'; $('bPause').classList.toggle('on', paused); }
 $('bPause').onclick = () => setPause(!paused);
 $('bReset').onclick = () => { if (sip) { sipBasla(sip.o.n); return; } buildCity(city.seed, city.size); toast('Şehir yeniden kuruldu'); replaying = false; banner(''); };
@@ -1794,7 +1830,7 @@ function sipCember(o, mat, h) { const m = new THREE.Mesh(new THREE.CylinderGeome
 function sipTemiz() { for (const m of sipG.children) { m.geometry.dispose(); if (m.material.isMeshBasicMaterial) m.material.dispose(); } sipG.clear(); }
 function sipBasla(n) {
   $('sonuc').style.display = 'none'; const q = C.sipSehir(n); sip = null; replaying = false; banner(''); buildCity(q.seed, q.size); sipNo = n;
-  const o = C.makeOrder(n, city); sip = new C.OrderRun(o, sim); sipTemiz(); sipCember(o.target, sipKir, 46); for (const s of o.safe) sipCember(s, sipYes, 34);
+  const o = C.makeOrder(n, city); o.hak0 = o.hak; o.kayip0 = o.maxLoss; if (!BOT) { if (Market.hazir('hak')) o.hak++; if (Market.hazir('sigorta')) o.maxLoss += 2; } sip = new C.OrderRun(o, sim); sipTemiz(); sipCember(o.target, sipKir, 46); for (const s of o.safe) sipCember(s, sipYes, 34);
   document.body.classList.add('sip'); if (paused) setPause(false); cam.T.tx = o.target.x; cam.T.tz = o.target.z + 25; cam.T.dist = 300 + o.target.r * 1.5; cam.T.pitch = 0.95; camLimit();
   $('pAd').textContent = n + '. SİPARİŞ · ' + o.ad; $('pAr').textContent = o.tools.map(t => C.TOOLS[t].name).join(' + '); $('bBitir').style.display = 'none';
   for (const b of document.querySelectorAll('.tool')) b.classList.toggle('yasak', !o.tools.includes(b.dataset.tool));
@@ -1818,9 +1854,10 @@ function sipTik() {
   yaz('pDur', !sip.used ? 'Kaydır, yakınlaş, nişan al' : !sakin ? 'Ortalık durulsun…' : sip.hedef < o.need ? 'Biraz daha yık' : sip.kayip ? 'Yeşildeki yıkığı onar' : '');
   $('bBitir').style.display = !r && tamam && sakin ? '' : 'none';
   if (!r || once) return;
+  const madal = madalyaTop(); if (r.ok && r.k > o.kayip0) Market.kullan('sigorta');
   if (r.ok && !BOT) { sipYil[o.n - 1] = Math.max(sipYil[o.n - 1] || 0, r.yildiz); try { localStorage.setItem(SKEY, JSON.stringify(Array.from(sipYil, x => x || 0))); } catch (e) {} }
   $('rAd').textContent = r.ok ? 'SİPARİŞ TESLİM' : 'SİPARİŞ TUTMADI'; $('rYil').textContent = '★'.repeat(r.yildiz) + '☆'.repeat(3 - r.yildiz);
-  $('rTxt').innerHTML = (r.ok ? (r.k ? 'Yeşilde ' + r.k + ' bina gitti (hiç kayıp vermezsen +1 yıldız)' : 'Yeşil mahalle sapasağlam!') + (sip.used > o.par ? '<br>Bir hak artırırsan +1 yıldız' : '') : r.k > o.maxLoss ? 'Yeşil mahallede ' + r.k + ' bina yıkıldı, en çok ' + o.maxLoss + ' olabilirdi' : 'Kırmızı alanda ' + r.h + ' bina yıkıldı, ' + o.need + ' gerekiyordu');
+  $('rTxt').innerHTML = (r.ok ? (r.k ? 'Yeşilde ' + r.k + ' bina gitti (hiç kayıp vermezsen +1 yıldız)' : 'Yeşil mahalle sapasağlam!') + (sip.used > o.par ? '<br>Bir hak artırırsan +1 yıldız' : '') : r.k > o.maxLoss ? 'Yeşil mahallede ' + r.k + ' bina yıkıldı, en çok ' + o.maxLoss + ' olabilirdi' : 'Kırmızı alanda ' + r.h + ' bina yıkıldı, ' + o.need + ' gerekiyordu') + (madalyaTop() > madal ? '<br>+' + (madalyaTop() - madal) + ' madalya' : '');
   $('bSonraki').style.display = sipYil[o.n - 1] > 0 ? '' : 'none'; sipCiz();
   const goster = () => { $('sonuc').style.display = 'flex'; sfx(r.ok ? 'repair' : 'crumble', undefined, undefined, 1); };
   if (!BOT && Sahne.ilk('minik-kiyamet', r.ok ? 'teslim' : 'tutmadi')) kapanis(r, goster); else goster();   // yıldız ve kayıt sahneden önce yazılır
@@ -1828,11 +1865,67 @@ function sipTik() {
 $('bSip').onclick = () => { auInit(); sipBasla(sipNo); }; $('bSipCik').onclick = $('bSerbest').onclick = sipCik; $('bTekrar').onclick = () => sipBasla(sip.o.n); $('bSonraki').onclick = () => sipBasla(sip.o.n + 1);
 $('bSipG').onclick = () => { sipNo = Math.max(1, sipNo - 1); sipCiz(); }; $('bSipI').onclick = () => { sipNo = Math.min(sipAcik(), sipNo + 1); sipCiz(); }; $('bBitir').onclick = () => { if (sip) sip.bitir = true; };
 window.__sip = () => sip;
+// ---------- market: yıkılan binadan moloz, görev ve sipariş yıldızından madalya ----------
+const MKEY = 'minik-kiyamet-market-1';
+const mk = Market.kayit((() => { try { return BOT ? {} : JSON.parse(localStorage.getItem(MKEY) || '{}'); } catch (e) { return {}; } })());
+for (const k of ['moloz', 'toplam', 'harcanan']) mk[k] = Number.isFinite(mk[k]) && mk[k] > 0 ? mk[k] : 0;   // moloz: cüzdan, toplam: seviye için, harcanan: verilen madalya
+const mkYaz = () => { if (!BOT) try { localStorage.setItem(MKEY, JSON.stringify(mk)); } catch (e) {} };
+function madalyaTop() { let n = 0; for (const id of tracker.done) n += id.startsWith('u-') ? 2 : 1; return n + sipYil.reduce((a, b) => a + (b || 0), 0); }   // ilk görevler 1, usta görevleri 2, her yıldız 1
+const OZEL_IK = { yagmur: '🌠', ucuz: '🌀', dev: '🌑', kiyamet: '💀' };
+let ozelSec = '', ozelKul = {}, molozSim = null, molozTepe = 0, molozSv = 0;
+function ozelSifir() { ozelKul = {}; if (molozSv) ozelYaz(); }   // özel felaketlerin sınırı her şehirde yenilenir
+function ozelYaz() {
+  const ar = $('ozelAr'); ar.textContent = '';
+  for (const id in C.OZEL) { const top = Market.sahip(id); if (!top) continue; const kal = top - (ozelKul[id] || 0), b = document.createElement('button'), i = document.createElement('i'), y = document.createElement('span');
+    b.className = 'tool' + (ozelSec === id ? ' on' : ''); b.title = C.OZEL[id].ad; b.disabled = kal < 1; i.textContent = OZEL_IK[id]; y.textContent = kal + ' / ' + top; b.append(i, y);
+    b.onclick = () => { auInit(); sfx('ui'); if (ozelSec === id) { selectTool(tool); ozelYaz(); return; } ozelSec = id; for (const q of document.querySelectorAll('.tool')) q.classList.remove('on'); ozelYaz(); $('toolLbl').textContent = 'Araç: ' + C.OZEL[id].ad; cursor.material.color.set(0xff5ac8); toast(C.OZEL[id].ad + ': şehirde bir yere dokun', 1800); }; ar.appendChild(b); }
+  placeStats();
+}
+function ozelAt(x, z) {
+  const id = ozelSec; if (replaying || (ozelKul[id] || 0) >= Market.sahip(id) || !sim.ozel(id, x, z)) return;
+  ozelKul[id] = (ozelKul[id] || 0) + 1; stats.applied++; toast(C.OZEL[id].ad + '!', 1800, true); sfx('siren'); selectTool(tool); ozelYaz();
+}
+function molozSay() {   // aynı şehirde onarıp yeniden yıkmak moloz kazandırmaz: yalnız en yüksek yıkım sayılır
+  if (sim !== molozSim) { molozSim = sim; molozTepe = Math.floor(sim.destroyed / 10); }
+  const t = Math.floor(sim.destroyed / 10), y = t - molozTepe; if (y > 0) { molozTepe = t; if (!replaying && !BOT) { mk.moloz += y; mk.toplam += y; mkYaz(); } }
+  const s = Market.seviye(); if (molozSv && s > molozSv && s < 9) toast('Yıkım seviyen ' + s + ' oldu, markete yeni ürün geldi', 2600, true); molozSv = s;
+  $('sMol').textContent = Math.floor(mk.moloz).toLocaleString('tr-TR');
+}
+function mkUygula() {
+  const t = Market.takili('tema'), g = Market.takili('gok'); if ((t ? t.tema : '') !== mkUygula.t) { mkUygula.t = t ? t.tema : ''; temaKur(mkUygula.t); }
+  GOK.splice(0, 6, ...(g ? g.kar : [1, 0.8, 0.4, 0.9, 0.3, 0.1])); for (const m of meteorMeshes) m.material.color.set(g ? g.ana : 0xffc27a);
+}
+let mkDur = false;
+Market.kur({
+  adim: 60, seviyeAd: ['Yıkım seviyesi', 'Ruin level'], paralar: [{ id: 'moloz', ad: ['moloz', 'rubble'], renk: '#c98a5e' }, { id: 'madalya', ad: ['madalya', 'medals'], renk: '#f0b429' }],
+  renk: { perde: 'rgba(39,39,68,.55)', zemin: '#fbf5ef', kart: '#fff', cizgi: 'rgba(39,39,68,.18)', metin: '#272744', vurgu: '#c9402f', vurguYazi: '#fff', uyari: '#a8321f' },
+  gruplar: [{ id: 'ozel', ad: ['Özel felaketler', 'Special disasters'], not: ['Her kademe, şehir başına bir kullanım hakkı verir. Yeni şehirde haklar yenilenir. Yalnız serbest oyunda çalışır.', 'Each tier gives one use per city. Uses refill in a new city. Free play only.'] }, { id: 'guc', ad: ['Felaket atölyesi', 'Disaster workshop'], not: ['Kalıcıdır, yalnız serbest oyunda çalışır; siparişler herkeste aynı kalır.', 'Permanent, free play only; orders stay the same for everyone.'] }, { id: 'sip', ad: ['Sipariş desteği', 'Order support'], not: ['Sipariş başına her birinden en çok bir tane.', 'At most one of each per order.'] }, { id: 'tema', ad: ['Şehir temaları', 'City themes'] }, { id: 'gok', ad: ['Göktaşı renkleri', 'Meteor colours'] }],
+  nasil: ['Yıktığın her 10 bina 1 moloz verir; onarıp yeniden yıkmak saymaz. Madalya görevlerden (1), usta görevlerinden (2) ve siparişlerde kazandığın her yıldızdan (1) gelir.', 'Every 10 buildings you destroy give 1 rubble; repairing and destroying them again does not count. Medals come from goals (1), master goals (2) and every star you earn in orders (1).'],
+  urunler: [
+    { id: 'yagmur', grup: 'ozel', tur: 'kademe', ikon: 'yildiz', ad: ['Göktaşı yağmuru', 'Meteor shower'], acik: ['Dört saniyede dokuz göktaşı düşer.', 'Nine meteors fall in four seconds.'], fiyat: [{ moloz: 60 }, { moloz: 180 }, { moloz: 400 }], sv: [1, 3, 5] },
+    { id: 'ucuz', grup: 'ozel', tur: 'kademe', ikon: 'duman', ad: ['Üçüz hortum', 'Triple tornado'], acik: ['Üç hortum aynı mahalleden yola çıkar.', 'Three tornadoes set off from the same block.'], fiyat: [{ moloz: 140 }, { moloz: 300 }, { moloz: 550 }], sv: [2, 4, 6] },
+    { id: 'dev', grup: 'ozel', tur: 'kademe', ikon: 'tas', ad: ['Dev göktaşı', 'Giant meteor'], acik: ['Bir mahalleyi değil, semti siler.', 'Wipes out a district, not just a block.'], fiyat: [{ moloz: 350, madalya: 4 }, { moloz: 700, madalya: 6 }], sv: [5, 7] },
+    { id: 'kiyamet', grup: 'ozel', tur: 'kademe', ikon: 'bomba', ad: ['Kıyamet günü', 'Doomsday'], acik: ['Bütün felaketler on iki saniye boyunca şehrin dört yanına yağar.', 'Every disaster rains on the whole city for twelve seconds.'], fiyat: [{ moloz: 900, madalya: 10 }], sv: [8], kosul: () => tracker.done.has('yari') ? null : ['Önce "Şehrin yarısını yık" görevini bitir', 'Finish the goal "Destroy half the city" first'] },
+    { id: 'guc', grup: 'guc', tur: 'kademe', ikon: 'simsek', ad: ['Güçlü felaket', 'Stronger disasters'], acik: ['Her kademe bütün felaketlerin gücünü %8 artırır.', 'Each tier makes all disasters 8% stronger.'], fiyat: [{ moloz: 80 }, { moloz: 220 }, { moloz: 450 }], sv: [2, 4, 6] },
+    { id: 'nisan', grup: 'guc', tur: 'kademe', ikon: 'goz', ad: ['Geniş etki', 'Wider impact'], acik: ['Her kademe yarıçapı %10 büyütür.', 'Each tier makes the radius 10% larger.'], fiyat: [{ moloz: 100 }, { moloz: 260 }, { moloz: 500 }], sv: [3, 5, 7] },
+    { id: 'hak', grup: 'sip', tur: 'stok', max: 3, ikon: 'kutu', ad: ['Ek hak', 'Extra use'], acik: ['Siparişte hakkın bitince bir hamle daha yaparsın.', 'When you run out of uses in an order, you get one more.'], fiyat: [{ madalya: 2 }], sv: [2] },
+    { id: 'sigorta', grup: 'sip', tur: 'stok', max: 3, ikon: 'kalkan', ad: ['Mahalle sigortası', 'Neighbourhood insurance'], acik: ['Yeşil mahallede iki bina fazla kaybetsen de sipariş tutar.', 'The order still counts if you lose two extra buildings in the green area.'], fiyat: [{ moloz: 70 }], sv: [3] },
+    { id: 'kar', grup: 'tema', yer: 'tema', tema: 'kar', renk: 'linear-gradient(#f4f8fb 45%,#d98f74 45%)', ad: ['Kış şehri', 'Winter city'], acik: ['Karlı çatılar, buz tutmuş göletler.', 'Snowy roofs and frozen ponds.'], fiyat: [{ moloz: 160 }], sv: [3] },
+    { id: 'seker', grup: 'tema', yer: 'tema', tema: 'seker', renk: 'linear-gradient(#ff7fa8 45%,#c8f1e6 45%)', ad: ['Şeker şehir', 'Candy city'], acik: ['Pembe çimen, nane yeşili bloklar.', 'Pink grass and mint green blocks.'], fiyat: [{ moloz: 280 }], sv: [5] },
+    { id: 'neon', grup: 'tema', yer: 'tema', tema: 'neon', renk: 'linear-gradient(#ff3d81 45%,#2d3f8f 45%)', ad: ['Neon şehir', 'Neon city'], acik: ['Koyu sokaklar, parlak çatılar.', 'Dark streets and bright roofs.'], fiyat: [{ moloz: 420, madalya: 5 }], sv: [6], kosul: () => tracker.baseDone() ? null : ['Önce ilk 10 görevi bitir', 'Finish the first 10 goals'] },
+    { id: 'gokMor', grup: 'gok', yer: 'gok', renk: 'radial-gradient(circle,#f0d0ff,#9a3bff)', kar: [0.85, 0.6, 1, 0.55, 0.15, 0.95], ana: 0xd9a8ff, ad: ['Mor göktaşı', 'Violet meteor'], acik: ['Gökyüzünde mor bir çizgi bırakır.', 'Leaves a violet line across the sky.'], fiyat: [{ moloz: 110 }], sv: [2] },
+    { id: 'gokZum', grup: 'gok', yer: 'gok', renk: 'radial-gradient(circle,#dcffe0,#18b45a)', kar: [0.7, 1, 0.7, 0.1, 0.75, 0.3], ana: 0x9dffb0, ad: ['Zümrüt göktaşı', 'Emerald meteor'], acik: ['Uzaydan geldiği belli olsun.', 'So everyone knows it came from space.'], fiyat: [{ madalya: 5 }], sv: [4] },
+  ],
+  kayit: () => mk, kaydet: mkYaz, xp: () => mk.toplam + madalyaTop() * 15, cuzdan: () => ({ moloz: Math.floor(mk.moloz), madalya: Math.max(0, madalyaTop() - mk.harcanan) }), ode: f => { mk.moloz -= f.moloz || 0; mk.harcanan += f.madalya || 0; },
+  ses: t => { auInit(); sfx(t === 'al' ? 'repair' : 'ui', undefined, undefined, 1); }, degisti: () => { mkUygula(); ozelYaz(); }, acildi: () => { keys.clear(); mkDur = paused; setPause(true); }, kapandi: () => { setPause(mkDur); molozSay(); ozelYaz(); },
+});
+$('bMarket').onclick = () => { auInit(); Market.ac(); };
 function camHome() { cam.T.tx = 0; cam.T.tz = city.H * 0.1; cam.T.dist = city.H * 1.25; cam.T.pitch = 0.92; cam.T.yaw = 0.7; }
 function applyAt(px, py) {
   const p = groundAt(px, py); if (!p || Math.abs(p.x) > city.E || Math.abs(p.z) > city.E) return;
   if (sip && !sip.canApply(tool)) { if (!sip.sonuc) toast(sip.used >= sip.o.hak ? 'Hakkın bitti, sonucu bekle' : 'Bu siparişte yalnız ' + $('pAr').textContent, 1600); return; }
-  const e = sim.apply(tool, p.x, p.z, pVal(), radius()); if (sip) sip.onApply(e);
+  if (ozelSec && !sip) { ozelAt(p.x, p.z); return; }
+  const e = sim.apply(tool, p.x, p.z, pVal(), radius()); if (sip) { sip.onApply(e); if (e && sip.used > sip.o.hak0) { Market.kullan('hak'); toast('Ek hak kullanıldı', 1600, true); } }
   if (e) { stats.applied++; tracker.onApply(e); if (!BOT) toast(C.TOOLS[tool].name + (tool === 'repair' ? ': ' + (e.n || 0) + ' bina onarıldı' : '')); }
 }
 
@@ -1941,13 +2034,13 @@ function sahneAc(l, bitti, koru) {
 function kutuSehri(kareler, bitti) {
   const kop = P => { const o = { n: P.n }; for (const k in P) if (P[k] instanceof Float32Array) o[k] = P[k].slice(); return o; };
   const geri = (P, o) => { for (const k in o) if (k === 'n') P.n = o.n; else P[k].set(o[k]); };
-  const v = [city, sim, bMesh, rMesh, tMesh, cMesh, ground, outer, lamps, carLights, infoAttr, trees, cars, men, pMesh, menMark, ust, ozel], obj = cityObjs.splice(0), harita = groundMat.map;
+  const v = [city, sim, bMesh, rMesh, tMesh, cMesh, ground, outer, lamps, carLights, infoAttr, trees, cars, men, pMesh, menMark, ust, ozel, ozelKul], obj = cityObjs.splice(0), harita = groundMat.map;
   const tr = { sim: tracker.sim, win: tracker.win.slice(), ext0: tracker.ext0, tools: tracker.tools, half: tracker.half }, ates = kop(FIRE), duman = kop(SMOKE);
   const iz = [decals.instanceMatrix.array.slice(), decals.instanceColor.array.slice(), decalPos.slice(), decalNext], halka = sipG.visible, kurulum = stats.builds;
   for (const o of obj) o.visible = false; groundMat.map = null; sipG.visible = false; buildCity(42, 'kucuk');
   sahneAc(kareler(), () => {
     disposeCity(); cityObjs.push(...obj); for (const o of obj) o.visible = true; groundMat.map = harita; groundMat.needsUpdate = true;
-    [city, sim, bMesh, rMesh, tMesh, cMesh, ground, outer, lamps, carLights, infoAttr, trees, cars, men, pMesh, menMark, ust, ozel] = v; if (!ust) modelKur();
+    [city, sim, bMesh, rMesh, tMesh, cMesh, ground, outer, lamps, carLights, infoAttr, trees, cars, men, pMesh, menMark, ust, ozel, ozelKul] = v; if (!ust) modelKur();
     Object.assign(tracker, tr); fxTemizle(); geri(FIRE, ates); geri(SMOKE, duman); sipG.visible = halka; stats.builds = kurulum; sehirYaz();
     decals.instanceMatrix.array.set(iz[0]); decals.instanceColor.array.set(iz[1]); decalPos.set(iz[2]); decalNext = iz[3]; decals.instanceMatrix.needsUpdate = decals.instanceColor.needsUpdate = true;
     bitti();
@@ -2041,7 +2134,7 @@ function kapanis(r, bitti) {
     ], () => { for (let i = 0; i < city.n; i++) sim.touch(i); bitti(); }, 0.6);
   }
 }
-window.__sahne = { giris: () => girisSahnesi(() => { }), usta: () => ustaSahnesi(() => { }), siparis: () => siparisSahnesi(() => { }), son: r => kapanis(r || sip.sonuc, () => { $('sonuc').style.display = 'flex'; }) };
+window.__mk = mk; window.__sahne = { giris: () => girisSahnesi(() => { }), usta: () => ustaSahnesi(() => { }), siparis: () => siparisSahnesi(() => { }), son: r => kapanis(r || sip.sonuc, () => { $('sonuc').style.display = 'flex'; }) };
 
 // ---------- istatistik ----------
 const stats = { fps: 0, fpsMin: 0, slow: 0, frames: 0, heap: 0, calls: 0, tris: 0, applied: 0, resets: 0, builds: 0, parts: 0, scale: 1, hist: [] };
@@ -2070,6 +2163,7 @@ function updStats(dt, rdt) {
     $('sAlan').textContent = s.areaHa.toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ' ha'; $('sPct').textContent = '%' + s.pct.toFixed(1).replace('.', ','); $('sFel').textContent = s.uses; $('sIns').textContent = men.kacan + ' / ' + men.L.length;
     Object.assign(stats, { destroyed: s.destroyed, burning: s.burning, uses: s.uses, n: s.n, simT: +sim.t.toFixed(1), parts: FIRE.n + SMOKE.n, state: paused ? 'pause' : 'run' });
     if (showFps) $('fpsRows').innerHTML = `${stats.fps} kare/sn (en kötü ${stats.fpsMin})<br>çizim ${stats.calls} · üçgen ${(stats.tris / 1000).toFixed(0)} bin<br>parçacık ${stats.parts} · ölçek ${stats.scale}${stats.heap ? '<br>bellek ' + stats.heap + ' MB' : ''}`;
+    molozSay();
     if (replaying && !sim.queue.length && !sim.fx.length) { replaying = false; banner(''); toast('Tekrar oynatma bitti'); }
   }
 }
@@ -2106,7 +2200,7 @@ function frame(now) {
   updEffects(sdt);
   parla(rdt);
   keyCam(dt); camUpdate(dt);
-  if (hoverX >= 0 && !drag) { const p = groundAt(hoverX, hoverY); if (p) { cursor.visible = true; cursor.position.set(p.x, 0.5, p.z); cursor.scale.setScalar(tool === 'tornado' ? radius() * 1.5 : radius()); } else cursor.visible = false; }
+  if (hoverX >= 0 && !drag) { const p = groundAt(hoverX, hoverY); if (p) { cursor.visible = true; cursor.position.set(p.x, 0.5, p.z); cursor.scale.setScalar(ozelSec && !sip ? C.OZEL[ozelSec].R : tool === 'tornado' ? radius() * 1.5 : radius()); } else cursor.visible = false; }
   else cursor.visible = false;
   renderer.render(scene, camera);
   stats.frames++; stats.calls = renderer.info.render.calls; stats.tris = renderer.info.render.triangles;
@@ -2116,14 +2210,14 @@ function frame(now) {
 // ---------- başlat ----------
 const startSeed = Q.get('seed') ? (parseInt(Q.get('seed'), 10) >>> 0) : newSeed();
 const startSize = ['kucuk', 'orta', 'buyuk'].includes(Q.get('boyut')) ? Q.get('boyut') : 'orta';
-resize(); buildCity(startSeed, startSize); camHome(); drawGorev(); sipCiz();
+mkUygula(); resize(); buildCity(startSeed, startSize); camHome(); drawGorev(); sipCiz();
 cam.tx = cam.T.tx; cam.tz = cam.T.tz; cam.dist = cam.T.dist * 1.25; cam.yaw = cam.T.yaw - 0.5; cam.pitch = cam.T.pitch;
 selectTool('meteor'); $('sHour').value = hour; setDay(hour); setMute(muted); setFps(showFps);
 if (BOT || Q.get('intro') === '0') $('intro').style.display = 'none';
-placeStats();
+placeStats(); ozelYaz();
 requestAnimationFrame(frame);
 // dil, ses seviyesi, paylaşma
-Ortak.kur({ kose: { right: '8px', bottom: '8px' }, adres: 'https://furkiozknn.github.io/minik-kiyamet/', kaynak: ['Abstraction · FREE Music Loop Bundle · tallbeard.itch.io · CC0', 'Work With Sounds / Konrad Gutkowski · Siren · commons.wikimedia.org · CC BY 4.0', 'NOX SOUND · Essentials Series · nox-sound-design.itch.io · CC0', 'ci · 400 Sounds Pack · ci.itch.io · CC0', 'loganzsound · Concrete Break · freesound.org · CC0', 'NIIIEMAND · Explosion SFX · niiiemand.itch.io · CC0', 'CluckFox · Rain and Thunder · cluckfox.itch.io · CC0', 'Dillon Becker · Super Dialogue Audio Pack · dillonbecker.itch.io · CC BY 4.0 · değiştirildi / changed', 'KayKit (Kay Lousberg) · City Builder Bits · kaylousberg.itch.io · CC0'], menude: () => !Sahne.acik && ($('t-gor').classList.contains('on') || ($('intro').style.display !== 'none' && $('intro').isConnected)),
+Ortak.kur({ kose: { right: '8px', bottom: '8px' }, adres: 'https://furkiozknn.github.io/minik-kiyamet/', kaynak: ['Abstraction · FREE Music Loop Bundle · tallbeard.itch.io · CC0', 'Work With Sounds / Konrad Gutkowski · Siren · commons.wikimedia.org · CC BY 4.0', 'NOX SOUND · Essentials Series · nox-sound-design.itch.io · CC0', 'ci · 400 Sounds Pack · ci.itch.io · CC0', 'loganzsound · Concrete Break · freesound.org · CC0', 'NIIIEMAND · Explosion SFX · niiiemand.itch.io · CC0', 'CluckFox · Rain and Thunder · cluckfox.itch.io · CC0', 'Dillon Becker · Super Dialogue Audio Pack · dillonbecker.itch.io · CC BY 4.0 · değiştirildi / changed', 'KayKit (Kay Lousberg) · City Builder Bits · kaylousberg.itch.io · CC0'], menude: () => !Sahne.acik && !Market.acik && ($('t-gor').classList.contains('on') || ($('intro').style.display !== 'none' && $('intro').isConnected)),
   paylas: () => sip && $('sonuc').style.display === 'flex' && $('rYil').textContent.includes('★') ? `Minik Kıyamet'te ${sip.o.n}. siparişi ${$('rYil').textContent.split('★').length - 1} yıldızla teslim ettim. Sen kaç yıldız alırsın?` : '' });
 </script>
 </body>

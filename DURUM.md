@@ -135,3 +135,13 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 
 ## v0.11.1 (23.12.2026)
 - Tablet ve telefonda daha akıcı: çözünürlük ayarı daha erken devreye girer, araba ve su kulesi modelleri hafifledi.
+
+## Market
+- Kurallar ve ekran `market.js` (yedi web oyununda aynı dosya, asıl testi `yaris/test/market.test.mjs`). Ürünler ve cüzdan oyunun kendi kodunda, `market` başlığı altında.
+- KayÄ±t `minik-kiyamet-market-1`: `moloz` cÃ¼zdan, `toplam` seviye iÃ§in, `harcanan` verilen madalya. KazanÄ±lan madalya eski gÃ¶rev ve yÄ±ldÄ±z kayÄ±tlarÄ±ndan hesaplanÄ±r, yani eski oyuncuda hazÄ±r gelir.
+- Moloz aynÄ± ÅŸehirde yalnÄ±z en yÃ¼ksek yÄ±kÄ±ma gÃ¶re artar (`molozSay`), onarÄ±p yeniden yÄ±kmak saymaz; tekrar oynatmada artmaz.
+- Ã–zel felaketler Ã§ekirdekte `Sim.ozel`: hamleleri `queue` sÄ±rasÄ±na koyar, bu yÃ¼zden tekrar oynatma aynÄ± kalÄ±r. GÃ¼Ã§lendirmeler sipariÅŸte kapalÄ±; sipariÅŸte yalnÄ±z ek hak ve sigorta var.
+- Temalar `TEMA` ile `PAL` Ã¼stÃ¼ne yazar; `isik` zemini aydÄ±nlatÄ±r, Ã§Ã¼nkÃ¼ Lambert zemin kendi hÃ¢linde koyu kalÄ±yor.
+
+## v0.12.0 (23.12.2026)
+- Market aÃ§Ä±ldÄ±: yÄ±kÄ±mdan moloz, gÃ¶rev ve yÄ±ldÄ±zlardan madalya. GÃ¶ktaÅŸÄ± yaÄŸmuru, Ã¼Ã§Ã¼z hortum, dev gÃ¶ktaÅŸÄ± ve kÄ±yamet gÃ¼nÃ¼; gÃ¼Ã§ ve etki kademeleri, ek hak, mahalle sigortasÄ±, kÄ±ÅŸ, ÅŸeker ve neon ÅŸehir temalarÄ±, iki gÃ¶ktaÅŸÄ± rengi. Seviye kilidi ve ÅŸehir baÅŸÄ±na sÄ±nÄ±r var.
