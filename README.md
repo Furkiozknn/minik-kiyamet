@@ -57,6 +57,7 @@ telefon, Firefox ve Safari denenmedi. Ayrıntı: [DURUM.md](DURUM.md).
 
 ## Sürüm
 
+- `v0.15.1`: yan tutulan telefonda bilgi yazıları ve Duraklatıldı yazısı soldaki panelin üstüne binmez.
 - `v0.15.0`: aynı şehri sıfırlamak yeniden moloz vermez, siparişte kullanılan Ek hak stoktan düşer. Göktaşı yağmuru ve üçüz hortum belirgin güçlendi, ilk ürün 30 moloza indi. Markette ürün alınca düğme yerinden oynamaz.
 - `v0.14.1`: oyun uzun süre arkada bekleyip dönünce yollar ve işaretler silinmez; en büyük yazı boyunda market başlığındaki sayı kapatma düğmesinin altında kalmaz.
 - `v0.14.0`: telefon ve tablet için yeni düzen: düğmeler büyük, dik ve yan tutunca ayrı yerleşim, menü ve duraklatmada devam. Zayıf cihazda daha akıcı: uzak ağaç ve insanlar sadeleşti, çözünürlük kendini ayarlar. Müzik dosyası küçüldü, İngilizcede kalan yazılar çevrildi.

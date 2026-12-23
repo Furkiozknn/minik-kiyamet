@@ -165,3 +165,6 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 
 ## v0.15.0 (23.12.2026)
 - Aynı şehri sıfırlamak yeniden moloz vermez, siparişte kullanılan Ek hak stoktan düşer. Göktaşı yağmuru ve üçüz hortum belirgin güçlendi, ilk ürün 30 moloza indi. Markette ürün alınca düğme yerinden oynamaz.
+
+## v0.15.1 (23.12.2026)
+- Yan tutulan telefonda bilgi yazıları ve Duraklatıldı yazısı soldaki panelin üstüne binmez.

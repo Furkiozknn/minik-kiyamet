@@ -115,7 +115,7 @@
   .dok .btn, .dok .tabs button { min-height:48px; min-width:48px; } .dok .tabs { margin-bottom:5px; } .dok .tabs button { font-size:13px; } .dok .tool { min-width:50px; height:50px; } .dok #bFps { display:none; }
   .dok input[type=range] { height:38px; margin:0; } .dok .sl { margin:0; } .dok .ek { display:none; } .dok #ctrl.acik .ek { display:grid; } .dok .crow { justify-content:space-between; margin-top:3px; } .dok #toolLbl { display:none; }
   .dok.menude .panel, .dok.menude #toast, .dok.menude #banner { display:none !important; } .dok #intro .card { padding:16px 14px; } .dok #intro .btn { margin:10px 0 0 6px; } .dok #intro p { font-size:14px; } .dok #bStart { min-height:50px; }
-  .dok #toast { top:max(38%, calc(var(--ust, 0px) + 34px)); width:max-content; max-width:calc(100vw - 44px); box-sizing:border-box; white-space:normal; text-align:center; } .dok #banner { top:auto; bottom:calc(var(--alt, 0px) + 18px); white-space:nowrap; font-size:18px; }
+  .dok #toast, .dok #banner { left:calc(50% + var(--yan, 0px) / 2); } .dok #toast { top:max(38%, calc(var(--ust, 0px) + 34px)); width:max-content; max-width:calc(100vw - var(--yan, 0px) - 44px); box-sizing:border-box; white-space:normal; text-align:center; } .dok #banner { top:auto; bottom:calc(var(--alt, 0px) + 18px); white-space:nowrap; font-size:18px; }
   .dok:not(.menude) .ortak.dar { bottom:calc(var(--alt, 0px) + 10px + env(safe-area-inset-bottom, 0px)) !important; }
   @media (max-width:820px), (max-height:500px) {
     .dok #ctrl { width:250px; } .dok #top { display:grid; grid-template-columns:auto auto; justify-content:start; column-gap:6px; } .dok #top > * { grid-column:1 / -1; margin-top:0; } .dok #top #t-fel, .dok #top #t-fel + #ozelAr { grid-column:auto; } .dok #t-fel .tool { min-width:44px; }
@@ -240,10 +240,10 @@ const acilmadi = e => { hataKaydi('' + e); hataYaz('Oyun açılamadı. Yeniden d
 </script>
 
 <!-- ======================= ÇEKİRDEK (pencere ve DOM gerektirmez; Node testleri bu bloğu ayıklar) ======================= -->
-<script src="ceviri.js?v=0.15.0"></script>
-<script src="ortak.js?v=0.15.0"></script>
-<script src="sahne.js?v=0.15.0"></script>
-<script src="market.js?v=0.15.0"></script>
+<script src="ceviri.js?v=0.15.1"></script>
+<script src="ortak.js?v=0.15.1"></script>
+<script src="sahne.js?v=0.15.1"></script>
+<script src="market.js?v=0.15.1"></script>
 <script id="core">
 (function () {
 'use strict';
@@ -2050,7 +2050,7 @@ addEventListener('resize', resize);
 const phoneMQ = window.matchMedia('(max-width:600px) and (min-height:501px)');
 function placeStats() {
   const tel = phoneMQ.matches, alt = id => $(id).getBoundingClientRect().bottom; $('sipP').style.top = $('stats').style.top = tel ? Math.ceil(alt('top') + 6) + 'px' : '';
-  const k = $('ctrl').getBoundingClientRect(), st = document.body.style; st.setProperty('--ust', Math.ceil(Math.max(alt('top'), tel ? Math.max(alt('stats'), alt('sipP')) : 0)) + 'px'); st.setProperty('--alt', (tel && k.height ? Math.ceil(innerHeight - k.top) : 0) + 'px');
+  const k = $('ctrl').getBoundingClientRect(), st = document.body.style; st.setProperty('--ust', Math.ceil(Math.max(alt('top'), tel ? Math.max(alt('stats'), alt('sipP')) : 0)) + 'px'); st.setProperty('--alt', (tel && k.height ? Math.ceil(innerHeight - k.top) : 0) + 'px'); st.setProperty('--yan', (innerHeight <= 500 && k.height ? Math.ceil(k.right) : 0) + 'px');
 }
 let yatay = innerWidth > innerHeight;
 addEventListener('resize', () => { sekmeSar(); placeStats(); const y = innerWidth > innerHeight; if (y === yatay) return; yatay = y; if (Ortak.dok && !menu && !Market.acik && !Sahne.acik) setPause(true); });
