@@ -204,8 +204,8 @@ addEventListener('unhandledrejection', e => window.__errs.push(String(e.reason))
 </script>
 
 <!-- ======================= ÇEKİRDEK (pencere ve DOM gerektirmez; Node testleri bu bloğu ayıklar) ======================= -->
-<script src="ceviri.js?v=0.8.0"></script>
-<script src="ortak.js?v=0.8.0"></script>
+<script src="ceviri.js?v=0.8.1"></script>
+<script src="ortak.js?v=0.8.1"></script>
 <script id="core">
 (function () {
 'use strict';
@@ -1737,7 +1737,7 @@ $('bReplay').onclick = () => {
   sipCik(); buildCity(city.seed, city.size); sim.queue = log.map(a => Object.assign({}, a)); replaying = true; setPause(false);
   banner('TEKRAR OYNATILIYOR'); toast(log.length + ' eylem yeniden oynatılıyor');
 };
-$('bStart').onclick = () => { $('intro').style.display = 'none'; auInit(); setMute(muted); toast('Bir araç seç ve şehre tıkla'); };
+$('bStart').onclick = () => { $('intro').style.display = 'none'; setPause(false); auInit(); setMute(muted); toast('Bir araç seç ve şehre tıkla'); };
 // ---------- Kıyamet Siparişleri ----------
 const SKEY = 'minik-kiyamet-siparis-1';
 let sip = null, sipNo = 1, sipYil = (() => { try { const v = JSON.parse(localStorage.getItem(SKEY) || '[]'); return Array.isArray(v) && !BOT ? v.map(x => Math.max(0, Math.min(3, x | 0))) : []; } catch (e) { return []; } })();
@@ -1825,10 +1825,11 @@ canvas.addEventListener('wheel', e => { e.preventDefault(); cam.T.dist *= Math.e
 const keys = new Set();
 addEventListener('keydown', e => {
   if (e.target && e.target.tagName === 'INPUT' && e.code !== 'Space') return;
+  if ((e.code === 'Space' || e.code === 'Enter') && $('intro').style.display !== 'none') { e.preventDefault(); $('bStart').click(); return; }   // açılış kartı: oyunu sessizce duraklatmasın
   keys.add(e.code);
   const n = parseInt(e.key, 10);
   if (n >= 1 && n <= 9) { selectTool(C.TOOL_KEYS[n - 1]); if (sip) return; if (n === 8) document.querySelector('[data-tab=sehir]').click(); else document.querySelector('[data-tab=fel]').click(); }
-  else if (e.code === 'Space' || (e.dokunmatik && e.code === 'Escape' && !paused)) { e.preventDefault(); setPause(!paused); }   // Escape: Android geri tuşu
+  else if (e.code === 'Space' || (e.dokunmatik && e.code === 'Escape' && !paused)) { e.preventDefault(); if (!e.repeat) setPause(!paused); }   // Escape: Android geri tuşu
   else if (e.code === 'KeyF') setFps(!showFps);
   else if (e.code === 'KeyH') document.body.classList.toggle('hideui');
   else if (e.code === 'KeyM') { auInit(); setMute(!muted); }

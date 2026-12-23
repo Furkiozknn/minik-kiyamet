@@ -108,3 +108,6 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 
 ## v0.8.0 (23.12.2026)
 - Patlama ve gök gürültüsü hazır ses kaydı. Menüdeki sürüm yazısına dokununca hazır varlıkların kaynakları açılır.
+
+## v0.8.1 (23.12.2026)
+- Açılış kartında Boşluk ya da Enter oyunu başlatır; kart açıkken oyun sessizce duraklamaz.

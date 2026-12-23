@@ -50,6 +50,7 @@ denenmedi. Ayrıntı: [DURUM.md](DURUM.md).
 
 ## Sürüm
 
+- `v0.8.1`: açılış kartında Boşluk ya da Enter oyunu başlatır; kart açıkken oyun sessizce duraklamaz.
 - `v0.8.0`: patlama ve gök gürültüsü hazır ses kaydı. Menüdeki sürüm yazısına dokununca hazır varlıkların kaynakları açılır.
 - `v0.7.1`: görüntü kalitesi değişirken şehir bir an kaybolmaz; dokunmatik anlatım ayrıldı; kaçışan insan sayısı hep görünür. Android geri tuşu oyunu duraklatır, sayfadan çıkarmaz; duraklatınca dil ve ses düğmeleri skoru örtmez, menüde sürüm yazar.
 - `v0.7.0`: sokaklarda insanlar: felakette kaçışırlar, savrulan kalkıp koşar, onarımda sevinirler; raporda kaçışan insan sayısı.
