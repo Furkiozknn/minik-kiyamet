@@ -26,7 +26,7 @@ tornadoes, fires and lightning on it, then repair it. One `index.html`, made wit
 
 ## Market
 
-Yıkılan her 10 bina 1 moloz, görevler ve sipariş yıldızları madalya verir. Bunlarla özel felaketler (göktaşı yağmuru,
+Yıkılan her 10 bina 1 moloz (aynı şehri sıfırlayınca yalnız önceki en iyi yıkımı geçen kısım sayılır), görevler ve sipariş yıldızları madalya verir. Bunlarla özel felaketler (göktaşı yağmuru,
 üçüz hortum, dev göktaşı, kıyamet günü), kalıcı güçlendirmeler, sipariş desteği, üç şehir teması ve göktaşı renkleri
 alınır. Ürünlerin seviye kilidi vardır; özel felaketler şehir başına sayılıdır. Gerçek parayla satış yoktur.
 Ürünler standart, nadir, altın ve efsane diye ayrılır; efsane parayla alınmaz, yalnız oyundaki bir başarıyla açılır.
@@ -57,6 +57,7 @@ telefon, Firefox ve Safari denenmedi. Ayrıntı: [DURUM.md](DURUM.md).
 
 ## Sürüm
 
+- `v0.15.0`: aynı şehri sıfırlamak yeniden moloz vermez, siparişte kullanılan Ek hak stoktan düşer. Göktaşı yağmuru ve üçüz hortum belirgin güçlendi, ilk ürün 30 moloza indi. Markette ürün alınca düğme yerinden oynamaz.
 - `v0.14.1`: oyun uzun süre arkada bekleyip dönünce yollar ve işaretler silinmez; en büyük yazı boyunda market başlığındaki sayı kapatma düğmesinin altında kalmaz.
 - `v0.14.0`: telefon ve tablet için yeni düzen: düğmeler büyük, dik ve yan tutunca ayrı yerleşim, menü ve duraklatmada devam. Zayıf cihazda daha akıcı: uzak ağaç ve insanlar sadeleşti, çözünürlük kendini ayarlar. Müzik dosyası küçüldü, İngilizcede kalan yazılar çevrildi.
 - `v0.13.0`: market ürünleri standart, nadir, altın ve efsane diye ayrıldı; her kademenin kendi rozeti ve çerçevesi var. Kıyamet günü ve Neon şehir artık parayla değil, görevlerle açılır.
