@@ -1,0 +1,3 @@
+patlama06, patlama18, patlama19, patlama21 (.ogg): NIIIEMAND, https://niiiemand.itch.io/niiiemands-explosion-sfx
+gok1, gok2, gok3 (.ogg): CluckFox, "Porch 1" ve "Porch 2" kayıtlarından kesildi, https://cluckfox.itch.io/rain-and-thunder
+Lisans: ikisi de CC0 (kamu malı)

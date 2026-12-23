@@ -50,6 +50,7 @@ denenmedi. Ayrıntı: [DURUM.md](DURUM.md).
 
 ## Sürüm
 
+- `v0.8.0`: patlama ve gök gürültüsü hazır ses kaydı. Menüdeki sürüm yazısına dokununca hazır varlıkların kaynakları açılır.
 - `v0.7.1`: görüntü kalitesi değişirken şehir bir an kaybolmaz; dokunmatik anlatım ayrıldı; kaçışan insan sayısı hep görünür. Android geri tuşu oyunu duraklatır, sayfadan çıkarmaz; duraklatınca dil ve ses düğmeleri skoru örtmez, menüde sürüm yazar.
 - `v0.7.0`: sokaklarda insanlar: felakette kaçışırlar, savrulan kalkıp koşar, onarımda sevinirler; raporda kaçışan insan sayısı.
 - `v0.6.2`: telefonda dokunmatik anlatım ve yerleşim, İngilizce arayüzde kalan Türkçeler, ses düzeyi dengesi.
@@ -64,3 +65,5 @@ denenmedi. Ayrıntı: [DURUM.md](DURUM.md).
 ## Lisans
 
 MIT. Bkz. [LICENSE](LICENSE).
+
+Patlama ve gök gürültüsü: NIIIEMAND, [Explosion SFX](https://niiiemand.itch.io/niiiemands-explosion-sfx) ve CluckFox, [Rain and Thunder](https://cluckfox.itch.io/rain-and-thunder), CC0. Ayrıntı: `ses/KAYNAK.txt`.

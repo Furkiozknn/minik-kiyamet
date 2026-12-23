@@ -105,3 +105,6 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 
 ## v0.7.1 (23.12.2026)
 - Görüntü kalitesi değişirken şehir bir an kaybolmaz; dokunmatik anlatım ayrıldı; kaçışan insan sayısı hep görünür. Android geri tuşu oyunu duraklatır, sayfadan çıkarmaz; duraklatınca dil ve ses düğmeleri skoru örtmez, menüde sürüm yazar.
+
+## v0.8.0 (23.12.2026)
+- Patlama ve gök gürültüsü hazır ses kaydı. Menüdeki sürüm yazısına dokununca hazır varlıkların kaynakları açılır.
