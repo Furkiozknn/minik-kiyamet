@@ -26,9 +26,10 @@ tornadoes, fires and lightning on it, then repair it. One `index.html`, made wit
 
 ## Market
 
-YÄ±kÄ±lan her 10 bina 1 moloz, gÃ¶revler ve sipariÅŸ yÄ±ldÄ±zlarÄ± madalya verir. Bunlarla Ã¶zel felaketler (gÃ¶ktaÅŸÄ± yaÄŸmuru,
-Ã¼Ã§Ã¼z hortum, dev gÃ¶ktaÅŸÄ±, kÄ±yamet gÃ¼nÃ¼), kalÄ±cÄ± gÃ¼Ã§lendirmeler, sipariÅŸ desteÄŸi, Ã¼Ã§ ÅŸehir temasÄ± ve gÃ¶ktaÅŸÄ± renkleri
-alÄ±nÄ±r. ÃœrÃ¼nlerin seviye kilidi vardÄ±r; Ã¶zel felaketler ÅŸehir baÅŸÄ±na sayÄ±lÄ±dÄ±r. GerÃ§ek parayla satÄ±ÅŸ yoktur.
+Yıkılan her 10 bina 1 moloz, görevler ve sipariş yıldızları madalya verir. Bunlarla özel felaketler (göktaşı yağmuru,
+üçüz hortum, dev göktaşı, kıyamet günü), kalıcı güçlendirmeler, sipariş desteği, üç şehir teması ve göktaşı renkleri
+alınır. Ürünlerin seviye kilidi vardır; özel felaketler şehir başına sayılıdır. Gerçek parayla satış yoktur.
+Ürünler standart, nadir, altın ve efsane diye ayrılır; efsane parayla alınmaz, yalnız oyundaki bir başarıyla açılır.
 
 ## Çalıştırma
 
@@ -56,7 +57,8 @@ denenmedi. Ayrıntı: [DURUM.md](DURUM.md).
 
 ## Sürüm
 
-- `v0.12.0`: market aÃ§Ä±ldÄ±: yÄ±kÄ±mdan moloz, gÃ¶rev ve yÄ±ldÄ±zlardan madalya. GÃ¶ktaÅŸÄ± yaÄŸmuru, Ã¼Ã§Ã¼z hortum, dev gÃ¶ktaÅŸÄ± ve kÄ±yamet gÃ¼nÃ¼; gÃ¼Ã§ ve etki kademeleri, ek hak, mahalle sigortasÄ±, kÄ±ÅŸ, ÅŸeker ve neon ÅŸehir temalarÄ±, iki gÃ¶ktaÅŸÄ± rengi. Seviye kilidi ve ÅŸehir baÅŸÄ±na sÄ±nÄ±r var.
+- `v0.13.0`: market ürünleri standart, nadir, altın ve efsane diye ayrıldı; her kademenin kendi rozeti ve çerçevesi var. Kıyamet günü ve Neon şehir artık parayla değil, görevlerle açılır.
+- `v0.12.0`: market açıldı: yıkımdan moloz, görev ve yıldızlardan madalya. Göktaşı yağmuru, üçüz hortum, dev göktaşı ve kıyamet günü; güç ve etki kademeleri, ek hak, mahalle sigortası, kış, şeker ve neon şehir temaları, iki göktaşı rengi. Seviye kilidi ve şehir başına sınır var.
 - `v0.11.1`: tablet ve telefonda daha akıcı: çözünürlük ayarı daha erken devreye girer, araba ve su kulesi modelleri hafifledi.
 - `v0.11.0`: sokaklarda taksiler ve polis arabaları, çatılarda binayla birlikte çöken su kuleleri. Felakette kalabalık çığlık atar.
 - `v0.10.0`: gerçek kayıt sesler: hortumda, selde ve yanardağda kent sireni çalar; binalar taş ve tuğla sesiyle çöker, yangın çıtırdar, su gürler.

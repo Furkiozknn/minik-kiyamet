@@ -210,10 +210,10 @@ addEventListener('unhandledrejection', e => window.__errs.push(String(e.reason))
 </script>
 
 <!-- ======================= ÇEKİRDEK (pencere ve DOM gerektirmez; Node testleri bu bloğu ayıklar) ======================= -->
-<script src="ceviri.js?v=0.12.0"></script>
-<script src="ortak.js?v=0.12.0"></script>
-<script src="sahne.js?v=0.12.0"></script>
-<script src="market.js?v=0.12.0"></script>
+<script src="ceviri.js?v=0.13.0"></script>
+<script src="ortak.js?v=0.13.0"></script>
+<script src="sahne.js?v=0.13.0"></script>
+<script src="market.js?v=0.13.0"></script>
 <script id="core">
 (function () {
 'use strict';
@@ -1903,18 +1903,18 @@ Market.kur({
   nasil: ['Yıktığın her 10 bina 1 moloz verir; onarıp yeniden yıkmak saymaz. Madalya görevlerden (1), usta görevlerinden (2) ve siparişlerde kazandığın her yıldızdan (1) gelir.', 'Every 10 buildings you destroy give 1 rubble; repairing and destroying them again does not count. Medals come from goals (1), master goals (2) and every star you earn in orders (1).'],
   urunler: [
     { id: 'yagmur', grup: 'ozel', tur: 'kademe', ikon: 'yildiz', ad: ['Göktaşı yağmuru', 'Meteor shower'], acik: ['Dört saniyede dokuz göktaşı düşer.', 'Nine meteors fall in four seconds.'], fiyat: [{ moloz: 60 }, { moloz: 180 }, { moloz: 400 }], sv: [1, 3, 5] },
-    { id: 'ucuz', grup: 'ozel', tur: 'kademe', ikon: 'duman', ad: ['Üçüz hortum', 'Triple tornado'], acik: ['Üç hortum aynı mahalleden yola çıkar.', 'Three tornadoes set off from the same block.'], fiyat: [{ moloz: 140 }, { moloz: 300 }, { moloz: 550 }], sv: [2, 4, 6] },
-    { id: 'dev', grup: 'ozel', tur: 'kademe', ikon: 'tas', ad: ['Dev göktaşı', 'Giant meteor'], acik: ['Bir mahalleyi değil, semti siler.', 'Wipes out a district, not just a block.'], fiyat: [{ moloz: 350, madalya: 4 }, { moloz: 700, madalya: 6 }], sv: [5, 7] },
-    { id: 'kiyamet', grup: 'ozel', tur: 'kademe', ikon: 'bomba', ad: ['Kıyamet günü', 'Doomsday'], acik: ['Bütün felaketler on iki saniye boyunca şehrin dört yanına yağar.', 'Every disaster rains on the whole city for twelve seconds.'], fiyat: [{ moloz: 900, madalya: 10 }], sv: [8], kosul: () => tracker.done.has('yari') ? null : ['Önce "Şehrin yarısını yık" görevini bitir', 'Finish the goal "Destroy half the city" first'] },
-    { id: 'guc', grup: 'guc', tur: 'kademe', ikon: 'simsek', ad: ['Güçlü felaket', 'Stronger disasters'], acik: ['Her kademe bütün felaketlerin gücünü %8 artırır.', 'Each tier makes all disasters 8% stronger.'], fiyat: [{ moloz: 80 }, { moloz: 220 }, { moloz: 450 }], sv: [2, 4, 6] },
-    { id: 'nisan', grup: 'guc', tur: 'kademe', ikon: 'goz', ad: ['Geniş etki', 'Wider impact'], acik: ['Her kademe yarıçapı %10 büyütür.', 'Each tier makes the radius 10% larger.'], fiyat: [{ moloz: 100 }, { moloz: 260 }, { moloz: 500 }], sv: [3, 5, 7] },
+    { id: 'ucuz', grup: 'ozel', kd: 'n', tur: 'kademe', ikon: 'duman', ad: ['Üçüz hortum', 'Triple tornado'], acik: ['Üç hortum aynı mahalleden yola çıkar.', 'Three tornadoes set off from the same block.'], fiyat: [{ moloz: 140 }, { moloz: 300 }, { moloz: 550 }], sv: [2, 4, 6] },
+    { id: 'dev', grup: 'ozel', kd: 'a', tur: 'kademe', ikon: 'tas', ad: ['Dev göktaşı', 'Giant meteor'], acik: ['Bir mahalleyi değil, semti siler.', 'Wipes out a district, not just a block.'], fiyat: [{ moloz: 350, madalya: 4 }, { moloz: 700, madalya: 6 }], sv: [5, 7] },
+    { id: 'kiyamet', grup: 'ozel', kd: 'e', tur: 'kademe', ikon: 'bomba', ad: ['Kıyamet günü', 'Doomsday'], acik: ['Bütün felaketler on iki saniye boyunca şehrin dört yanına yağar.', 'Every disaster rains on the whole city for twelve seconds.'], fiyat: [{}], sv: [8], kosul: () => tracker.done.has('yari') ? null : ['Önce "Şehrin yarısını yık" görevini bitir', 'Finish the goal "Destroy half the city" first'] },
+    { id: 'guc', grup: 'guc', kd: 'n', tur: 'kademe', ikon: 'simsek', ad: ['Güçlü felaket', 'Stronger disasters'], acik: ['Her kademe bütün felaketlerin gücünü %8 artırır.', 'Each tier makes all disasters 8% stronger.'], fiyat: [{ moloz: 80 }, { moloz: 220 }, { moloz: 450 }], sv: [2, 4, 6] },
+    { id: 'nisan', grup: 'guc', kd: 'n', tur: 'kademe', ikon: 'goz', ad: ['Geniş etki', 'Wider impact'], acik: ['Her kademe yarıçapı %10 büyütür.', 'Each tier makes the radius 10% larger.'], fiyat: [{ moloz: 100 }, { moloz: 260 }, { moloz: 500 }], sv: [3, 5, 7] },
     { id: 'hak', grup: 'sip', tur: 'stok', max: 3, ikon: 'kutu', ad: ['Ek hak', 'Extra use'], acik: ['Siparişte hakkın bitince bir hamle daha yaparsın.', 'When you run out of uses in an order, you get one more.'], fiyat: [{ madalya: 2 }], sv: [2] },
     { id: 'sigorta', grup: 'sip', tur: 'stok', max: 3, ikon: 'kalkan', ad: ['Mahalle sigortası', 'Neighbourhood insurance'], acik: ['Yeşil mahallede iki bina fazla kaybetsen de sipariş tutar.', 'The order still counts if you lose two extra buildings in the green area.'], fiyat: [{ moloz: 70 }], sv: [3] },
-    { id: 'kar', grup: 'tema', yer: 'tema', tema: 'kar', renk: 'linear-gradient(#f4f8fb 45%,#d98f74 45%)', ad: ['Kış şehri', 'Winter city'], acik: ['Karlı çatılar, buz tutmuş göletler.', 'Snowy roofs and frozen ponds.'], fiyat: [{ moloz: 160 }], sv: [3] },
-    { id: 'seker', grup: 'tema', yer: 'tema', tema: 'seker', renk: 'linear-gradient(#ff7fa8 45%,#c8f1e6 45%)', ad: ['Şeker şehir', 'Candy city'], acik: ['Pembe çimen, nane yeşili bloklar.', 'Pink grass and mint green blocks.'], fiyat: [{ moloz: 280 }], sv: [5] },
-    { id: 'neon', grup: 'tema', yer: 'tema', tema: 'neon', renk: 'linear-gradient(#ff3d81 45%,#2d3f8f 45%)', ad: ['Neon şehir', 'Neon city'], acik: ['Koyu sokaklar, parlak çatılar.', 'Dark streets and bright roofs.'], fiyat: [{ moloz: 420, madalya: 5 }], sv: [6], kosul: () => tracker.baseDone() ? null : ['Önce ilk 10 görevi bitir', 'Finish the first 10 goals'] },
+    { id: 'kar', grup: 'tema', kd: 'n', yer: 'tema', tema: 'kar', renk: 'linear-gradient(#f4f8fb 45%,#d98f74 45%)', ad: ['Kış şehri', 'Winter city'], acik: ['Karlı çatılar, buz tutmuş göletler.', 'Snowy roofs and frozen ponds.'], fiyat: [{ moloz: 160 }], sv: [3] },
+    { id: 'seker', grup: 'tema', kd: 'a', yer: 'tema', tema: 'seker', renk: 'linear-gradient(#ff7fa8 45%,#c8f1e6 45%)', ad: ['Şeker şehir', 'Candy city'], acik: ['Pembe çimen, nane yeşili bloklar.', 'Pink grass and mint green blocks.'], fiyat: [{ moloz: 280 }], sv: [5] },
+    { id: 'neon', grup: 'tema', kd: 'e', yer: 'tema', tema: 'neon', renk: 'linear-gradient(#ff3d81 45%,#2d3f8f 45%)', ad: ['Neon şehir', 'Neon city'], acik: ['Koyu sokaklar, parlak çatılar.', 'Dark streets and bright roofs.'], fiyat: [{}], sv: [1], kosul: () => tracker.baseDone() ? null : ['Önce ilk 10 görevi bitir', 'Finish the first 10 goals'] },
     { id: 'gokMor', grup: 'gok', yer: 'gok', renk: 'radial-gradient(circle,#f0d0ff,#9a3bff)', kar: [0.85, 0.6, 1, 0.55, 0.15, 0.95], ana: 0xd9a8ff, ad: ['Mor göktaşı', 'Violet meteor'], acik: ['Gökyüzünde mor bir çizgi bırakır.', 'Leaves a violet line across the sky.'], fiyat: [{ moloz: 110 }], sv: [2] },
-    { id: 'gokZum', grup: 'gok', yer: 'gok', renk: 'radial-gradient(circle,#dcffe0,#18b45a)', kar: [0.7, 1, 0.7, 0.1, 0.75, 0.3], ana: 0x9dffb0, ad: ['Zümrüt göktaşı', 'Emerald meteor'], acik: ['Uzaydan geldiği belli olsun.', 'So everyone knows it came from space.'], fiyat: [{ madalya: 5 }], sv: [4] },
+    { id: 'gokZum', grup: 'gok', kd: 'n', yer: 'gok', renk: 'radial-gradient(circle,#dcffe0,#18b45a)', kar: [0.7, 1, 0.7, 0.1, 0.75, 0.3], ana: 0x9dffb0, ad: ['Zümrüt göktaşı', 'Emerald meteor'], acik: ['Uzaydan geldiği belli olsun.', 'So everyone knows it came from space.'], fiyat: [{ madalya: 5 }], sv: [4] },
   ],
   kayit: () => mk, kaydet: mkYaz, xp: () => mk.toplam + madalyaTop() * 15, cuzdan: () => ({ moloz: Math.floor(mk.moloz), madalya: Math.max(0, madalyaTop() - mk.harcanan) }), ode: f => { mk.moloz -= f.moloz || 0; mk.harcanan += f.madalya || 0; },
   ses: t => { auInit(); sfx(t === 'al' ? 'repair' : 'ui', undefined, undefined, 1); }, degisti: () => { mkUygula(); ozelYaz(); }, acildi: () => { keys.clear(); mkDur = paused; setPause(true); }, kapandi: () => { setPause(mkDur); molozSay(); ozelYaz(); },

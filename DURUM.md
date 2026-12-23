@@ -138,10 +138,14 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 
 ## Market
 - Kurallar ve ekran `market.js` (yedi web oyununda aynı dosya, asıl testi `yaris/test/market.test.mjs`). Ürünler ve cüzdan oyunun kendi kodunda, `market` başlığı altında.
-- KayÄ±t `minik-kiyamet-market-1`: `moloz` cÃ¼zdan, `toplam` seviye iÃ§in, `harcanan` verilen madalya. KazanÄ±lan madalya eski gÃ¶rev ve yÄ±ldÄ±z kayÄ±tlarÄ±ndan hesaplanÄ±r, yani eski oyuncuda hazÄ±r gelir.
-- Moloz aynÄ± ÅŸehirde yalnÄ±z en yÃ¼ksek yÄ±kÄ±ma gÃ¶re artar (`molozSay`), onarÄ±p yeniden yÄ±kmak saymaz; tekrar oynatmada artmaz.
-- Ã–zel felaketler Ã§ekirdekte `Sim.ozel`: hamleleri `queue` sÄ±rasÄ±na koyar, bu yÃ¼zden tekrar oynatma aynÄ± kalÄ±r. GÃ¼Ã§lendirmeler sipariÅŸte kapalÄ±; sipariÅŸte yalnÄ±z ek hak ve sigorta var.
-- Temalar `TEMA` ile `PAL` Ã¼stÃ¼ne yazar; `isik` zemini aydÄ±nlatÄ±r, Ã§Ã¼nkÃ¼ Lambert zemin kendi hÃ¢linde koyu kalÄ±yor.
+- Kademe: üründe `kd` (yoksa standart, `n` nadir, `a` altın, `e` efsane). Efsanenin fiyatı `[{}]`, koşulu `kosul()`.
+- Kayıt `minik-kiyamet-market-1`: `moloz` cüzdan, `toplam` seviye için, `harcanan` verilen madalya. Kazanılan madalya eski görev ve yıldız kayıtlarından hesaplanır, yani eski oyuncuda hazır gelir.
+- Moloz aynı şehirde yalnız en yüksek yıkıma göre artar (`molozSay`), onarıp yeniden yıkmak saymaz; tekrar oynatmada artmaz.
+- Özel felaketler çekirdekte `Sim.ozel`: hamleleri `queue` sırasına koyar, bu yüzden tekrar oynatma aynı kalır. Güçlendirmeler siparişte kapalı; siparişte yalnız ek hak ve sigorta var.
+- Temalar `TEMA` ile `PAL` üstüne yazar; `isik` zemini aydınlatır, çünkü Lambert zemin kendi hâlinde koyu kalıyor.
 
 ## v0.12.0 (23.12.2026)
-- Market aÃ§Ä±ldÄ±: yÄ±kÄ±mdan moloz, gÃ¶rev ve yÄ±ldÄ±zlardan madalya. GÃ¶ktaÅŸÄ± yaÄŸmuru, Ã¼Ã§Ã¼z hortum, dev gÃ¶ktaÅŸÄ± ve kÄ±yamet gÃ¼nÃ¼; gÃ¼Ã§ ve etki kademeleri, ek hak, mahalle sigortasÄ±, kÄ±ÅŸ, ÅŸeker ve neon ÅŸehir temalarÄ±, iki gÃ¶ktaÅŸÄ± rengi. Seviye kilidi ve ÅŸehir baÅŸÄ±na sÄ±nÄ±r var.
+- Market açıldı: yıkımdan moloz, görev ve yıldızlardan madalya. Göktaşı yağmuru, üçüz hortum, dev göktaşı ve kıyamet günü; güç ve etki kademeleri, ek hak, mahalle sigortası, kış, şeker ve neon şehir temaları, iki göktaşı rengi. Seviye kilidi ve şehir başına sınır var.
+
+## v0.13.0 (23.12.2026)
+- Market ürünleri standart, nadir, altın ve efsane diye ayrıldı; her kademenin kendi rozeti ve çerçevesi var. Kıyamet günü ve Neon şehir artık parayla değil, görevlerle açılır.
