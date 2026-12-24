@@ -57,6 +57,7 @@ telefon, Firefox ve Safari denenmedi. Ayrıntı: [DURUM.md](DURUM.md).
 
 ## Sürüm
 
+- `v0.16.0`: marketteki her ürünün artık resmi var. Özel felaketlerin, felaket atölyesinin, şehir temalarının ve göktaşı renklerinin ne yaptığı okumadan anlaşılır; kilit, kademe ve stok resmin üstünde görünür.
 - `v0.15.1`: yan tutulan telefonda bilgi yazıları ve Duraklatıldı yazısı soldaki panelin üstüne binmez.
 - `v0.15.0`: aynı şehri sıfırlamak yeniden moloz vermez, siparişte kullanılan Ek hak stoktan düşer. Göktaşı yağmuru ve üçüz hortum belirgin güçlendi, ilk ürün 30 moloza indi. Markette ürün alınca düğme yerinden oynamaz.
 - `v0.14.1`: oyun uzun süre arkada bekleyip dönünce yollar ve işaretler silinmez; en büyük yazı boyunda market başlığındaki sayı kapatma düğmesinin altında kalmaz.

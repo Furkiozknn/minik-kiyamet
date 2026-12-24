@@ -240,10 +240,10 @@ const acilmadi = e => { hataKaydi('' + e); hataYaz('Oyun açılamadı. Yeniden d
 </script>
 
 <!-- ======================= ÇEKİRDEK (pencere ve DOM gerektirmez; Node testleri bu bloğu ayıklar) ======================= -->
-<script src="ceviri.js?v=0.15.1"></script>
-<script src="ortak.js?v=0.15.1"></script>
-<script src="sahne.js?v=0.15.1"></script>
-<script src="market.js?v=0.15.1"></script>
+<script src="ceviri.js?v=0.16.0"></script>
+<script src="ortak.js?v=0.16.0"></script>
+<script src="sahne.js?v=0.16.0"></script>
+<script src="market.js?v=0.16.0"></script>
 <script id="core">
 (function () {
 'use strict';
@@ -1949,7 +1949,7 @@ function mkUygula() {
 }
 let mkDur = false;
 Market.kur({
-  adim: 60, seviyeAd: ['Yıkım seviyesi', 'Ruin level'], paralar: [{ id: 'moloz', ad: ['moloz', 'rubble'], renk: '#c98a5e' }, { id: 'madalya', ad: ['madalya', 'medals'], renk: '#f0b429' }],
+  adim: 60, seviyeAd: ['Yıkım seviyesi', 'Ruin level'], paralar: [{ id: 'moloz', ad: ['moloz', 'rubble'], renk: '#c98a5e', gorsel: 'market/p-moloz.webp' }, { id: 'madalya', ad: ['madalya', 'medals'], renk: '#f0b429', gorsel: 'market/p-madalya.webp' }],
   renk: { perde: 'rgba(39,39,68,.55)', zemin: '#fbf5ef', kart: '#fff', cizgi: 'rgba(39,39,68,.18)', metin: '#272744', vurgu: '#c9402f', vurguYazi: '#fff', uyari: '#a8321f' },
   gruplar: [{ id: 'ozel', ad: ['Özel felaketler', 'Special disasters'], not: ['Her kademe, şehir başına bir kullanım hakkı verir. Yeni şehirde haklar yenilenir. Yalnız serbest oyunda çalışır.', 'Each tier gives one use per city. Uses refill in a new city. Free play only.'] }, { id: 'guc', ad: ['Felaket atölyesi', 'Disaster workshop'], not: ['Kalıcıdır, yalnız serbest oyunda çalışır; siparişler herkeste aynı kalır.', 'Permanent, free play only; orders stay the same for everyone.'] }, { id: 'sip', ad: ['Sipariş desteği', 'Order support'], not: ['Sipariş başına her birinden en çok bir tane.', 'At most one of each per order.'] }, { id: 'tema', ad: ['Şehir temaları', 'City themes'] }, { id: 'gok', ad: ['Göktaşı renkleri', 'Meteor colours'] }],
   nasil: ['Yıktığın her 10 bina 1 moloz verir; aynı şehri onarıp ya da sıfırlayıp yeniden yıkmak saymaz. Madalya görevlerden (1), usta görevlerinden (2) ve siparişlerde kazandığın her yıldızdan (1) gelir. Moloz ve madalya gerçek para değildir.', 'Every 10 buildings you destroy give 1 rubble; repairing or resetting the same city and destroying it again does not count. Medals come from goals (1), master goals (2) and every star you earn in orders (1). Rubble and medals are not real money.'],
@@ -1967,7 +1967,7 @@ Market.kur({
     { id: 'neon', grup: 'tema', kd: 'e', yer: 'tema', tema: 'neon', renk: 'linear-gradient(#ff3d81 45%,#2d3f8f 45%)', ad: ['Neon şehir', 'Neon city'], acik: ['Koyu sokaklar, parlak çatılar.', 'Dark streets and bright roofs.'], fiyat: [{}], sv: [1], kosul: () => tracker.baseDone() ? null : ['Önce ilk 10 görevi bitir', 'Finish the first 10 goals'] },
     { id: 'gokMor', grup: 'gok', yer: 'gok', renk: 'radial-gradient(circle,#f0d0ff,#9a3bff)', kar: [0.85, 0.6, 1, 0.55, 0.15, 0.95], ana: 0xd9a8ff, ad: ['Mor göktaşı', 'Violet meteor'], acik: ['Gökyüzünde mor bir çizgi bırakır.', 'Leaves a violet line across the sky.'], fiyat: [{ moloz: 110 }], sv: [2] },
     { id: 'gokZum', grup: 'gok', kd: 'n', yer: 'gok', renk: 'radial-gradient(circle,#dcffe0,#18b45a)', kar: [0.7, 1, 0.7, 0.1, 0.75, 0.3], ana: 0x9dffb0, ad: ['Zümrüt göktaşı', 'Emerald meteor'], acik: ['Uzaydan geldiği belli olsun.', 'So everyone knows it came from space.'], fiyat: [{ madalya: 5 }], sv: [4] },
-  ],
+  ].map(u => ({ ...u, gorsel: 'market/' + u.id + '.webp' })),   // her ürünün oyunun kendi çizimiyle resmi
   kayit: () => mk, kaydet: mkYaz, xp: () => mk.toplam + madalyaTop() * 15, cuzdan: () => ({ moloz: Math.floor(mk.moloz), madalya: Math.max(0, madalyaTop() - mk.harcanan) }), ode: f => { mk.moloz -= f.moloz || 0; mk.harcanan += f.madalya || 0; },
   ses: t => { auInit(); sfx(t === 'al' ? 'repair' : 'ui', undefined, undefined, 1); }, degisti: () => { mkUygula(); ozelYaz(); }, acildi: () => { keys.clear(); mkDur = paused; setPause(true); }, kapandi: () => { setPause(mkDur); molozSay(); ozelYaz(); },
 });
