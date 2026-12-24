@@ -172,7 +172,7 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 
 ## v0.16.0 (24.12.2026)
 - Marketteki her ürünün artık resmi var. Özel felaketlerin, felaket atölyesinin, şehir temalarının ve göktaşı renklerinin ne yaptığı okumadan anlaşılır; kilit, kademe ve stok resmin üstünde görünür.
-- Yayınlanmadı, hazır bekliyor (GitHub, itch.io ve Google Play). Resimler `market/`; üreten: `D:\Claude Code\yayin\araclar\market-gorsel.mjs`. Ürün, fiyat ve kural aynı.
+- GitHub ve itch.io'da yayında (24.12.2026), Google Play'e yüklenmedi. Resimler `market/`; üreten: `D:\Claude Code\yayin\araclar\market-gorsel.mjs`. Ürün, fiyat ve kural aynı.
 
 ## Sonraki güncelleme (liste, 24.12.2026)
 
