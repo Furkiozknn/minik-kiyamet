@@ -120,6 +120,7 @@
   @media (max-width:820px), (max-height:500px) {
     .dok #ctrl { width:250px; } .dok #top { display:grid; grid-template-columns:auto auto; justify-content:start; column-gap:6px; } .dok #top > * { grid-column:1 / -1; margin-top:0; } .dok #top #t-fel, .dok #top #t-fel + #ozelAr { grid-column:auto; } .dok #t-fel .tool { min-width:44px; }
   }
+  @media (min-width:740px) and (max-height:500px) { .dok #t-fel .tool { min-width:51px; height:50px; padding:0 2px; } .dok #t-fel .tool span { display:block; font-size:9.5px; letter-spacing:-.2px; } }   /* yan telefonda felaketlerin adı da görünür */
   @media (max-height:500px) { .dok #intro p { font-size:13px; } .dok #intro p.uz { display:none; } .dok .sl { height:34px; } .dok input[type=range] { height:34px; } .dok #ctrl { padding-bottom:6px; } }
   @media (max-width:600px) and (min-height:501px) {
     .dok #top { grid-template-columns:repeat(4, 1fr); justify-content:stretch; gap:5px; } .dok:not(.sip) #top:has(#ozelAr:not(:empty)) { grid-template-columns:repeat(6, 1fr); } .dok .tabs { margin:0; gap:2px; }
@@ -219,7 +220,7 @@
     <h1>MİNİK KIYAMET</h1>
     <h2>OYUNCAK ŞEHİR FELAKET KUTUSU</h2>
     <p>Kodla üretilmiş minyatür bir kıyı şehri. Bir araç seç, şehre dokun ve ne olacağını izle. İstersen <b>Görevler</b> sekmesindeki 10 hedefi tamamla ya da <b>Siparişler</b>'de sayılı hakla kırmızı alanı yık, yeşil mahalleyi koru.</p>
-    <p class="uz">Göktaşı, patlama, deprem, sel, hortum, yangın, yıldırım, volkan. Sıkılırsan <b>Onar</b> ile her şeyi geri getir.</p>
+    <p class="uz">Göktaşı, patlama, deprem, sel, hortum, yangın, yıldırım, volkan. Sıkılırsan <b>Şehir › Onar</b> ile her şeyi geri getir.</p>
     <p class="lbl"><span class="kl">Fare: tıkla uygula, sürükle kaydır, sağ tık döndür, tekerlek yakınlaştır.</span><span class="dk">Dokunmatik: dokun uygula, tek parmak kaydır, iki parmak yakınlaştır ve döndür.</span></p>
     <button id="bStart">BAŞLA</button><button class="btn" id="bHikaye1">Hikâye</button><button class="btn dk" id="bMarket2">Market</button>
   </div>
@@ -369,8 +370,10 @@ function Sim(city, seed) {
   this.t = 1; this.steps = 0; this.acc = 0; this.rng = mulberry32(((seed >>> 0) ^ 0x5bd1e995) >>> 0);
   this.fx = []; this.events = []; this.log = []; this.queue = []; this.uses = 0; this.destroyed = 0; this.nextId = 1; this.tmp = [];
   this.ext = 0; this.repaired = 0; this.tall = 0;
+  this.depremEk = 0;   // serbest oyunda deprem zayıf yapıları da yıkar; siparişlerde 0, dengeleri aynı kalır
   for (let i = 1; i < n; i++) if (city.h[i] > city.h[this.tall]) this.tall = i;
 }
+const zayif = i => { const h = (Math.imul(i + 1, 2654435761) >>> 0) / 4294967296; return h * h; };   // binanın yapı zayıflığı: çoğu 0'a, birkaçı 1'e yakın, hep aynı
 const S = Sim.prototype;
 S.touch = function (i) { if (!this.flag[i]) { this.flag[i] = 1; this.dirty.push(i); } };
 S.ev = function (e) { if (this.events.length < 5000) this.events.push(e); };
@@ -478,7 +481,7 @@ S.update = function (e) {
       e.amp = clamp01(T / 1.2) * clamp01((e.dur - T) / 2) * e.p;
       for (let k = 0; k < e.list.length; k++) {
         const i = e.list[k]; if (this.state[i]) continue;
-        this.damage(i, e.amp * e.fall[k] * VULN[c.type[i]][1] * (0.55 + c.h[i] / 70) * 0.12 * (0.5 + this.rng()) * DT);
+        this.damage(i, e.amp * e.fall[k] * VULN[c.type[i]][1] * (0.55 + c.h[i] / 70) * (1 + this.depremEk * zayif(i)) * 0.12 * (0.5 + this.rng()) * DT);
       }
       return T < e.dur;
     }
@@ -1192,7 +1195,7 @@ function disposeCity() {
 function buildCity(seed, size) {
   disposeCity();
   city = C.makeCity(seed, size);
-  sim = new C.Sim(city, seed); tracker.attach(sim);
+  sim = new C.Sim(city, seed); sim.depremEk = 3; tracker.attach(sim);
   const n = city.n, H = city.H, E = city.E;
   // binalar ve çatılar (tek InstancedMesh, ortak hasar özniteliği)
   const bg = new THREE.BoxGeometry(1, 1, 1); bg.translate(0, 0.5, 0); { const x = Array.from(bg.index.array); x.splice(18, 6); bg.setIndex(x); }   // altı yere oturur, çizilmez
@@ -1645,7 +1648,7 @@ function handleEvents() {
   if (!replaying && !Sahne.acik) tracker.consume(E);   // ara sahnedeki kutu şehri görev saymaz
   if (tracker.fresh.length) {
     const f = tracker.fresh.splice(0); saveDone(); drawGorev(f);
-    if (!BOT) { for (const id of f) { const g = C.CHALLENGES.concat(C.USTA).find(g => g.id === id); toast((id.startsWith('u-') ? 'Usta görevi tamam: ' : 'Görev tamam: ') + g.ad + '  (' + $('sGor').textContent + ')', 2400, true); } if (tracker.baseDone() && f.some(id => !id.startsWith('u-'))) { toast('10 görev tamam! Usta görevleri açıldı (Görevler sekmesi)', 2600, true); ustaBekle = true; } if (C.USTA.every(g => tracker.done.has(g.id))) toast('Usta görevleri de bitti! Siparişler sekmesi hiç bitmez', 2600, true); sfx('ui'); }
+    if (!BOT) { for (const id of f) { const g = C.CHALLENGES.concat(C.USTA).find(g => g.id === id); toast((id.startsWith('u-') ? 'Usta görevi tamam: ' : 'Görev tamam: ') + g.ad + '  (' + $('sGor').textContent + ')', 2400, true); } const sira = C.CHALLENGES.find(g => !tracker.done.has(g.id)); if (sira) toast('Sıradaki görev: ' + sira.ad, 2600, true); if (tracker.baseDone() && f.some(id => !id.startsWith('u-'))) { toast('10 görev tamam! Usta görevleri açıldı (Görevler sekmesi)', 2600, true); ustaBekle = true; } if (C.USTA.every(g => tracker.done.has(g.id))) toast('Usta görevleri de bitti! Siparişler sekmesi hiç bitmez', 2600, true); sfx('ui'); }
   }
   for (const e of E) {
     switch (e.t) {
@@ -1848,9 +1851,9 @@ $('bShot').onclick = () => {
   canvas.toBlob(b => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'minik-kiyamet-' + city.seed + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Ekran görüntüsü kaydedildi'); }, 'image/png');
 };
 $('bReplay').onclick = () => {
-  const log = sim.log.slice();
+  const log = sim.log.slice(), ek = sim.depremEk;
   if (!log.length) { toast('Henüz bir şey yapmadın'); return; }
-  sipCik(); buildCity(city.seed, city.size); sim.queue = log.map(a => Object.assign({}, a)); replaying = true; setPause(false);
+  sipCik(); buildCity(city.seed, city.size); sim.depremEk = ek; sim.queue = log.map(a => Object.assign({}, a)); replaying = true; setPause(false);
   toast(log.length + ' eylem yeniden oynatılıyor');
 };
 // menü: açılış kartı. Android geri tuşu duraklatılmış oyundan buraya döner, şehir olduğu gibi bekler
@@ -1882,7 +1885,7 @@ function sipCember(o, mat, h) { const m = new THREE.Mesh(new THREE.CylinderGeome
 function sipTemiz() { for (const m of sipG.children) { m.geometry.dispose(); if (m.material.isMeshBasicMaterial) m.material.dispose(); } sipG.clear(); }
 function sipBasla(n) {
   $('sonuc').style.display = 'none'; const q = C.sipSehir(n); sip = null; replaying = false; bant(); buildCity(q.seed, q.size); sipNo = n;
-  const o = C.makeOrder(n, city); o.hak0 = o.hak; o.kayip0 = o.maxLoss; if (!BOT) { if (Market.hazir('hak')) o.hak++; if (Market.hazir('sigorta')) o.maxLoss += 2; } sip = new C.OrderRun(o, sim); sipTemiz(); sipCember(o.target, sipKir, 46); for (const s of o.safe) sipCember(s, sipYes, 34);
+  const o = C.makeOrder(n, city); o.hak0 = o.hak; o.kayip0 = o.maxLoss; if (!BOT) { if (Market.hazir('hak')) o.hak++; if (Market.hazir('sigorta')) o.maxLoss += 2; } sip = new C.OrderRun(o, sim); sim.depremEk = 0; sipTemiz(); sipCember(o.target, sipKir, 46); for (const s of o.safe) sipCember(s, sipYes, 34);
   document.body.classList.add('sip'); if (paused) setPause(false); cam.T.tx = o.target.x; cam.T.tz = o.target.z + 25; cam.T.dist = 300 + o.target.r * 1.5; cam.T.pitch = 0.95; camLimit();
   $('pAd').textContent = n + '. SİPARİŞ · ' + o.ad; $('pAr').textContent = o.tools.map(t => C.TOOLS[t].name).join(' + '); $('bBitir').style.display = 'none';
   for (const b of document.querySelectorAll('.tool')) b.classList.toggle('yasak', !o.tools.includes(b.dataset.tool));
@@ -1937,8 +1940,10 @@ function ozelAt(x, z) {
   const id = ozelSec; if (replaying || (ozelKul[id] || 0) >= Market.sahip(id) || !sim.ozel(id, x, z)) return;
   ozelKul[id] = (ozelKul[id] || 0) + 1; stats.applied++; toast(C.OZEL[id].ad + '!', 1800, true); sfx('siren'); selectTool(tool); ozelYaz();
 }
+let onarSoy = tracker.done.has('onar');   // şehir iyice yıkılınca bir kez Onar'ın yerini söyler
 function molozSay() {   // aynı şehri onarıp ya da sıfırlayıp yeniden yıkmak moloz kazandırmaz: şehrin yalnız en yüksek yıkımı sayılır
   if (sim !== molozSim) { molozSim = sim; molozSehir = city.seed + '|' + city.size; molozTepe = Math.max(molozTepeler[molozSehir] || 0, Math.floor(sim.destroyed / 10)); }
+  if (!onarSoy && !sip && !replaying && !BOT && !Sahne.acik && sim.destroyed > city.n * 0.12) { onarSoy = true; toast('Şehri geri getirmek istersen: Şehir › Onar', 2600, true); }
   const t = Math.floor(sim.destroyed / 10), y = t - molozTepe; if (y > 0) { molozTepe = molozTepeler[molozSehir] = t; if (!replaying && !BOT) { mk.moloz += y; mk.toplam += y; mkYaz(); } }
   const s = Market.seviye(); if (molozSv && s > molozSv && s < 9) toast('Yıkım seviyen ' + s + ' oldu, markete yeni ürün geldi', 2600, true); molozSv = s;
   $('sMol').textContent = Math.floor(mk.moloz).toLocaleString('tr-TR');

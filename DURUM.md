@@ -184,3 +184,9 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 - Volkan ve hortumun ilk dokunuştaki gücü düşük; siparişlerde tam güç bedelsiz.
 - Ürün alınca "yeni şehirde dene" düğmesi; göktaşı yağmurundan bir kullanım bedava.
 - Usta görevleri bitince final şehri ya da kupa; Market sekmesi öteki sekmelerle aynı renkte olsun.
+
+## İlk dakika düzeltmeleri (25.12.2026, taslak PR, yayınlanmadı)
+- Deprem: varsayılan güçte şehrin çoğu yerinde hiç bina yıkmıyordu (14 deneme yerinin 6'sında 0, dördünde 1-12). Serbest oyunda binaların yapı zayıflığı farklı (`zayif`, `sim.depremEk = 3`): aynı yerlerde 8-134, ortanca 58. Siparişlerde `depremEk` 0, denge aynı (`siparis-sim` çıktısı birebir aynı). Tekrar oynatma şehrin kendi değerini kullanır.
+- Görev bitince sıradaki görevin adı da yazar. Şehrin %12'si yıkılınca bir kez Onar'ın yeri söylenir (Şehir › Onar); açılış yazısı da yerini söylüyor.
+- Yan tutulan telefonda (en az 740 piksel) felaket düğmelerinde ad görünür.
+- 844x390 ve 390x844'te dokunma benzetimiyle, Türkçe ve İngilizce denendi; gerçek telefonda denenmedi.
