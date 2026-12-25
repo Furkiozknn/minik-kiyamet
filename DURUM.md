@@ -115,7 +115,7 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 ## v0.8.2 (23.12.2026)
 - Three.js oyunun kendi klasöründen yüklenir; oyun başka bir siteye bağlı kalmadan açılır.
 
-## Ara sahneler (23.12.2026, yayınlanmadı)
+## Ara sahneler (23.12.2026, yayında)
 - `sahne.js` (ortak modül; bant, alt yazı, geçme) ve `index.html`deki "ara sahneler" bölümü. Giriş ilk BAŞLA'da bir kez (yeniden: açılış kartı ve Görünüm'deki Hikâye); ilk siparişte ve on görev bitince birer geçiş; ilk teslim edilen ve ilk tutmayan siparişte sonuç kartından önce kapanış. "Bir kez" kaydı `fo_sahne_minik-kiyamet_*`, deneme kancası `window.__sahne`.
 - Giriş ve usta kareleri ayrı küçük bir şehirde (tohum 42) çizilir; oyuncunun şehri, benzetimi ve görev sayacı kenara konup aynen geri gelir. Sipariş ve kapanış kareleri oyuncunun kendi şehrindedir. `?bot` kipinde sahne çıkmaz.
 
@@ -191,7 +191,7 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 - Ürün alınca "yeni şehirde dene" düğmesi; göktaşı yağmurundan bir kullanım bedava.
 - Usta görevleri bitince final şehri ya da kupa; Market sekmesi öteki sekmelerle aynı renkte olsun.
 
-## İlk dakika düzeltmeleri (25.12.2026, taslak PR, yayınlanmadı)
+## İlk dakika düzeltmeleri (25.12.2026, v0.16.2 ile yayında)
 - Deprem: varsayılan güçte şehrin çoğu yerinde hiç bina yıkmıyordu (14 deneme yerinin 6'sında 0, dördünde 1-12). Serbest oyunda binaların yapı zayıflığı farklı (`zayif`, `sim.depremEk = 3`): aynı yerlerde 8-134, ortanca 58. Siparişlerde `depremEk` 0, denge aynı (`siparis-sim` çıktısı birebir aynı). Tekrar oynatma şehrin kendi değerini kullanır.
 - Görev bitince sıradaki görevin adı da yazar. Şehrin %12'si yıkılınca bir kez Onar'ın yeri söylenir (Şehir › Onar); açılış yazısı da yerini söylüyor.
 - Yan tutulan telefonda (en az 740 piksel) felaket düğmelerinde ad görünür.
