@@ -57,6 +57,7 @@ telefon, Firefox ve Safari denenmedi. Ayrıntı: [DURUM.md](DURUM.md).
 
 ## Sürüm
 
+- `v0.16.1`: satın alınan özel felaketin düğmesi, araya sahne girince yeniden dolu görünüp boşa düşmez. Kapattığın ses yeniden açınca kapalı kalır. Dar ekranda görev yazıları tam okunur; İngilizcede kalan metinler çevrildi.
 - `v0.16.0`: marketteki her ürünün artık resmi var. Özel felaketlerin, felaket atölyesinin, şehir temalarının ve göktaşı renklerinin ne yaptığı okumadan anlaşılır; kilit, kademe ve stok resmin üstünde görünür.
 - `v0.15.1`: yan tutulan telefonda bilgi yazıları ve Duraklatıldı yazısı soldaki panelin üstüne binmez.
 - `v0.15.0`: aynı şehri sıfırlamak yeniden moloz vermez, siparişte kullanılan Ek hak stoktan düşer. Göktaşı yağmuru ve üçüz hortum belirgin güçlendi, ilk ürün 30 moloza indi. Markette ürün alınca düğme yerinden oynamaz.
