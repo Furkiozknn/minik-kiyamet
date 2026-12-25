@@ -94,6 +94,7 @@
     #hint { display:none; }
     #intro h1 { font-size:32px; } #intro p { font-size:12px; margin:4px 0; } #bStart { padding:9px 30px; font-size:17px; }
   }
+  @media (max-width:600px) { #gorList li { white-space:normal; } body:not(.dok) .tabs { flex-wrap:wrap; } }   /* dar ekranda görev yazısı kesilmez, sekmeler taşmaz */
   @media (max-height:400px) {
     #stats .opt { display:none; }
     .sl { margin:0; }
@@ -1476,7 +1477,8 @@ function updMen(dt) {
 
 // ---------- ses (WebAudio: üretilen sesler ve kayıtlar) ----------
 const AU = { ctx: null, last: {} };
-let muted = Q.has('sessiz') || (BOT && !Q.has('ses'));
+const sesOku = () => { try { return localStorage.getItem('minik-kiyamet-ses') === '0'; } catch (e) { return false; } }, sesYaz = () => { if (!BOT) try { localStorage.setItem('minik-kiyamet-ses', muted ? '0' : '1'); } catch (e) {} };
+let muted = Q.has('sessiz') || (BOT ? !Q.has('ses') : sesOku());
 function auInit() {
   if (AU.ctx) { if (AU.ctx.state === 'suspended' && !muted) AU.ctx.resume(); return; }
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
@@ -1836,7 +1838,7 @@ $('bNew').onclick = () => { sipCik(); buildCity(newSeed(), city.size); toast('Ye
 for (const b of document.querySelectorAll('[data-size]')) b.onclick = () => { sipCik(); buildCity(city.seed, b.dataset.size); camHome(); toast(b.textContent + ' şehir: ' + city.n + ' bina'); };
 $('bAuto').onclick = () => { autoDay = !autoDay; $('bAuto').classList.toggle('on', autoDay); };
 function setMute(v) { muted = v; if (AU.master) { AU.master.gain.value = muted ? 0 : 0.7; if (muted) AU.ctx.suspend(); else AU.ctx.resume(); } $('bMute').textContent = muted ? 'Ses: kapalı' : 'Ses: açık'; }
-$('bMute').onclick = () => { auInit(); setMute(!muted); };
+$('bMute').onclick = () => { auInit(); setMute(!muted); sesYaz(); };
 let showFps = Q.has('fps');
 function setFps(v) { showFps = v; $('fpsRows').style.display = v ? 'block' : 'none'; $('bFps').classList.toggle('on', v); }
 $('bFps').onclick = () => setFps(!showFps);
@@ -2022,7 +2024,7 @@ addEventListener('keydown', e => {
   else if (e.code === 'Space' || (e.dokunmatik && e.code === 'Escape' && !paused)) { e.preventDefault(); if (!e.repeat) setPause(!paused); }   // Escape: Android geri tuşu
   else if (e.code === 'KeyF') setFps(!showFps);
   else if (e.code === 'KeyH') document.body.classList.toggle('hideui');
-  else if (e.code === 'KeyM') { auInit(); setMute(!muted); }
+  else if (e.code === 'KeyM') { auInit(); setMute(!muted); sesYaz(); }
   else if (e.code === 'KeyN') $('bNew').click();
 });
 addEventListener('keyup', e => keys.delete(e.code));
@@ -2097,7 +2099,7 @@ function kutuSehri(kareler, bitti) {
   sahneAc(kareler(), () => {
     disposeCity(); cityObjs.push(...obj); for (const o of obj) o.visible = true; groundMat.map = harita; groundMat.needsUpdate = true;
     [city, sim, bMesh, rMesh, tMesh, cMesh, ground, outer, lamps, carLights, infoAttr, trees, cars, men, pMesh, menMark, ust, ozel, ozelKul] = v; if (!ust) modelKur();
-    Object.assign(tracker, tr); fxTemizle(); geri(FIRE, ates); geri(SMOKE, duman); sipG.visible = halka; stats.builds = kurulum; sehirYaz();
+    Object.assign(tracker, tr); fxTemizle(); geri(FIRE, ates); geri(SMOKE, duman); sipG.visible = halka; stats.builds = kurulum; sehirYaz(); if (molozSv) ozelYaz();
     decals.instanceMatrix.array.set(iz[0]); decals.instanceColor.array.set(iz[1]); decalPos.set(iz[2]); decalNext = iz[3]; decals.instanceMatrix.needsUpdate = decals.instanceColor.needsUpdate = true;
     bitti();
   });
