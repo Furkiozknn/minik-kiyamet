@@ -178,6 +178,9 @@ Tarayıcıda oynanan oyuncak şehir felaket kutusu. Tek dosya `index.html`, thre
 ## v0.16.1 (25.12.2026)
 - Satın alınan özel felaketin düğmesi, araya sahne girince yeniden dolu görünüp boşa düşmez. Kapattığın ses yeniden açınca kapalı kalır. Dar ekranda görev yazıları tam okunur; İngilizcede kalan metinler çevrildi.
 
+## v0.16.2 (25.12.2026)
+- Serbest oyunda deprem artık gerçekten yıkıyor, önceden şehrin çoğu yerinde hiçbir bina düşmüyordu. Görev bitince sıradaki görevin adı yazar. Şehir iyice yıkılınca nasıl geri getirileceği bir kez söylenir. Yan tutulan telefonda felaketlerin adı da görünür. Siparişlerin zorluğu aynı.
+
 ## Sonraki güncelleme (liste, 24.12.2026)
 
 23.12.2026 karakter testi ve telefon boyu denemesinden kalanlar. Hiçbiri oyunu bozmuyor; işe başlarken önce hâlâ geçerli mi bak.

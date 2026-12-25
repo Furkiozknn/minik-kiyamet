@@ -57,6 +57,7 @@ telefon, Firefox ve Safari denenmedi. Ayrıntı: [DURUM.md](DURUM.md).
 
 ## Sürüm
 
+- `v0.16.2`: serbest oyunda deprem artık gerçekten yıkıyor, önceden şehrin çoğu yerinde hiçbir bina düşmüyordu. Görev bitince sıradaki görevin adı yazar. Şehir iyice yıkılınca nasıl geri getirileceği bir kez söylenir. Yan tutulan telefonda felaketlerin adı da görünür. Siparişlerin zorluğu aynı.
 - `v0.16.1`: satın alınan özel felaketin düğmesi, araya sahne girince yeniden dolu görünüp boşa düşmez. Kapattığın ses yeniden açınca kapalı kalır. Dar ekranda görev yazıları tam okunur; İngilizcede kalan metinler çevrildi.
 - `v0.16.0`: marketteki her ürünün artık resmi var. Özel felaketlerin, felaket atölyesinin, şehir temalarının ve göktaşı renklerinin ne yaptığı okumadan anlaşılır; kilit, kademe ve stok resmin üstünde görünür.
 - `v0.15.1`: yan tutulan telefonda bilgi yazıları ve Duraklatıldı yazısı soldaki panelin üstüne binmez.
